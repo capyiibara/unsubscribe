@@ -1,0 +1,5 @@
+{
+  "apple":{"label":"Apple (iPhone 앱에서 가입)","steps":["iPhone 설정","내 이름","구독","서비스 선택","구독 취소"],"cancel_url":null,"source":"공통 경로 · 확인 전","verified_at":null},
+  "google_play":{"label":"구글플레이","steps":["Play 스토어","프로필","결제 및 정기 결제","정기 결제","정기 결제 취소"],"cancel_url":"https://play.google.com/store/account/subscriptions","source":"공통 경로 · 확인 전","verified_at":null},
+  "carrier":{"label":"통신사 상품","steps":["가입한 통신사 앱","부가서비스·구독","서비스 선택","해지"],"cancel_url":null,"source":"공통 경로 · 확인 전","verified_at":null}
+}

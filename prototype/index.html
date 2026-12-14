@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구독 해지 내비게이터 프로토타입</title>
+<meta name="claude:search" content="모바일 웹앱 프로토타입. 서비스 로고가 둘러싼 원판을 돌려 쓰는 구독을 고르면 월 총액과 1년 누적액이 바로 바뀌고, 해지 방법을 열면 결제처별 해지 단계가 하단 시트로 나와요. 로터리 다이얼, 휠 피커, 구독 관리 앱과 비슷한 화면이에요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#15171c,#f3f4f6);--soft:light-dark(#5c6370,#a3a9b5);--line:light-dark(#e7e8ec,#2a2d33);--chip:light-dark(#f3f4f6,#1d1f24);--acc:#3b5bdb;--warn:light-dark(#b54708,#ffb27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,#dial:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+main{max-width:430px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:16px 20px 0;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center}
+header b{font-size:20px;font-weight:800}
+.pill{background:var(--chip);border:0;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700}
+.sum{margin-top:20px}
+.sum small{color:var(--soft);font-size:14px}
+.big{font-size:44px;font-weight:900;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.year{font-size:16px;color:var(--soft);margin-top:4px}
+.year b{color:var(--ink)}
+.saved{color:var(--warn);font-weight:700;font-size:14px;min-height:21px}
+.mine{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+.mine button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px 6px 6px;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;min-height:40px}
+.mine button.off{opacity:.45;text-decoration:line-through}
+.mine:empty::before{content:'원판을 돌려 쓰는 구독을 넣어 보세요';color:var(--soft);font-size:14px;padding:8px 0}
+.logo{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}
+.pick{margin-top:20px;text-align:center}
+.name{font-size:40px;font-weight:900;line-height:1.1;height:46px;overflow:hidden;position:relative}
+.name span{display:inline-block;animation:roll .42s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes roll{from{transform:translateY(100%);opacity:0}}
+.price{color:var(--soft);font-size:15px;margin-top:2px}
+.acts{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.acts button{min-height:44px;border-radius:99px;padding:0 20px;font-weight:700;border:0}
+#toggle{background:var(--ink);color:var(--bg)}
+#toggle.on{background:var(--chip);color:var(--ink)}
+#guide{background:var(--chip)}
+.wheel{position:relative;flex:1;min-height:min(86vw,360px);margin:18px -20px 0;overflow:hidden}
+.ptr{position:absolute;left:50%;top:0;translate:-50% 0;width:0;height:0;border:9px solid transparent;border-top:14px solid var(--ink);z-index:3}
+#dial{position:absolute;left:50%;top:18px;width:min(108vw,460px);aspect-ratio:1;translate:-50% 0;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none}
+#ticks{position:absolute;inset:0;width:100%;height:100%}
+#ticks line{stroke:var(--soft);stroke-width:2}
+.disk{position:absolute;inset:7%;border-radius:50%;transition:background .35s;box-shadow:0 18px 50px -18px var(--glow,#0003)}
+.item{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;translate:-50% -50%;border:3px solid var(--bg);box-shadow:0 4px 10px #0002;font-size:clamp(13px,3.6vw,17px);padding:0;transition:scale .2s}
+.item.cur{scale:1.18}
+.item i{position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-style:normal;display:none;place-items:center;border:2px solid var(--bg)}
+.item.sel i{display:grid}
+.center{position:absolute;left:50%;top:50%;translate:-50% -50%;width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(28px,9vw,44px);font-weight:900;border:4px solid var(--bg);box-shadow:0 8px 24px #0003;transition:background .35s,color .35s}
+.note{font-size:12px;color:var(--soft);text-align:center;padding:6px 0 10px;background:var(--bg);position:relative;z-index:2}
+.back{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.back.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,430px);translate:-50% 105%;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 20px 28px;transition:translate .32s cubic-bezier(.2,.9,.3,1);z-index:10;max-height:88svh;overflow:auto}
+.sheet.open{translate:-50% 0}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sh{display:flex;align-items:center;gap:10px}
+.sh h2{margin:0;font-size:22px;font-weight:900;flex:1}
+.x{border:0;background:var(--chip);width:44px;height:44px;border-radius:50%;font-size:18px}
+.q{font-weight:800;margin:18px 0 8px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:0 14px;min-height:44px;font-weight:600;font-size:15px}
+.chs button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg));color:var(--ink)}
+ol{list-style:none;padding:0;margin:16px 0 0;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;flex:none}
+ol li:last-child::before{background:var(--warn);color:var(--bg)}
+.meta{font-size:13px;color:var(--soft);margin-top:10px}
+.go{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;margin-top:16px}
+.go.dis{background:var(--chip);color:var(--soft);pointer-events:none}
+.done{display:flex;gap:10px;align-items:center;margin-top:12px;min-height:44px;font-weight:700}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.empty{background:var(--chip);border-radius:14px;padding:14px;margin-top:12px;font-size:15px}
+.tip{font-size:15px;margin-top:14px;background:var(--chip);border-radius:14px;padding:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><b>구독 정리</b><button class="pill" id="cnt" type="button">0개 선택</button></header>
+<section class="sum" aria-live="polite">
+<small>한 달에 나가는 구독료</small>
+<div class="big" id="mon">0원</div>
+<div class="year">1년이면 <b id="yr">0원</b></div>
+<div class="saved" id="saved"></div>
+</section>
+<div class="mine" id="mine"></div>
+<section class="pick">
+<div class="name" id="name" aria-live="polite"></div>
+<div class="price" id="price"></div>
+<div class="acts"><button id="toggle" type="button"></button><button id="guide" type="button">해지 방법</button></div>
+</section>
+<div class="wheel">
+<div class="ptr" aria-hidden="true"></div>
+<div id="dial" tabindex="0" role="slider" aria-label="구독 서비스 고르기. 좌우 화살표로 돌리고 Enter로 추가해요">
+<svg id="ticks" viewBox="0 0 200 200" aria-hidden="true"></svg>
+<div class="disk" id="disk"></div>
+<div id="items"></div>
+<button class="center" id="center" type="button" aria-label="이 구독 넣기 또는 빼기"></button>
+</div>
+</div>
+<p class="note">가격은 더미값이에요. 해지 경로는 2026-12-12 공식 도움말·기사 기준이고, 결제처 공통 경로는 확인 전이에요.</p>
+</main>
+<div class="back" id="back"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
+<div class="grab"></div>
+<div class="sh"><span class="logo" id="shLogo" style="width:40px;height:40px;font-size:15px"></span><h2 id="shName"></h2><button class="x" id="close" type="button" aria-label="닫기">✕</button></div>
+<div id="shBody"></div>
+</section>
+<script>
+{
+const CH={
+apple:{label:'Apple (iPhone 앱에서 가입)',steps:['iPhone 설정','내 이름','구독','서비스 선택','구독 취소'],src:'공통 경로 · 확인 전'},
+google_play:{label:'구글플레이',steps:['Play 스토어','프로필','결제 및 정기 결제','정기 결제','정기 결제 취소'],src:'공통 경로 · 확인 전'},
+carrier:{label:'통신사 상품',steps:['가입한 통신사 앱','부가서비스·구독','서비스 선택','해지'],src:'공통 경로 · 확인 전'}
+};
+const S=[
+{id:'netflix',name:'넷플릭스',mark:'N',bg:'#141414',fg:'#e50914',price:13500,direct:{steps:['계정','멤버십 관리','해지','해지 완료하기'],url:'https://help.netflix.com/ko/node/407',src:'넷플릭스 고객센터 · 2026-12-12 확인'},ch:['apple','carrier']},
+{id:'coupang',name:'쿠팡 와우',mark:'C',bg:'#e94b35',fg:'#fff',price:7890,direct:{steps:['마이쿠팡','설정','와우 멤버십','해지하기','해지 신청 완료하기'],src:'언론 보도 2025-12-12 · 앱에서만 가능'},ch:[]},
+{id:'baemin',name:'배민클럽',mark:'배',bg:'#2ac1bc',fg:'#fff',price:3990,direct:{steps:['마이배민','배민클럽','맨 아래 해지하기','사유 선택','배민클럽 해지하기'],src:'블로그 종합 · 공식 안내 확인 필요'},ch:[]},
+{id:'youtube',name:'유튜브 프리미엄',mark:'▶',bg:'#ff0033',fg:'#fff',price:14900,direct:{steps:['유료 멤버십 페이지','멤버십 관리','비활성화','사유 선택','확인'],url:'https://www.youtube.com/paid_memberships',src:'YouTube 고객센터 · 2026-12-12 확인'},ch:['apple','carrier']},
+{id:'chatgpt',name:'ChatGPT Plus',mark:'AI',bg:'#0d0d0d',fg:'#fff',price:29000,direct:{steps:['계정 메뉴','설정','결제','해지','확인'],url:'https://help.openai.com/en/articles/7232927',src:'OpenAI 고객센터 · 2026-12-12 확인'},ch:['apple','google_play']},
+{id:'tving',name:'티빙',mark:'T',bg:'#ff153c',fg:'#fff',price:9500,ch:[]},
+{id:'disney',name:'디즈니+',mark:'D+',bg:'#0e2a8b',fg:'#fff',price:9900,ch:[]},
+{id:'melon',name:'멜론',mark:'M',bg:'#00cd3c',fg:'#fff',price:7900,ch:[]}
+];
+const N=S.length,STEP=360/N,$=id=>document.getElementById(id);
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const sel=new Set(),cut=new Set();
+let rot=0,cur=0,anim=0;
+const track=(ev,p)=>console.log('[amplitude]',ev,p||{}); // shortcut: 콘솔 로그만, M3에서 Amplitude SDK로 교체
+let touched=false;
+const vib=()=>{if(!touched)return;try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}};
+
+$('ticks').innerHTML=Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,r1=i%9?96:93;return `<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+99*Math.sin(a)}" y2="${100-99*Math.cos(a)}"/>`}).join('');
+$('items').innerHTML=S.map((s,i)=>`<button class="item" type="button" data-i="${i}" tabindex="-1" aria-label="${s.name}" style="background:${s.bg};color:${s.fg}">${s.mark}<i>✓</i></button>`).join('');
+const els=[...document.querySelectorAll('.item')];
+
+function place(){
+  els.forEach((el,i)=>{const a=(i*STEP+rot)*Math.PI/180,r=37;el.style.left=50+r*Math.sin(a)+'%';el.style.top=50-r*Math.cos(a)+'%'});
+  const i=((Math.round(-rot/STEP)%N)+N)%N;
+  if(i!==cur){cur=i;vib();show()}
+}
+function show(){
+  const s=S[cur];
+  $('name').innerHTML=[...s.name].map((c,k)=>`<span style="animation-delay:${k*22}ms">${c===' '?'&nbsp;':c}</span>`).join('');
+  $('price').textContent=`월 ${won(s.price)} · 1년이면 ${won(s.price*12)}`;
+  $('disk').style.background=`color-mix(in srgb,${s.bg} 24%,var(--bg))`;
+  $('disk').style.setProperty('--glow',s.bg+'66');
+  const c=$('center');c.textContent=s.mark;c.style.background=s.bg;c.style.color=s.fg;
+  els.forEach((el,k)=>el.classList.toggle('cur',k===cur));
+  $('dial').setAttribute('aria-valuetext',s.name);
+  const on=sel.has(s.id);
+  $('toggle').textContent=on?'내 구독에서 빼기':'내 구독에 넣기';$('toggle').classList.toggle('on',on);
+}
+function spinTo(target){
+  cancelAnimationFrame(anim);const from=rot,t0=performance.now(),d=Math.abs(target-from)<1?0:320;
+  const f=t=>{const p=d?Math.min(1,(t-t0)/d):1,e=1-(1-p)**3;rot=from+(target-from)*e;place();if(p<1)anim=requestAnimationFrame(f)};
+  anim=requestAnimationFrame(f);
+}
+const snap=()=>spinTo(Math.round(rot/STEP)*STEP);
+function goTo(i){let k=-i*STEP,delta=((k-rot)%360+540)%360-180;spinTo(rot+delta)}
+
+let total=0,shown=0,tAnim=0;
+function count(to){cancelAnimationFrame(tAnim);const from=shown,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/450),e=1-(1-p)**3;shown=Math.round(from+(to-from)*e);$('mon').textContent=won(shown);if(p<1)tAnim=requestAnimationFrame(f)};tAnim=requestAnimationFrame(f)}
+function sum(){
+  const live=S.filter(s=>sel.has(s.id)&&!cut.has(s.id));
+  total=live.reduce((a,s)=>a+s.price,0);count(total);
+  $('yr').textContent=won(total*12);
+  const sv=S.filter(s=>cut.has(s.id)).reduce((a,s)=>a+s.price,0);
+  $('saved').textContent=sv?`해지로 한 달 ${won(sv)}, 1년 ${won(sv*12)} 아꼈어요`:'';
+  $('cnt').textContent=`${sel.size}개 선택`;
+  $('mine').innerHTML=S.filter(s=>sel.has(s.id)).map(s=>`<button type="button" data-id="${s.id}" class="${cut.has(s.id)?'off':''}"><span class="logo" style="background:${s.bg};color:${s.fg}">${s.mark}</span>${s.name}</button>`).join('');
+  els.forEach((el,i)=>el.classList.toggle('sel',sel.has(S[i].id)));
+  show();
+}
+function toggle(){
+  const s=S[cur];
+  if(sel.has(s.id)){sel.delete(s.id);cut.delete(s.id)}else sel.add(s.id);
+  sum();track('subscription_toggled',{service_id:s.id,total_monthly_krw:total});
+}
+
+// dial drag
+const dial=$('dial');let drag=null;
+const ang=e=>{const r=dial.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI};
+dial.addEventListener('pointerdown',e=>{touched=true;cancelAnimationFrame(anim);drag={a:ang(e),moved:0,t:e.target};dial.setPointerCapture(e.pointerId)});
+dial.addEventListener('pointermove',e=>{if(!drag)return;let a=ang(e),d=((a-drag.a)%360+540)%360-180;drag.a=a;drag.moved+=Math.abs(d);rot+=d;place()});
+const end=()=>{if(!drag)return;const t=drag.t,m=drag.moved;drag=null;
+  if(m<4){const it=t.closest('.item');if(it){goTo(+it.dataset.i);return}if(t.closest('.center')){snap();toggle();return}}
+  snap()};
+dial.addEventListener('pointerup',end);dial.addEventListener('pointercancel',end);
+dial.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();goTo((cur+1)%N)}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goTo((cur-1+N)%N)}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}
+});
+$('center').addEventListener('click',e=>{if(e.detail===0)toggle()}); // keyboard activation only; pointer handled above
+$('toggle').addEventListener('click',toggle);
+$('guide').addEventListener('click',()=>openSheet(S[cur].id));
+$('mine').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openSheet(b.dataset.id)});
+$('cnt').addEventListener('click',()=>$('mine').scrollIntoView({behavior:'smooth',block:'center'}));
+
+// sheet
+let sh=null,chan=null,lastFocus=null;
+function openSheet(id){
+  sh=S.find(s=>s.id===id);chan=null;lastFocus=document.activeElement;
+  const l=$('shLogo');l.textContent=sh.mark;l.style.background=sh.bg;l.style.color=sh.fg;
+  $('shName').textContent=sh.name+' 해지하기';
+  renderSheet();$('sheet').classList.add('open');$('back').classList.add('open');$('close').focus();
+  track('cancel_guide_opened',{service_id:id});
+}
+function closeSheet(){$('sheet').classList.remove('open');$('back').classList.remove('open');lastFocus&&lastFocus.focus()}
+function renderSheet(){
+  const s=sh;
+  if(!s.direct){$('shBody').innerHTML=`<div class="empty">아직 해지 경로를 확인하고 있어요. 확인되면 결제처별 단계와 확인일을 함께 보여 드릴게요.</div>`;return}
+  const opts=[['direct',s.name+'에서 직접'],...s.ch.map(c=>[c,CH[c].label]),['unknown','잘 모르겠어요']];
+  let h=`<p class="q">어디서 결제했어요?</p><div class="chs">${opts.map(([k,l])=>`<button type="button" data-c="${k}" aria-pressed="${chan===k}">${l}</button>`).join('')}</div>`;
+  if(chan==='unknown')h+=`<div class="tip">카드 명세서의 가맹점 이름을 보세요. <b>Apple</b>이면 iPhone에서, <b>Google</b>이면 구글플레이에서, 통신 요금에 붙어 나오면 통신사에서 해지해요. 그 외에는 ${s.name}에서 직접 결제한 거예요.</div>`;
+  else if(chan){
+    const p=chan==='direct'?s.direct:CH[chan];
+    h+=`<ol>${p.steps.map(t=>`<li>${t}</li>`).join('')}</ol><p class="meta">${p.src}</p>`;
+    const url=chan==='direct'?s.direct.url:chan==='google_play'?'https://play.google.com/store/account/subscriptions':null;
+    h+=url?`<a class="go" id="go" href="${url}" target="_blank" rel="noopener">해지 페이지로 가기</a>`:`<span class="go dis">${chan==='direct'?'앱에서 위 순서대로 진행해요':'기기·통신사 앱에서 위 순서대로 진행해요'}</span>`;
+    h+=`<label class="done"><input type="checkbox" id="done" ${cut.has(s.id)?'checked':''}>해지했어요</label>`;
+  }
+  $('shBody').innerHTML=h;
+}
+$('shBody').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');
+  if(b){chan=b.dataset.c;renderSheet();track('payment_channel_selected',{service_id:sh.id,channel:chan});return}
+  if(e.target.id==='go')track('cancel_link_clicked',{service_id:sh.id,channel:chan,saved_monthly_krw:sh.price});
+});
+$('shBody').addEventListener('change',e=>{
+  if(e.target.id!=='done')return;
+  if(e.target.checked){sel.add(sh.id);cut.add(sh.id);track('cancel_done_checked',{service_id:sh.id,channel:chan,saved_monthly_krw:sh.price})}else cut.delete(sh.id);
+  sum();
+});
+$('close').addEventListener('click',closeSheet);$('back').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('open'))closeSheet()});
+
+track('landing_viewed');
+cur=-1;place();sum();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #15171c;
+  --soft: #5c6370;
+  --line: #e7e8ec;
+  --chip: #f3f4f6;
+  --warn: #b54708;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111214;
+    --foreground: #f3f4f6;
+    --soft: #a3a9b5;
+    --line: #2a2d33;
+    --chip: #1d1f24;
+    --warn: #ffb27a;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-ink: var(--foreground);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-warn: var(--warn);
+  --color-acc: #3b5bdb;
+  /* 화면에서 쓰던 값을 그대로 토큰으로 고정 */
+  --radius-btn: 16px;
+  --radius-sheet: 24px;
+  --text-hero: 44px;
+  --text-hero--line-height: 1.05;
+  --text-title: 40px;
+  --text-title--line-height: 1.1;
+  --text-sheet-title: 22px;
+  --font-sans: var(--font-noto), system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes roll {
+  from { transform: translateY(100%); opacity: 0; }
+}
+.roll { display: inline-block; animation: roll 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
