@@ -24,6 +24,16 @@ export default function CancelSheet({ service, price, cancelled, onDone, onClose
   const channels = s ? (Object.keys(s.channels) as Channel[]) : [];
   const route = s && chan && chan !== "unknown" ? (chan === "direct" ? s.channels.direct : s.channels[chan] ?? commonRoutes[chan]) : null;
 
+  // 기기 종류는 화면 문구에만 쓰고 저장하지 않음
+  const mobile = typeof navigator !== "undefined" && /Android|iPhone|iPad/i.test(navigator.userAgent);
+  // shortcut: Threads 인앱 브라우저 UA 문자열(Barcelona)은 추정, 실제 폰에서 확인 후 고정
+  const inApp = typeof navigator !== "undefined" && /Barcelona|Instagram|FBAN|FBAV|KAKAOTALK|Line\//i.test(navigator.userAgent);
+  const hint = !route?.where ? null
+    : inApp && route.cancel_url ? "지금은 앱 안 화면이라 로그인이 풀려 있어요. 오른쪽 위 ⋯ → 외부 브라우저로 열면 바로 가요"
+    : route.where === "web" ? (mobile ? "앱에는 해지 메뉴가 없어요. 로그인된 크롬·사파리에서 열어야 바로 가요" : "앱에는 해지 메뉴가 없어요. 웹에서만 돼요")
+    : route.where === "app" ? (mobile ? "웹에는 해지 메뉴가 없어요. 앱에서만 돼요" : "PC에서는 해지할 수 없어요. 순서를 기억해 두세요")
+    : null;
+
   const pick = (c: Channel | "unknown") => {
     setChan(c);
     if (s) track("payment_channel_selected", { service_id: s.service_id, channel: c });
@@ -88,20 +98,22 @@ export default function CancelSheet({ service, price, cancelled, onDone, onClose
                       {route.source}
                       {chan === "direct" && s.verified_at ? ` · ${s.verified_at} 확인` : ""}
                     </p>
+                    {chan === "direct" && s.timing && <p className="mt-3 text-[14px] font-semibold">{s.timing}</p>}
+                    {hint && <p className="mt-2 text-[13px] font-bold text-warn">{hint}</p>}
                     {route.cancel_url ? (
                       <a
                         href={route.cancel_url}
                         target="_blank"
                         rel="noopener"
-                        onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price })}
+                        onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route.where, mobile, in_app: inApp, saved_monthly_krw: price })}
                         className="mt-4 flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc font-extrabold text-white"
                       >
-                        해지 페이지로 가기
+                        {inApp ? "외부 브라우저에서 해지 화면 열기" : route.where === "web" ? (mobile ? "브라우저에서 해지 화면 열기" : "웹에서 해지 화면 열기") : "해지 화면 열기"}
                         <ExternalLink size={18} strokeWidth={2.5} aria-hidden />
                       </a>
                     ) : (
                       <p className="mt-4 flex min-h-13 items-center justify-center rounded-btn bg-chip font-bold text-soft">
-                        {chan === "direct" ? "앱에서 위 순서대로 진행해요" : "기기·통신사 앱에서 위 순서대로 진행해요"}
+                        {route.where === "app" && !mobile ? "휴대폰 앱에서 위 순서대로 진행해요" : chan === "direct" ? "앱에서 위 순서대로 진행해요" : "기기·통신사 앱에서 위 순서대로 진행해요"}
                       </p>
                     )}
                     <label className="mt-3 flex min-h-11 items-center gap-2.5 font-bold">
