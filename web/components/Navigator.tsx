@@ -1,10 +1,15 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { services as S, won, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
 import Dial from "./Dial";
 import CancelSheet from "./CancelSheet";
+import Picker from "./Picker";
+
+// 원판은 15칸 넘으면 겹쳐서 처음 8개만 돌리고, 나머지는 + 추가 화면에서 고름
+const D = S.slice(0, 8);
 
 function useCountUp(to: number) {
   const [v, setV] = useState(to);
@@ -33,8 +38,17 @@ export default function Navigator() {
   const [cut, setCut] = useState<string[]>([]);
   const [plan, setPlan] = useState<Record<string, number>>({});
   const [sheet, setSheet] = useState<string | null>(null);
+  const [picker, setPicker] = useState(false);
 
-  useEffect(() => track("landing_viewed"), []);
+  // ?s=서비스id 로 들어오면 그 해지 시트를 바로 열고, utm_source는 유입 경로로 기록
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    track("landing_viewed", { utm_source: q.get("utm_source"), service_id: q.get("s") });
+    const id = q.get("s");
+    // URL은 마운트 뒤에만 읽을 수 있어 effect에서 엶(서버 렌더와 어긋나지 않게)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (id && S.some((x) => x.service_id === id)) setSheet(id);
+  }, []);
 
   const price = (s: Service) => s.plans[plan[s.service_id] ?? 0].monthly_krw;
   const sumOf = (ids: string[], skip: string[]) => S.filter((s) => ids.includes(s.service_id) && !skip.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
@@ -42,11 +56,11 @@ export default function Navigator() {
   const saved = S.filter((s) => cut.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
   const shown = useCountUp(total);
 
-  const s = S[cur];
+  const s = D[cur];
   const on = sel.includes(s.service_id);
 
-  const toggle = () => {
-    const id = s.service_id;
+  const toggle = (id = s.service_id) => {
+    const on = sel.includes(id);
     const next = on ? sel.filter((x) => x !== id) : [...sel, id];
     const nextCut = on ? cut.filter((x) => x !== id) : cut;
     setSel(next);
@@ -65,7 +79,9 @@ export default function Navigator() {
     <main className="mx-auto flex min-h-svh max-w-[430px] flex-col overflow-hidden px-5 pt-4">
       <header className="flex items-center justify-between">
         <b className="text-xl font-extrabold">구독 정리</b>
-        <span className="rounded-full bg-chip px-3.5 py-1.5 text-sm font-bold">{sel.length}개 선택</span>
+        <button type="button" onClick={() => setPicker(true)} className="flex min-h-10 items-center gap-1 rounded-full bg-chip px-3.5 text-sm font-bold">
+          <Plus size={16} strokeWidth={3} aria-hidden />구독 추가 · {sel.length}개
+        </button>
       </header>
 
       <section className="mt-5" aria-live="polite">
@@ -76,7 +92,7 @@ export default function Navigator() {
       </section>
 
       <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
-        {sel.length === 0 && <p className="py-2 text-sm text-soft">원판을 돌려 쓰는 구독을 넣어 보세요</p>}
+        {sel.length === 0 && <p className="py-2 text-sm text-soft">원판을 돌리거나 + 구독 추가로 넣어 보세요</p>}
         {S.filter((x) => sel.includes(x.service_id)).map((x) => (
           <button
             key={x.service_id}
@@ -113,7 +129,7 @@ export default function Navigator() {
           </div>
         )}
         <div className="mt-3.5 flex justify-center gap-2">
-          <button type="button" onClick={toggle} className={`min-h-11 rounded-full px-5 font-bold ${on ? "bg-chip" : "bg-ink text-background"}`}>
+          <button type="button" onClick={() => toggle()} className={`min-h-11 rounded-full px-5 font-bold ${on ? "bg-chip" : "bg-ink text-background"}`}>
             {on ? "내 구독에서 빼기" : "내 구독에 넣기"}
           </button>
           <button type="button" onClick={() => openSheet(s.service_id)} className="min-h-11 rounded-full bg-chip px-5 font-bold">
@@ -122,7 +138,9 @@ export default function Navigator() {
         </div>
       </section>
 
-      <Dial items={S} selected={sel} onIndex={setCur} onToggle={toggle} />
+      <Dial items={D} selected={sel} onIndex={setCur} onToggle={toggle} />
+
+      <Picker open={picker} selected={sel} onToggle={toggle} onClose={() => setPicker(false)} />
 
       <p className="relative z-[2] bg-background pb-2.5 pt-1.5 text-center text-xs text-soft">
         가격은 더미값이에요. 해지 경로는 2026-12-12 공식 도움말·기사 기준이고, 결제처 공통 경로는 확인 전이에요.
