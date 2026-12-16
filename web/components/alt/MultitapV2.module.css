@@ -1,0 +1,396 @@
+/* 헤어라인 알루미늄 전원 상자. 다크는 어두운 스튜디오에서 금속이 한 단 어두워짐 */
+.board {
+  --alu-hi: #f3f4f6;
+  --alu: #d6d9dd;
+  --alu-lo: #e5e7ea;
+  --alu-edge: #b4b8be;
+  --side-hi: #b3b7bd;
+  --side-lo: #8d9198;
+  --engrave: #555a61;
+  --ink: #1d1f24;
+  --outlet: #cfdae5;
+  --outlet-edge: #9fb1c3;
+  --slot: #37404a;
+  --led-on: #ff9f1a;
+  --led-glow: rgb(255 159 26 / 0.6);
+  --led-off: #9a9ea5;
+  --cable: #1e2024;
+  --cable-hi: #4b4f56;
+  --paper: #ffffff;
+  --cut: #b4232f;
+  --gap: 36px;
+  --name-off: #4a4f56;
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.8' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.22'/%3E%3C/svg%3E");
+  --sheen: linear-gradient(115deg, transparent 18%, rgb(255 255 255 / 0.45) 36%, transparent 56%);
+  position: relative;
+  margin-top: 10px;
+  padding: 14px 18px 12px;
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .board {
+    --alu-hi: #d3d6da;
+    --alu: #959aa1;
+    --alu-lo: #a6aab0;
+    --alu-edge: #6f747b;
+    --side-hi: #6c7077;
+    --side-lo: #4b4f55;
+    --engrave: #2b2f35;
+    --outlet: #a9b9c9;
+    --outlet-edge: #7d90a4;
+    --led-glow: rgb(255 159 26 / 0.85);
+    --led-off: #5f636a;
+    --cable: #3b3e44;
+    --cable-hi: #6a6e76;
+    --paper: #eceef1;
+    --cut: #7a0d18;
+    --name-off: #2b2f35;
+  }
+}
+
+/* 영수증이 총액을 맡으므로 이 화면에선 공용 화면 위쪽 총액 칸을 숨김.
+   shortcut: Navigator를 안 고치려고 :has로 숨김, Navigator에 옵션이 생기면 그걸로 바꿀 것 */
+:global(main):has(.board) > :global(section[aria-live]) {
+  display: none;
+}
+
+/* 첫 상자 뒤에서 위로 솟은 흰 영수증. 아래쪽은 상자 뒤로 들어감 */
+.receiptWrap {
+  position: relative;
+  z-index: 1;
+  margin: 0 22px -28px;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.16));
+}
+.receipt {
+  padding: 18px 16px 44px;
+  background: var(--paper);
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+}
+.rHead {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #9a9ea5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--engrave);
+}
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+}
+.total span {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.total b {
+  margin-left: auto;
+  font-size: 24px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 7px;
+  padding: 0 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.line b {
+  font-variant-numeric: tabular-nums;
+}
+.saved {
+  color: var(--cut);
+}
+.savedYear {
+  margin-top: 2px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cut);
+}
+.hint {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--engrave);
+  word-break: keep-all;
+}
+
+.unit {
+  position: relative;
+  z-index: 2;
+  transform-origin: 50% 0;
+}
+.unit + .unit {
+  margin-top: var(--gap);
+}
+
+/* 케이블: 상자 뒤로 들어가도록 상자보다 아래 층 */
+.wallCable,
+.link {
+  position: absolute;
+  z-index: 0;
+  overflow: visible;
+}
+.wallCable {
+  left: -18px;
+  top: -14px;
+  width: 28px;
+  height: calc(50% + 14px);
+}
+.link {
+  top: calc(-50% - var(--gap));
+  height: calc(100% + var(--gap));
+  width: 24px;
+}
+.linkR {
+  right: -16px;
+}
+.linkL {
+  left: -16px;
+  transform: scaleX(-1);
+}
+.cableOut,
+.cableIn {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.cableOut {
+  stroke: var(--cable);
+  stroke-width: 8px;
+}
+.cableIn {
+  stroke: var(--cable-hi);
+  stroke-width: 2px;
+  transform: translate(-1px, -1px);
+}
+
+/* 벽에 붙은 작은 알루미늄 판 */
+.plate {
+  position: absolute;
+  z-index: 1;
+  left: -18px;
+  top: -50px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--alu-edge);
+  border-radius: 5px;
+  background: var(--brush), var(--sheen), linear-gradient(160deg, var(--alu-hi), var(--alu));
+  box-shadow: 0 4px 8px -4px rgb(0 0 0 / 0.35);
+}
+.wallPlug {
+  width: 16px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(var(--cable-hi), var(--cable));
+}
+
+/* 상자 앞 두께 면 + 바닥 그림자 */
+.side {
+  position: absolute;
+  z-index: 0;
+  left: 1px;
+  right: 1px;
+  bottom: -26px;
+  height: 44px;
+  border-radius: 0 0 7px 7px;
+  background: var(--brush), linear-gradient(var(--side-hi), var(--side-lo));
+  box-shadow: 0 16px 22px -12px rgb(0 0 0 / 0.45);
+}
+
+.box {
+  position: relative;
+  z-index: 1;
+  padding: 18px 10px 30px;
+  border: 1px solid var(--alu-edge);
+  border-radius: 6px;
+  background: var(--brush), var(--sheen), linear-gradient(165deg, var(--alu-hi), var(--alu) 55%, var(--alu-lo));
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.65);
+}
+
+/* 네 모서리 육각 나사 */
+.screws {
+  --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.3' fill='%23e8eaed' stroke='%238e939a' stroke-width='.8'/%3E%3Cpolygon points='5,3 6.7,4 6.7,6 5,7 3.3,6 3.3,4' fill='%23585d64'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  background:
+    var(--screw) 0 0 / 10px 10px no-repeat,
+    var(--screw) 100% 0 / 10px 10px no-repeat,
+    var(--screw) 0 100% / 10px 10px no-repeat,
+    var(--screw) 100% 100% / 10px 10px no-repeat;
+}
+
+/* 각인 라벨 */
+.model {
+  position: absolute;
+  left: 20px;
+  bottom: 9px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--engrave);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.5);
+}
+.model small {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 4px;
+}
+
+.cell {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 6px;
+  border-radius: 10px;
+  color: var(--ink);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button.cell {
+  cursor: pointer;
+}
+button.cell:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-acc);
+}
+
+/* 청회색 콘센트: 세로 구멍 둘 + 접지 구멍 */
+.outlet {
+  position: relative;
+  width: 58px;
+  height: 64px;
+  flex: none;
+  border: 1px solid var(--outlet-edge);
+  border-radius: 24px / 22px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--slot) 0 4.5px, transparent 5px) 50% 78% / 10px 6px no-repeat,
+    linear-gradient(var(--slot), var(--slot)) 37% 36% / 4px 15px no-repeat,
+    linear-gradient(var(--slot), var(--slot)) 63% 38% / 4px 11px no-repeat,
+    linear-gradient(170deg, #fff6, transparent 60%),
+    var(--outlet);
+  box-shadow: inset 0 -2px 3px rgb(0 0 0 / 0.12), 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+/* 콘센트 위 작은 표시등 */
+.led {
+  position: absolute;
+  top: -7px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--led-on);
+  box-shadow: 0 0 5px 1px var(--led-glow);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.led[data-off],
+.pulled .led {
+  background: var(--led-off);
+  box-shadow: none;
+}
+
+.plug {
+  position: absolute;
+  z-index: 2;
+  left: 7px;
+  top: 10px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s;
+}
+.plug > span {
+  box-shadow: 0 0 0 2px #fff, 0 3px 6px rgb(0 0 0 / 0.3);
+}
+/* 플러그 날 두 개: 뽑히면 보임 */
+.plug::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 12px;
+  bottom: -10px;
+  width: 18px;
+  height: 12px;
+  background:
+    linear-gradient(#c9ced5, #9aa0a8) 0 0 / 4px 100% no-repeat,
+    linear-gradient(#c9ced5, #9aa0a8) 100% 0 / 4px 100% no-repeat;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pulled .plug {
+  transform: translateY(-34px);
+  filter: saturate(0.35) brightness(1.08);
+}
+.pulled .plug > span {
+  box-shadow: 0 0 0 2px #fff, 0 14px 14px -6px rgb(0 0 0 / 0.35);
+}
+.pulled .plug::after {
+  opacity: 1;
+}
+button.cell:active .plug {
+  transform: translateY(1px) scale(0.97);
+}
+button.cell.pulled:active .plug {
+  transform: translateY(-31px);
+}
+
+.name {
+  display: -webkit-box;
+  width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  word-break: keep-all;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.pulled .name {
+  color: var(--name-off);
+  text-decoration: line-through;
+}
+.price {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--engrave);
+}
+.pulled .price {
+  color: var(--cut);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plug,
+  .plug::after,
+  .led {
+    transition: none;
+  }
+}

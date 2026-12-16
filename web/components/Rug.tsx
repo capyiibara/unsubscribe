@@ -1,0 +1,68 @@
+import { Badge } from "@/components/ui/badge";
+import { won, type Service } from "@/lib/data";
+
+// 서비스 아이콘 원판. vt를 주면 양탄자↔선반 사이를 옮겨 가는 장면의 짝이 됨
+export function Mark({ s, size = 52, vt }: { s: Service; size?: number; vt?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className="grid flex-none place-items-center rounded-full font-black shadow-[0_2px_6px_rgb(0_0_0/0.18)]"
+      style={{ background: s.bg, color: s.fg, width: size, height: size, fontSize: size * (s.mark.length > 1 ? 0.3 : 0.38), viewTransitionName: vt ? `svc-${s.service_id}` : undefined }}
+    >
+      {s.mark}
+    </span>
+  );
+}
+
+export type PlaceProps = { items: Service[]; cut: string[]; price: (s: Service) => number; onOpen: (id: string) => void };
+
+export default function Rug({ items, cut, price, onOpen }: PlaceProps) {
+  return (
+    <section aria-labelledby="rug-h" className="mt-5">
+      <div className="flex items-baseline justify-between">
+        <h2 id="rug-h" className="font-extrabold">
+          내 구독 <span className="tabular-nums text-acc">{items.length}</span>
+        </h2>
+        {items.length > 0 && <p className="text-[13px] text-soft">눌러서 해지 방법 보기</p>}
+      </div>
+
+      <div className="rug mt-2.5">
+        <div className="rug-field">
+          {items.length === 0 ? (
+            <p className="px-6 py-9 text-center text-[15px] font-semibold text-rug-ink">
+              아래에서 쓰는 구독을 누르면
+              <br />
+              여기 양탄자 위에 올라가요
+            </p>
+          ) : (
+            <ul className="grid grid-cols-4 items-start gap-x-0.5 gap-y-3 px-1.5 py-4">
+              {items.map((s) => {
+                const off = cut.includes(s.service_id);
+                return (
+                  <li key={s.service_id}>
+                    <button
+                      type="button"
+                      onClick={() => onOpen(s.service_id)}
+                      aria-label={`${s.name} 월 ${won(price(s))}${off ? ", 해지함" : ""}. 해지 방법 보기`}
+                      className="group flex w-full flex-col items-center gap-1 rounded-xl py-1 outline-none focus-visible:ring-3 focus-visible:ring-acc"
+                    >
+                      <span className={`relative transition-transform group-active:scale-95 ${off ? "opacity-40 grayscale" : ""}`}>
+                        <Mark s={s} vt />
+                      </span>
+                      <span className={`line-clamp-2 w-full break-keep text-center text-[11.5px] leading-tight font-bold text-rug-ink ${off ? "line-through opacity-60" : ""}`}>{s.name}</span>
+                      {off ? (
+                        <Badge variant="secondary" className="h-4.5 px-1.5 text-[11px]">해지함</Badge>
+                      ) : (
+                        <span className="text-[11px] font-semibold tabular-nums text-rug-soft">{won(price(s))}</span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

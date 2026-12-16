@@ -1,10 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { services as S, won, type Service } from "@/lib/data";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
+import { flushSync } from "react-dom";
+import { categories, services as S, won, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
-import Dial from "./Dial";
 import CancelSheet from "./CancelSheet";
+import Rug, { type PlaceProps } from "./Rug";
+import Shelf from "./Shelf";
 
 function useCountUp(to: number) {
   const [v, setV] = useState(to);
@@ -27,14 +29,29 @@ function useCountUp(to: number) {
   return v;
 }
 
-export default function Navigator() {
-  const [cur, setCur] = useState(0);
+// 아이콘이 선반에서 양탄자로 옮겨 가는 장면. 지원 안 하는 브라우저·모션 줄이기에선 바로 바뀜
+function moving(update: () => void) {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return update();
+  document.startViewTransition(() => flushSync(update));
+}
+
+// Place: 고른 구독이 모이는 가운데 영역. 기본은 양탄자, /alt/* 에서 다른 은유로 바꿔 봄
+export default function Navigator({ Place = Rug }: { Place?: ComponentType<PlaceProps> }) {
   const [sel, setSel] = useState<string[]>([]);
   const [cut, setCut] = useState<string[]>([]);
   const [plan, setPlan] = useState<Record<string, number>>({});
   const [sheet, setSheet] = useState<string | null>(null);
+  const [cat, setCat] = useState(Object.keys(categories)[0]);
 
-  useEffect(() => track("landing_viewed"), []);
+  // ?s=서비스id 로 들어오면 그 해지 시트를 바로 열고, utm_source는 유입 경로로 기록
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    track("landing_viewed", { utm_source: q.get("utm_source"), service_id: q.get("s") });
+    const id = q.get("s");
+    // URL은 마운트 뒤에만 읽을 수 있어 effect에서 엶(서버 렌더와 어긋나지 않게)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (id && S.some((x) => x.service_id === id)) setSheet(id);
+  }, []);
 
   const price = (s: Service) => s.plans[plan[s.service_id] ?? 0].monthly_krw;
   const sumOf = (ids: string[], skip: string[]) => S.filter((s) => ids.includes(s.service_id) && !skip.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
@@ -42,15 +59,14 @@ export default function Navigator() {
   const saved = S.filter((s) => cut.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
   const shown = useCountUp(total);
 
-  const s = S[cur];
-  const on = sel.includes(s.service_id);
-
-  const toggle = () => {
-    const id = s.service_id;
+  const toggle = (id: string) => {
+    const on = sel.includes(id);
     const next = on ? sel.filter((x) => x !== id) : [...sel, id];
     const nextCut = on ? cut.filter((x) => x !== id) : cut;
-    setSel(next);
-    setCut(nextCut);
+    moving(() => {
+      setSel(next);
+      setCut(nextCut);
+    });
     track("subscription_toggled", { service_id: id, total_monthly_krw: sumOf(next, nextCut) });
   };
 
@@ -60,77 +76,32 @@ export default function Navigator() {
   };
   const closeSheet = useCallback(() => setSheet(null), []);
   const sheetService = S.find((x) => x.service_id === sheet) ?? null;
+  const onRug = sel.map((id) => S.find((x) => x.service_id === id)!).filter(Boolean);
 
   return (
-    <main className="mx-auto flex min-h-svh max-w-[430px] flex-col overflow-hidden px-5 pt-4">
+    <main className="mx-auto flex min-h-svh max-w-[430px] flex-col px-5 pt-4">
       <header className="flex items-center justify-between">
-        <b className="text-xl font-extrabold">구독 정리</b>
-        <span className="rounded-full bg-chip px-3.5 py-1.5 text-sm font-bold">{sel.length}개 선택</span>
+        <h1 className="text-xl font-extrabold">구독 정리</h1>
       </header>
 
-      <section className="mt-5" aria-live="polite">
-        <p className="text-sm text-soft">한 달에 나가는 구독료</p>
+      <section className="mt-5" aria-live="polite" aria-atomic>
+        <p className="text-sm font-semibold text-soft">한 달에 나가는 구독료</p>
         <p className="text-hero font-black tracking-tight tabular-nums">{won(shown)}</p>
-        <p className="mt-1 text-soft">1년이면 <b className="text-ink">{won(total * 12)}</b></p>
-        <p className="min-h-[21px] text-sm font-bold text-warn">{saved ? `해지로 한 달 ${won(saved)}, 1년 ${won(saved * 12)} 아꼈어요` : ""}</p>
+        <p className="mt-1 text-soft">
+          1년이면 <b className="text-ink tabular-nums">{won(total * 12)}</b>
+        </p>
+        <p className="min-h-5 text-sm font-bold text-warn">{saved ? `해지로 한 달 ${won(saved)}, 1년 ${won(saved * 12)} 아꼈어요` : ""}</p>
       </section>
 
-      <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
-        {sel.length === 0 && <p className="py-2 text-sm text-soft">원판을 돌려 쓰는 구독을 넣어 보세요</p>}
-        {S.filter((x) => sel.includes(x.service_id)).map((x) => (
-          <button
-            key={x.service_id}
-            type="button"
-            onClick={() => openSheet(x.service_id)}
-            className={`flex min-h-10 flex-none items-center gap-1.5 rounded-full border border-line py-1.5 pl-1.5 pr-3 text-sm font-semibold ${cut.includes(x.service_id) ? "line-through opacity-45" : ""}`}
-          >
-            <span className="grid size-7 place-items-center rounded-full text-xs font-black" style={{ background: x.bg, color: x.fg }}>{x.mark}</span>
-            {x.name}
-          </button>
-        ))}
-      </div>
+      <Place items={onRug} cut={cut} price={price} onOpen={openSheet} />
 
-      <section className="mt-5 text-center">
-        <h1 key={s.service_id} className="h-[46px] overflow-hidden text-title font-black" aria-live="polite">
-          {[...s.name].map((c, k) => (
-            <span key={k} className="roll" style={{ animationDelay: `${k * 22}ms` }}>{c === " " ? " " : c}</span>
-          ))}
-        </h1>
-        <p className="mt-0.5 text-[15px] text-soft">월 {won(price(s))} · 1년이면 {won(price(s) * 12)}</p>
-        {s.plans.length > 1 && (
-          <div className="mt-2 flex justify-center gap-1.5">
-            {s.plans.map((p, i) => (
-              <button
-                key={p.name}
-                type="button"
-                aria-pressed={(plan[s.service_id] ?? 0) === i}
-                onClick={() => setPlan({ ...plan, [s.service_id]: i })}
-                className="min-h-9 rounded-full border border-line px-3 text-[13px] font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
-              >
-                {p.name}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className="mt-3.5 flex justify-center gap-2">
-          <button type="button" onClick={toggle} className={`min-h-11 rounded-full px-5 font-bold ${on ? "bg-chip" : "bg-ink text-background"}`}>
-            {on ? "내 구독에서 빼기" : "내 구독에 넣기"}
-          </button>
-          <button type="button" onClick={() => openSheet(s.service_id)} className="min-h-11 rounded-full bg-chip px-5 font-bold">
-            해지 방법
-          </button>
-        </div>
-      </section>
-
-      <Dial items={S} selected={sel} onIndex={setCur} onToggle={toggle} />
-
-      <p className="relative z-[2] bg-background pb-2.5 pt-1.5 text-center text-xs text-soft">
-        가격은 더미값이에요. 해지 경로는 2026-12-12 공식 도움말·기사 기준이고, 결제처 공통 경로는 확인 전이에요.
-      </p>
+      <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={toggle} />
 
       <CancelSheet
         service={sheetService}
         price={sheetService ? price(sheetService) : 0}
+        plan={sheet ? plan[sheet] ?? 0 : 0}
+        onPlan={(i) => sheet && setPlan({ ...plan, [sheet]: i })}
         cancelled={!!sheet && cut.includes(sheet)}
         onDone={(c) => {
           if (!sheet) return;

@@ -2,6 +2,7 @@
   {
     "version": "v0.1",
     "label": "MVP 1",
+    "route": "/",
     "date": "2026-12-13",
     "prd": "PRD v2",
     "headline": "원판으로 고르고, 결제처별로 해지 경로 안내",

@@ -3,18 +3,23 @@
 import { useState } from "react";
 import { Drawer } from "vaul";
 import { CircleHelp, ExternalLink, X } from "lucide-react";
-import { commonRoutes, type Channel, type Service } from "@/lib/data";
+import { commonRoutes, won, type Channel, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
+
+// 확인일이 60일 넘으면 경로가 바뀌었을 수 있음(PRD 6장)
+const isStale = (d?: string | null) => !!d && Date.now() - Date.parse(d) > 60 * 864e5;
 
 type Props = {
   service: Service | null;
   price: number;
+  plan: number;
+  onPlan: (i: number) => void;
   cancelled: boolean;
   onDone: (checked: boolean) => void;
   onClose: () => void;
 };
 
-export default function CancelSheet({ service, price, cancelled, onDone, onClose }: Props) {
+export default function CancelSheet({ service, price, plan, onPlan, cancelled, onDone, onClose }: Props) {
   const open = !!service;
   const [chan, setChan] = useState<Channel | "unknown" | null>(null);
   const [shown, setShown] = useState(service);
@@ -24,8 +29,24 @@ export default function CancelSheet({ service, price, cancelled, onDone, onClose
   const channels = s ? (Object.keys(s.channels) as Channel[]) : [];
   const route = s && chan && chan !== "unknown" ? (chan === "direct" ? s.channels.direct : s.channels[chan] ?? commonRoutes[chan]) : null;
 
+  // 기기 종류는 화면 문구에만 쓰고 저장하지 않음
+  const mobile = typeof navigator !== "undefined" && /Android|iPhone|iPad/i.test(navigator.userAgent);
+  // shortcut: Threads 인앱 브라우저 UA 문자열(Barcelona)은 추정, 실제 폰에서 확인 후 고정
+  const inApp = typeof navigator !== "undefined" && /Barcelona|Instagram|FBAN|FBAV|KAKAOTALK|Line\//i.test(navigator.userAgent);
+  const hint = !route?.where ? null
+    : inApp && route.cancel_url ? "지금은 앱 안 화면이라 로그인이 풀려 있어요. 오른쪽 위 ⋯ → 외부 브라우저로 열면 바로 가요"
+    : route.where === "web" ? (mobile ? "앱에는 해지 메뉴가 없어요. 로그인된 크롬·사파리에서 열어야 바로 가요" : "앱에는 해지 메뉴가 없어요. 웹에서만 돼요")
+    : route.where === "app" ? (mobile ? "웹에는 해지 메뉴가 없어요. 앱에서만 돼요" : "PC에서는 해지할 수 없어요. 순서를 기억해 두세요")
+    : null;
+
+  const checked = chan === "direct" ? s?.verified_at : chan && chan !== "unknown" ? commonRoutes[chan].verified_at : null;
+  const [stale, setStale] = useState(false);
+
   const pick = (c: Channel | "unknown") => {
     setChan(c);
+    // 시각은 렌더 중에 읽지 않고 고르는 순간에 계산
+    const d = c === "direct" ? s?.verified_at : c !== "unknown" ? commonRoutes[c].verified_at : null;
+    setStale(isStale(d));
     if (s) track("payment_channel_selected", { service_id: s.service_id, channel: c });
   };
 
@@ -43,11 +64,30 @@ export default function CancelSheet({ service, price, cancelled, onDone, onClose
           <>
             <div className="flex items-center gap-2.5">
               <span className="grid size-10 place-items-center rounded-full text-[15px] font-black" style={{ background: s.bg, color: s.fg }}>{s.mark}</span>
-              <Drawer.Title className="flex-1 text-sheet-title font-black">{s.name} 해지하기</Drawer.Title>
+              <div className="flex-1">
+                <Drawer.Title className="text-sheet-title font-black">{s.name} 해지하기</Drawer.Title>
+                <p className="text-sm text-soft tabular-nums">월 {won(price)} · 1년이면 {won(price * 12)}</p>
+              </div>
               <Drawer.Close aria-label="닫기" className="grid size-11 place-items-center rounded-full bg-chip">
                 <X size={20} strokeWidth={2.5} aria-hidden />
               </Drawer.Close>
             </div>
+
+            {s.plans.length > 1 && (
+              <div role="group" aria-label="요금제" className="mt-4 flex flex-wrap gap-1.5">
+                {s.plans.map((p, i) => (
+                  <button
+                    key={p.name}
+                    type="button"
+                    aria-pressed={plan === i}
+                    onClick={() => onPlan(i)}
+                    className="min-h-10 rounded-full border border-line px-3.5 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+                  >
+                    {p.name} <span className="tabular-nums opacity-70">{won(p.monthly_krw)}</span>
+                  </button>
+                ))}
+              </div>
+            )}
 
             {!channels.length ? (
               <p className="mt-4 rounded-2xl bg-chip p-4">아직 해지 경로를 확인하고 있어요. 확인되면 결제처별 단계와 확인일을 함께 보여 드릴게요.</p>
@@ -86,22 +126,25 @@ export default function CancelSheet({ service, price, cancelled, onDone, onClose
                     </ol>
                     <p className="mt-2.5 text-[13px] text-soft">
                       {route.source}
-                      {chan === "direct" && s.verified_at ? ` · ${s.verified_at} 확인` : ""}
+                      {checked ? ` · ${checked} 확인` : ""}
                     </p>
+                    {stale && <p className="mt-1 text-[13px] font-bold text-warn">확인한 지 60일이 넘어 경로가 바뀌었을 수 있어요</p>}
+                    {chan === "direct" && s.timing && <p className="mt-3 text-[14px] font-semibold">{s.timing}</p>}
+                    {hint && <p className="mt-2 text-[13px] font-bold text-warn">{hint}</p>}
                     {route.cancel_url ? (
                       <a
                         href={route.cancel_url}
                         target="_blank"
                         rel="noopener"
-                        onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price })}
+                        onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route.where, mobile, in_app: inApp, saved_monthly_krw: price })}
                         className="mt-4 flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc font-extrabold text-white"
                       >
-                        해지 페이지로 가기
+                        {inApp ? "외부 브라우저에서 해지 화면 열기" : route.where === "web" ? (mobile ? "브라우저에서 해지 화면 열기" : "웹에서 해지 화면 열기") : "해지 화면 열기"}
                         <ExternalLink size={18} strokeWidth={2.5} aria-hidden />
                       </a>
                     ) : (
                       <p className="mt-4 flex min-h-13 items-center justify-center rounded-btn bg-chip font-bold text-soft">
-                        {chan === "direct" ? "앱에서 위 순서대로 진행해요" : "기기·통신사 앱에서 위 순서대로 진행해요"}
+                        {route.where === "app" && !mobile ? "휴대폰 앱에서 위 순서대로 진행해요" : chan === "direct" ? "앱에서 위 순서대로 진행해요" : "기기·통신사 앱에서 위 순서대로 진행해요"}
                       </p>
                     )}
                     <label className="mt-3 flex min-h-11 items-center gap-2.5 font-bold">
