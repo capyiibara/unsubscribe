@@ -1,8 +1,11 @@
 import servicesJson from "@/data/services.json";
 import channelsJson from "@/data/channels.json";
+import categoriesJson from "@/data/categories.json";
 
 export type Channel = "direct" | "apple" | "google_play" | "carrier";
-export type Route = { steps: string[]; cancel_url: string | null; source: string };
+// where: 해지 메뉴가 있는 곳. web=웹에서만, app=앱·기기에서만, both=둘 다
+export type Where = "web" | "app" | "both";
+export type Route = { steps: string[]; cancel_url: string | null; source: string; where?: Where };
 export type Service = {
   service_id: string;
   name: string;
@@ -13,10 +16,16 @@ export type Service = {
   // null = 이 결제처로 가입 가능하지만 경로는 channels.json의 공통 경로를 씀
   channels: Partial<Record<Channel, Route | null>>;
   verified_at: string | null;
+  checked_at?: string | null;
+  // "지금 해지하면 손해인가"에 대한 서비스 공통 규칙 한 줄(입력 없이 보여줌)
+  timing?: string;
 };
 export type CommonRoute = Route & { label: string; verified_at: string | null };
 
 export const services = servicesJson as Service[];
 export const commonRoutes = channelsJson as Record<Exclude<Channel, "direct">, CommonRoute>;
+
+// 카테고리 이름 → 인기순 service_id 목록
+export const categories = categoriesJson as Record<string, string[]>;
 
 export const won = (n: number) => n.toLocaleString("ko-KR") + "원";
