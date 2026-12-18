@@ -81,7 +81,10 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
   return (
     <main className="mx-auto flex min-h-svh max-w-[430px] flex-col px-5 pt-4">
       <header className="flex items-center justify-between">
-        <h1 className="text-xl font-extrabold">구독 정리</h1>
+        <div>
+          <h1 className="text-xl font-extrabold">구독오프</h1>
+          <p className="text-sm text-soft">안 쓰는 구독, 플러그 뽑듯 해지 화면으로 바로</p>
+        </div>
       </header>
 
       <section className="mt-5" aria-live="polite" aria-atomic>
