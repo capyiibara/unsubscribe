@@ -12,6 +12,8 @@ export type Service = {
   mark: string;
   // 앱 아이콘(App Store에서 받아 128px로 줄임). 없으면 mark 글자를 씀
   logo?: string;
+  // 단색 배경 아이콘: 로고만 잘라 둔 그림이라 이 색 동그라미 가운데 55%로 놓음. 없으면 그림이 동그라미를 꽉 채움
+  logo_bg?: string;
   bg: string;
   fg: string;
   plans: { name: string; monthly_krw: number }[];

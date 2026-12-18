@@ -6,6 +6,10 @@ import { CircleHelp, ExternalLink, X } from "lucide-react";
 import { commonRoutes, won, type Channel, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
 import { Mark } from "@/components/Rug";
+import channelsJson from "@/data/channels.json";
+
+// 통신사 결제: 가입한 통신사의 부가서비스 해지 화면(폰은 앱, PC는 웹)
+const carriers = channelsJson.carrier.carriers;
 
 // 확인일이 60일 넘으면 경로가 바뀌었을 수 있음(PRD 6장)
 const isStale = (d?: string | null) => !!d && Date.now() - Date.parse(d) > 60 * 864e5;
@@ -58,6 +62,36 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
     : route.where === "app" ? (mobile ? "웹에는 해지 메뉴가 없어요. 앱에서만 돼요" : "PC에서는 해지할 수 없어요. 순서를 기억해 두세요")
     : null;
 
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  const web = (url: string) => ({ href: inApp ? escapeUrl(url, ua) : url, blank: !inApp });
+  // 서비스 경로에 주소가 없으면 결제처 공통 주소를 씀
+  const url = route?.cancel_url ?? (chan && chan !== "unknown" && chan !== "direct" ? commonRoutes[chan].cancel_url : null);
+  // 어느 결제처를 골라도 누를 버튼이 하나는 있게 함
+  const acts: { href: string; blank: boolean; label: string; extra?: Record<string, unknown> }[] =
+    !s ? []
+    // shortcut: 공식 해지 안내 주소가 없는 서비스는 검색으로 보냄, services.json에 cancel_url이 채워지면 아래 분기로 바뀜
+    : !channels.length || (chan === "direct" && !url && !(s.app && mobile))
+      ? [{ ...web(`https://www.google.com/search?q=${encodeURIComponent(`${s.name} 구독 해지 방법`)}`), label: `${s.name} 해지 방법 찾아보기`, extra: { search: true } }]
+    : chan === "unknown"
+      ? (/iPhone|iPad/i.test(ua) ? (["apple"] as const) : /Android/i.test(ua) ? (["google_play"] as const) : (["apple", "google_play"] as const)).map((c) => ({
+          ...web(commonRoutes[c].cancel_url!),
+          label: c === "apple" ? "Apple 구독 목록 열기" : "구글플레이 정기 결제 열기",
+          extra: { target: c },
+        }))
+    : !route ? []
+    // 앱에서만 해지되는 서비스는 폰에서 안내 글보다 앱 열기가 먼저
+    : chan === "direct" && s.app && mobile
+      ? [{ href: appUrl(s.app, ua), blank: false, label: `${s.app.label}에서 해지하러 가기`, extra: { app_open: true } }]
+    : url ? [{ ...web(url), label: inApp ? "외부 브라우저에서 해지 화면 열기" : route.where === "web" ? (mobile ? "브라우저에서 해지 화면 열기" : "웹에서 해지 화면 열기") : "해지 화면 열기" }]
+    : chan === "carrier"
+      ? carriers.map((k) => (mobile
+          ? { href: appUrl(k.app, ua), blank: false, label: k.label, extra: { carrier: k.label, app_open: true } }
+          : { ...web(k.url), label: k.label, extra: { carrier: k.label } }))
+    : [];
+  const caption = chan === "unknown" ? "앱 스토어 구독 목록에 있는지 먼저 확인해 보세요"
+    : chan === "carrier" && !url ? (mobile ? "가입한 통신사 앱을 열어요" : "가입한 통신사의 부가서비스 화면을 열어요")
+    : null;
+
   const checked = chan === "direct" ? s?.verified_at : chan && chan !== "unknown" ? commonRoutes[chan].verified_at : null;
   const [stale, setStale] = useState(false);
 
@@ -76,11 +110,13 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
       <Drawer.Overlay className="fixed inset-0 z-40 bg-black/45" />
       <Drawer.Content
         aria-describedby={undefined}
-        className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88svh] w-full max-w-[430px] overflow-auto rounded-t-sheet bg-background px-5 pb-7 pt-2.5 outline-none"
+        className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[88svh] w-full max-w-[430px] flex-col rounded-t-sheet bg-background pt-2.5 outline-none"
       >
-        <Drawer.Handle className="mb-3.5 !h-[5px] !w-10 !bg-line" />
+        <Drawer.Handle className="mb-3.5 flex-none !h-[5px] !w-10 !bg-line" />
         {s && (
           <>
+          {/* 내용만 스크롤하고 버튼 줄은 시트 아래에 붙여 둠 */}
+          <div className={`min-h-0 overflow-y-auto px-5 ${acts.length ? "pb-4" : "pb-7"}`}>
             <div className="flex items-center gap-2.5">
               <Mark s={s} size={40} />
               <div className="flex-1">
@@ -150,47 +186,45 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
                     {stale && <p className="mt-1 text-[13px] font-bold text-warn">확인한 지 60일이 넘어 경로가 바뀌었을 수 있어요</p>}
                     {chan === "direct" && s.timing && <p className="mt-3 text-[14px] font-semibold">{s.timing}</p>}
                     {hint && <p className="mt-2 text-[13px] font-bold text-warn">{hint}</p>}
-                    {route.cancel_url ? (
-                      <a
-                        href={inApp ? escapeUrl(route.cancel_url, navigator.userAgent) : route.cancel_url}
-                        target={inApp ? undefined : "_blank"}
-                        rel="noopener"
-                        onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route.where, mobile, in_app: inApp, saved_monthly_krw: price })}
-                        className="mt-4 flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc font-extrabold text-white"
-                      >
-                        {inApp ? "외부 브라우저에서 해지 화면 열기" : route.where === "web" ? (mobile ? "브라우저에서 해지 화면 열기" : "웹에서 해지 화면 열기") : "해지 화면 열기"}
-                        <ExternalLink size={18} strokeWidth={2.5} aria-hidden />
-                      </a>
-                    ) : chan === "direct" && s.app && mobile ? (
-                      <a
-                        href={appUrl(s.app, navigator.userAgent)}
-                        onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route.where, mobile, in_app: inApp, saved_monthly_krw: price, app_open: true })}
-                        className="mt-4 flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc font-extrabold text-white"
-                      >
-                        {s.app.label}에서 해지하러 가기
-                        <ExternalLink size={18} strokeWidth={2.5} aria-hidden />
-                      </a>
-                    ) : (
-                      <p className="mt-4 flex min-h-13 items-center justify-center rounded-btn bg-chip font-bold text-soft">
-                        {route.where === "app" && !mobile ? "휴대폰 앱에서 위 순서대로 진행해요" : chan === "direct" ? "앱에서 위 순서대로 진행해요" : "기기·통신사 앱에서 위 순서대로 진행해요"}
-                      </p>
-                    )}
-                    <label className="mt-3 flex min-h-11 items-center gap-2.5 font-bold">
-                      <input
-                        type="checkbox"
-                        checked={cancelled}
-                        onChange={(e) => {
-                          onDone(e.target.checked);
-                          if (e.target.checked) track("cancel_done_checked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price });
-                        }}
-                        className="size-5.5 accent-acc"
-                      />
-                      해지했어요
-                    </label>
                   </>
                 )}
               </>
             )}
+          </div>
+          {acts.length > 0 && (
+            <div className="flex-none border-t border-line px-5 pb-7 pt-3">
+              {caption && <p className="mb-2 text-[13px] font-bold text-soft">{caption}</p>}
+              <div className={acts.length === 1 ? "" : acts.length === 2 ? "grid grid-cols-2 gap-2" : "grid grid-cols-3 gap-2"}>
+                {acts.map((a) => (
+                  <a
+                    key={a.href}
+                    href={a.href}
+                    target={a.blank ? "_blank" : undefined}
+                    rel="noopener"
+                    onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route?.where, mobile, in_app: inApp, saved_monthly_krw: price, ...a.extra })}
+                    className="flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc px-2 text-center font-extrabold text-white"
+                  >
+                    {a.label}
+                    <ExternalLink size={18} strokeWidth={2.5} aria-hidden className="flex-none" />
+                  </a>
+                ))}
+              </div>
+              {route && (
+                <label className="mt-3 flex min-h-11 items-center gap-2.5 font-bold">
+                  <input
+                    type="checkbox"
+                    checked={cancelled}
+                    onChange={(e) => {
+                      onDone(e.target.checked);
+                      if (e.target.checked) track("cancel_done_checked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price });
+                    }}
+                    className="size-5.5 accent-acc"
+                  />
+                  해지했어요
+                </label>
+              )}
+            </div>
+          )}
           </>
         )}
       </Drawer.Content>

@@ -6,11 +6,11 @@ export function Mark({ s, size = 52, vt }: { s: Service; size?: number; vt?: boo
   return (
     <span
       aria-hidden
-      className="grid flex-none place-items-center overflow-hidden rounded-full font-black shadow-[0_2px_6px_rgb(0_0_0/0.18)]"
-      style={{ background: s.bg, color: s.fg, width: size, height: size, fontSize: size * (s.mark.length > 1 ? 0.3 : 0.38), viewTransitionName: vt ? `svc-${s.service_id}` : undefined }}
+      className="grid flex-none place-items-center overflow-hidden rounded-full font-black shadow-[0_0_0_1px_rgb(255_255_255/0.22),0_2px_6px_rgb(0_0_0/0.18)]"
+      style={{ background: s.logo_bg ?? s.bg, color: s.fg, width: size, height: size, fontSize: size * (s.mark.length > 1 ? 0.3 : 0.38), viewTransitionName: vt ? `svc-${s.service_id}` : undefined }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- 128px로 미리 줄인 아이콘이라 최적화 불필요 */}
-      {s.logo ? <img src={s.logo} alt="" width={size} height={size} loading="lazy" className="size-full object-cover" /> : s.mark}
+      {s.logo ? <img src={s.logo} alt="" width={size} height={size} loading="lazy" className={s.logo_bg ? "size-[55%] object-contain" : "size-full object-cover"} /> : s.mark}
     </span>
   );
 }
