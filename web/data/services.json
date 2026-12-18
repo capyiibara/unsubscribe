@@ -941,23 +941,6 @@
   "logo_bg": "#ffffff"
  },
  {
-  "service_id": "cu",
-  "name": "CU 구독",
-  "mark": "CU",
-  "bg": "#f3fbe8",
-  "fg": "#7b3fb0",
-  "plans": [
-   {
-    "name": "기본",
-    "monthly_krw": 3900
-   }
-  ],
-  "channels": {},
-  "verified_at": null,
-  "logo": "/logos/cu.png",
-  "logo_bg": "#671ed2"
- },
- {
   "service_id": "icloud",
   "name": "아이클라우드+",
   "mark": "☁",
