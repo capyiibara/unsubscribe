@@ -10,10 +10,14 @@ export type Service = {
   service_id: string;
   name: string;
   mark: string;
-  // 앱 아이콘(App Store에서 받아 128px로 줄임). 없으면 mark 글자를 씀
+  // 구글플레이 앱 아이콘(128px) 또는 공식 로고 SVG. 없으면 mark 글자를 씀
   logo?: string;
   // 단색 배경 아이콘: 로고만 잘라 둔 그림이라 이 색 동그라미 가운데 55%로 놓음. 없으면 그림이 동그라미를 꽉 채움
   logo_bg?: string;
+  // 단색 로고 SVG를 흰색으로 칠해 보여 줌
+  logo_white?: boolean;
+  // 로고가 놓이는 칸 크기(동그라미 대비 %). 기본 55, 가로로 긴 글자 로고만 키움
+  logo_size?: number;
   bg: string;
   fg: string;
   plans: { name: string; monthly_krw: number }[];
