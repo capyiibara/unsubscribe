@@ -10,7 +10,7 @@ export function Mark({ s, size = 52, vt }: { s: Service; size?: number; vt?: boo
       style={{ background: s.logo_bg ?? s.bg, color: s.fg, width: size, height: size, fontSize: size * (s.mark.length > 1 ? 0.3 : 0.38), viewTransitionName: vt ? `svc-${s.service_id}` : undefined }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- 128px로 미리 줄인 아이콘·SVG라 최적화 불필요 */}
-      {s.logo ? <img src={s.logo} alt="" width={size} height={size} loading="lazy" className={s.logo_bg ? `object-contain${s.logo_white ? " brightness-0 invert" : ""}` : "size-full object-cover"} style={s.logo_bg ? { width: `${s.logo_size ?? 55}%`, height: `${s.logo_size ?? 55}%` } : undefined} /> : s.mark}
+      {s.logo ? <img src={s.logo} alt="" width={size} height={size} loading="lazy" className={!s.logo_bg ? "size-full object-cover" : s.logo_white ? "object-contain brightness-0 invert" : "object-contain"} style={s.logo_bg ? { width: `${s.logo_size ?? 55}%`, height: `${s.logo_size ?? 55}%` } : undefined} /> : s.mark}
     </span>
   );
 }
