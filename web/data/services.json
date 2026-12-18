@@ -507,31 +507,6 @@
   "logo_bg": "#f9e000"
  },
  {
-  "service_id": "kakaogolf",
-  "name": "카카오골프예약",
-  "mark": "⛳",
-  "bg": "#16a34a",
-  "fg": "#ffffff",
-  "plans": [
-   {
-    "name": "기본",
-    "monthly_krw": 9900
-   }
-  ],
-  "channels": {
-   "direct": {
-    "steps": [
-     "멤버십 해지 메뉴"
-    ],
-    "cancel_url": "https://cf-images.kakao.golf/appText/terms_membership.html",
-    "source": "공식: 카카오골프예약 멤버십 이용약관 제11조(앱 해지 메뉴) · 2026-12-18 확인",
-    "where": "app"
-   }
-  },
-  "verified_at": null,
-  "logo": "/logos/kakaogolf.png"
- },
- {
   "service_id": "snow",
   "name": "스노우",
   "mark": "⚡",
