@@ -37,9 +37,10 @@
  ],
  "AI": [
   "chatgpt",
-  "claude",
   "gemini",
+  "claude",
   "copilot",
+  "grok",
   "perplexity",
   "midjourney"
  ],

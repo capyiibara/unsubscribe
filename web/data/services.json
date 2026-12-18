@@ -701,6 +701,51 @@
   "logo_bg": "#1e1e1e"
  },
  {
+  "service_id": "grok",
+  "name": "그록",
+  "mark": "G",
+  "bg": "#000000",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Plus",
+    "monthly_krw": 10000
+   },
+   {
+    "name": "Premium",
+    "monthly_krw": 45000
+   },
+   {
+    "name": "Super",
+    "monthly_krw": 150000
+   },
+   {
+    "name": "Ultra",
+    "monthly_krw": 295000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "설정",
+     "결제(Billing)",
+     "구독 관리",
+     "구독 취소"
+    ],
+    "cancel_url": "https://grok.com/?_s=billing",
+    "source": "공식: docs.grok.com/grok/faq 'How do I cancel or manage my SuperGrok subscription?' · 가격은 grok.com/plans(세금 별도) · 2026-12-18 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-12",
+  "timing": "갱신 24시간 전까지 해지해야 다음 요금이 안 나가요",
+  "logo": "/logos/grok.png",
+  "logo_bg": "#000000"
+ },
+ {
   "service_id": "millie",
   "name": "밀리의서재",
   "mark": "m",
