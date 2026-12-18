@@ -35,7 +35,8 @@
    "carrier": null
   },
   "verified_at": "2026-12-12",
-  "timing": "지금 해지해도 이번 결제 기간 끝까지 볼 수 있어요"
+  "timing": "지금 해지해도 이번 결제 기간 끝까지 볼 수 있어요",
+  "logo": "/logos/netflix.png"
  },
  {
   "service_id": "coupang",
@@ -69,7 +70,8 @@
    "label": "쿠팡",
    "ios": "https://apps.apple.com/kr/app/id454434967",
    "android": "com.coupang.mobile"
-  }
+  },
+  "logo": "/logos/coupang.png"
  },
  {
   "service_id": "baemin",
@@ -102,7 +104,8 @@
    "label": "배민",
    "ios": "https://apps.apple.com/kr/app/id378084485",
    "android": "com.sampleapp"
-  }
+  },
+  "logo": "/logos/baemin.png"
  },
  {
   "service_id": "youtube",
@@ -137,7 +140,8 @@
    "carrier": null
   },
   "verified_at": "2026-12-12",
-  "timing": "지금 해지해도 결제 기간 마지막 날까지 혜택이 남아요"
+  "timing": "지금 해지해도 결제 기간 마지막 날까지 혜택이 남아요",
+  "logo": "/logos/youtube.png"
  },
  {
   "service_id": "chatgpt",
@@ -168,7 +172,8 @@
    "google_play": null
   },
   "verified_at": "2026-12-12",
-  "timing": "다음 결제 24시간 전까지 해지해야 요금이 안 나가요. 기간 끝까지는 써요"
+  "timing": "다음 결제 24시간 전까지 해지해야 요금이 안 나가요. 기간 끝까지는 써요",
+  "logo": "/logos/chatgpt.png"
  },
  {
   "service_id": "tving",
@@ -198,7 +203,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "결제 예정일 전날까지 해지해야 해요. 만료일까지는 써요"
+  "timing": "결제 예정일 전날까지 해지해야 해요. 만료일까지는 써요",
+  "logo": "/logos/tving.png"
  },
  {
   "service_id": "disney",
@@ -237,7 +243,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-12",
-  "timing": "결제 주기 끝까지 볼 수 있고, 그 전엔 다시 되돌릴 수 있어요"
+  "timing": "결제 주기 끝까지 볼 수 있고, 그 전엔 다시 되돌릴 수 있어요",
+  "logo": "/logos/disney.png"
  },
  {
   "service_id": "melon",
@@ -276,7 +283,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "정기결제 해지는 다음 결제일까지 쓰고, 중도해지는 바로 끝나요"
+  "timing": "정기결제 해지는 다음 결제일까지 쓰고, 중도해지는 바로 끝나요",
+  "logo": "/logos/melon.png"
  },
  {
   "service_id": "coupangplay",
@@ -291,7 +299,8 @@
    }
   ],
   "channels": {},
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/coupangplay.png"
  },
  {
   "service_id": "applemusic",
@@ -325,7 +334,8 @@
    "google_play": null
   },
   "verified_at": null,
-  "checked_at": "2026-10"
+  "checked_at": "2026-10",
+  "logo": "/logos/applemusic.png"
  },
  {
   "service_id": "spotify",
@@ -367,7 +377,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "다음 청구일까지 Premium을 쓰고, 플레이리스트는 남아요"
+  "timing": "다음 청구일까지 Premium을 쓰고, 플레이리스트는 남아요",
+  "logo": "/logos/spotify.png"
  },
  {
   "service_id": "ytmusic",
@@ -398,7 +409,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "지금 해지해도 결제 기간 마지막 날까지 혜택이 남아요"
+  "timing": "지금 해지해도 결제 기간 마지막 날까지 혜택이 남아요",
+  "logo": "/logos/ytmusic.png"
  },
  {
   "service_id": "genie",
@@ -432,7 +444,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "자동 결제를 해지해도 만료일까지 써요"
+  "timing": "자동 결제를 해지해도 만료일까지 써요",
+  "logo": "/logos/genie.png"
  },
  {
   "service_id": "emoticon",
@@ -463,7 +476,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "해지 예약은 다음 결제일까지 쓰고, 바로 해지하면 남은 기간만큼 환불돼요"
+  "timing": "해지 예약은 다음 결제일까지 쓰고, 바로 해지하면 남은 기간만큼 환불돼요",
+  "logo": "/logos/emoticon.png"
  },
  {
   "service_id": "kakaogolf",
@@ -478,7 +492,8 @@
    }
   ],
   "channels": {},
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/kakaogolf.png"
  },
  {
   "service_id": "snow",
@@ -496,7 +511,8 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/snow.png"
  },
  {
   "service_id": "discord",
@@ -523,7 +539,8 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/discord.png"
  },
  {
   "service_id": "applearcade",
@@ -569,7 +586,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "다음 결제 24시간 전까지 해지해야 요금이 안 나가요. 기간 끝까지는 써요"
+  "timing": "다음 결제 24시간 전까지 해지해야 요금이 안 나가요. 기간 끝까지는 써요",
+  "logo": "/logos/claude.png"
  },
  {
   "service_id": "gemini",
@@ -598,7 +616,8 @@
    "google_play": null
   },
   "verified_at": null,
-  "checked_at": "2026-10"
+  "checked_at": "2026-10",
+  "logo": "/logos/gemini.png"
  },
  {
   "service_id": "copilot",
@@ -613,7 +632,8 @@
    }
   ],
   "channels": {},
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/copilot.png"
  },
  {
   "service_id": "perplexity",
@@ -643,7 +663,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "결제 주기 끝까지 Pro를 써요"
+  "timing": "결제 주기 끝까지 Pro를 써요",
+  "logo": "/logos/perplexity.png"
  },
  {
   "service_id": "millie",
@@ -673,7 +694,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "기간 끝까지 써요. 첫 달 무료 중에 해지하면 바로 끝나요"
+  "timing": "기간 끝까지 써요. 첫 달 무료 중에 해지하면 바로 끝나요",
+  "logo": "/logos/millie.png"
  },
  {
   "service_id": "duolingo",
@@ -691,7 +713,8 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/duolingo.png"
  },
  {
   "service_id": "class101",
@@ -706,7 +729,8 @@
    }
   ],
   "channels": {},
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/class101.png"
  },
  {
   "service_id": "vocab",
@@ -724,7 +748,8 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/vocab.png"
  },
  {
   "service_id": "speak",
@@ -742,7 +767,8 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/speak.png"
  },
  {
   "service_id": "tuniverse",
@@ -759,7 +785,8 @@
   "channels": {
    "carrier": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/tuniverse.png"
  },
  {
   "service_id": "kurly",
@@ -789,7 +816,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "7일 안이고 혜택을 안 썼으면 결제 취소돼요. 아니면 다음 결제일까지 유지돼요"
+  "timing": "7일 안이고 혜택을 안 썼으면 결제 취소돼요. 아니면 다음 결제일까지 유지돼요",
+  "logo": "/logos/kurly.png"
  },
  {
   "service_id": "goodnotes",
@@ -806,7 +834,8 @@
   "channels": {
    "apple": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/goodnotes.png"
  },
  {
   "service_id": "timeblocks",
@@ -824,7 +853,8 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/timeblocks.png"
  },
  {
   "service_id": "cu",
@@ -839,7 +869,8 @@
    }
   ],
   "channels": {},
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/cu.png"
  },
  {
   "service_id": "icloud",
@@ -896,7 +927,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-12",
-  "timing": "이번 회차 기간까지 혜택이 유지돼요"
+  "timing": "이번 회차 기간까지 혜택이 유지돼요",
+  "logo": "/logos/naverplus.png"
  },
  {
   "service_id": "talkdrawer",
@@ -911,7 +943,8 @@
    }
   ],
   "channels": {},
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/talkdrawer.png"
  },
  {
   "service_id": "adobe",
@@ -974,7 +1007,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "기간 끝까지 유료 기능을 쓰고, 디자인은 그대로 남아요"
+  "timing": "기간 끝까지 유료 기능을 쓰고, 디자인은 그대로 남아요",
+  "logo": "/logos/canva.png"
  },
  {
   "service_id": "figma",
@@ -989,7 +1023,8 @@
    }
   ],
   "channels": {},
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/figma.png"
  },
  {
   "service_id": "capcut",
@@ -1007,7 +1042,8 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/capcut.png"
  },
  {
   "service_id": "miricanvas",
@@ -1022,7 +1058,8 @@
    }
   ],
   "channels": {},
-  "verified_at": null
+  "verified_at": null,
+  "logo": "/logos/miricanvas.png"
  },
  {
   "service_id": "appletv",
@@ -1052,7 +1089,8 @@
    "google_play": null
   },
   "verified_at": null,
-  "checked_at": "2026-10"
+  "checked_at": "2026-10",
+  "logo": "/logos/appletv.png"
  },
  {
   "service_id": "flo",
@@ -1082,7 +1120,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "결제일 하루 전까지 해지 예약해야 해요. 이용권은 종료일까지 써요"
+  "timing": "결제일 하루 전까지 해지 예약해야 해요. 이용권은 종료일까지 써요",
+  "logo": "/logos/flo.png"
  },
  {
   "service_id": "googleone",
@@ -1112,7 +1151,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "결제 주기 끝까지 저장공간을 그대로 써요"
+  "timing": "결제 주기 끝까지 저장공간을 그대로 써요",
+  "logo": "/logos/googleone.png"
  },
  {
   "service_id": "laftel",
@@ -1141,7 +1181,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "남은 기간은 그대로 쓰고 다음 결제만 멈춰요"
+  "timing": "남은 기간은 그대로 쓰고 다음 결제만 멈춰요",
+  "logo": "/logos/laftel.png"
  },
  {
   "service_id": "ms365",
@@ -1235,7 +1276,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "다음 결제일 전에 갱신을 멈춰야 해요. 안 썼다면 7일 안에 청약 철회돼요"
+  "timing": "다음 결제일 전에 갱신을 멈춰야 해요. 안 썼다면 7일 안에 청약 철회돼요",
+  "logo": "/logos/nintendo.png"
  },
  {
   "service_id": "notion",
@@ -1266,7 +1308,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "결제 주기 끝까지 유료 기능을 써요"
+  "timing": "결제 주기 끝까지 유료 기능을 써요",
+  "logo": "/logos/notion.png"
  },
  {
   "service_id": "psplus",
@@ -1296,7 +1339,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "14일 안이면 전액 환불, 그 뒤엔 남은 기간만큼 환불돼요"
+  "timing": "14일 안이면 전액 환불, 그 뒤엔 남은 기간만큼 환불돼요",
+  "logo": "/logos/psplus.png"
  },
  {
   "service_id": "ridi",
@@ -1326,7 +1370,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "표시된 이용 기간까지 써요"
+  "timing": "표시된 이용 기간까지 써요",
+  "logo": "/logos/ridi.png"
  },
  {
   "service_id": "vibe",
@@ -1357,7 +1402,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "이번 회차 남은 기간까지 써요"
+  "timing": "이번 회차 남은 기간까지 써요",
+  "logo": "/logos/vibe.png"
  },
  {
   "service_id": "watcha",
@@ -1387,7 +1433,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "만료 전에 해지해도 남은 날짜만큼 환불되지 않아요"
+  "timing": "만료 전에 해지해도 남은 날짜만큼 환불되지 않아요",
+  "logo": "/logos/watcha.png"
  },
  {
   "service_id": "wavve",
@@ -1417,7 +1464,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "결제일 전날까지 해지해야 반영돼요"
+  "timing": "결제일 전날까지 해지해야 반영돼요",
+  "logo": "/logos/wavve.png"
  },
  {
   "service_id": "welaaa",
@@ -1446,7 +1494,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "만료 24시간 전까지 해지해야 해요. 무료 기간 중이면 바로 끝날 수 있어요"
+  "timing": "만료 24시간 전까지 해지해야 해요. 무료 기간 중이면 바로 끝날 수 있어요",
+  "logo": "/logos/welaaa.png"
  },
  {
   "service_id": "xbox",
@@ -1476,7 +1525,8 @@
   },
   "verified_at": null,
   "checked_at": "2026-10",
-  "timing": "만료일까지 쓸 수 있고, 남은 기간만큼 환불받고 바로 끝낼 수도 있어요"
+  "timing": "만료일까지 쓸 수 있고, 남은 기간만큼 환불받고 바로 끝낼 수도 있어요",
+  "logo": "/logos/xbox.png"
  },
  {
   "service_id": "yogipass",
@@ -1511,6 +1561,7 @@
    "label": "요기요",
    "ios": "https://apps.apple.com/kr/app/id543831532",
    "android": "com.fineapp.yogiyo"
-  }
+  },
+  "logo": "/logos/yogipass.png"
  }
 ]

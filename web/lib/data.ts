@@ -10,6 +10,8 @@ export type Service = {
   service_id: string;
   name: string;
   mark: string;
+  // 앱 아이콘(App Store에서 받아 128px로 줄임). 없으면 mark 글자를 씀
+  logo?: string;
   bg: string;
   fg: string;
   plans: { name: string; monthly_krw: number }[];

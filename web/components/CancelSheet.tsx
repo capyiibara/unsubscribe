@@ -5,6 +5,7 @@ import { Drawer } from "vaul";
 import { CircleHelp, ExternalLink, X } from "lucide-react";
 import { commonRoutes, won, type Channel, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
+import { Mark } from "@/components/Rug";
 
 // 확인일이 60일 넘으면 경로가 바뀌었을 수 있음(PRD 6장)
 const isStale = (d?: string | null) => !!d && Date.now() - Date.parse(d) > 60 * 864e5;
@@ -81,7 +82,7 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
         {s && (
           <>
             <div className="flex items-center gap-2.5">
-              <span className="grid size-10 place-items-center rounded-full text-[15px] font-black" style={{ background: s.bg, color: s.fg }}>{s.mark}</span>
+              <Mark s={s} size={40} />
               <div className="flex-1">
                 <Drawer.Title className="text-sheet-title font-black">{s.name} 해지하기</Drawer.Title>
                 <p className="text-sm text-soft tabular-nums">월 {won(price)} · 1년이면 {won(price * 12)}</p>
