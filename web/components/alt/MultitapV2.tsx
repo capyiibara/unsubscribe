@@ -42,6 +42,7 @@ export default function MultitapV2({ items, cut, price, onOpen }: PlaceProps) {
               </p>
             )}
             {saved > 0 && <p className={s_.savedYear}>1년이면 {won(saved * 12)} 아껴요</p>}
+            {items.length > 0 && <p className={s_.fine}>공식 원화 가격 기준 · 달러로 결제했다면 환율·수수료로 조금 달라져요</p>}
             {items.length === 0 && <p className={s_.hint}>쓰는 구독을 누르면 멀티탭에 하나씩 꽂혀요</p>}
             {items.length > 0 && live.length === 0 && <p className={s_.hint}>다 뽑았어요. 이제 새는 돈이 없어요</p>}
           </div>
