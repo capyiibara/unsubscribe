@@ -9,6 +9,8 @@ const NAMES = Object.keys(categories);
 const byId = (id: string) => services.find((s) => s.service_id === id);
 // 띄어쓰기·대소문자 무시하고 한글 이름이나 영문 id로 찾음 ("넷플", "netflix", "유튜브프리미엄")
 const norm = (t: string) => t.toLowerCase().replace(/\s+/g, "");
+// 전체: categories.json의 '전체'(많이 쓰는 순) 먼저, 나머지 서비스는 그 뒤에
+const ALL = [...categories["전체"], ...services.map((s) => s.service_id).filter((id) => !categories["전체"].includes(id))];
 
 type Props = { cat: string; onCat: (c: string) => void; selected: string[]; onToggle: (id: string) => void };
 
@@ -17,7 +19,7 @@ export default function Shelf({ cat, onCat, selected, onToggle }: Props) {
   const query = norm(q);
   const list = query
     ? services.filter((s) => norm(s.name).includes(query) || s.service_id.includes(query))
-    : categories[cat].map(byId).filter((s): s is Service => !!s);
+    : (cat === "전체" ? ALL : categories[cat]).map(byId).filter((s): s is Service => !!s);
 
   return (
     <section aria-labelledby="shelf-h" className="mt-7">
