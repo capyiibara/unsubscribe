@@ -19,6 +19,8 @@ export type Service = {
   checked_at?: string | null;
   // "지금 해지하면 손해인가"에 대한 서비스 공통 규칙 한 줄(입력 없이 보여줌)
   timing?: string;
+  // 앱에서만 해지되는 서비스: 폰에서 앱을 여는 데 씀(ios=App Store 주소, android=패키지 이름)
+  app?: { label: string; ios: string; android: string };
 };
 export type CommonRoute = Route & { label: string; verified_at: string | null };
 

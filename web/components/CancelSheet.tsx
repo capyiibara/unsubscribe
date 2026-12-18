@@ -21,6 +21,12 @@ const escapeUrl = (url: string, ua: string) => {
   return url;
 };
 
+// 앱 열기: 안드로이드는 앱을 바로 열고 없으면 Play 스토어, 아이폰은 App Store 화면(설치돼 있으면 '열기')
+const appUrl = (app: NonNullable<Service["app"]>, ua: string) =>
+  /Android/i.test(ua)
+    ? `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${app.android};S.browser_fallback_url=${encodeURIComponent(`https://play.google.com/store/apps/details?id=${app.android}`)};end`
+    : app.ios;
+
 type Props = {
   service: Service | null;
   price: number;
@@ -152,6 +158,15 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
                         className="mt-4 flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc font-extrabold text-white"
                       >
                         {inApp ? "외부 브라우저에서 해지 화면 열기" : route.where === "web" ? (mobile ? "브라우저에서 해지 화면 열기" : "웹에서 해지 화면 열기") : "해지 화면 열기"}
+                        <ExternalLink size={18} strokeWidth={2.5} aria-hidden />
+                      </a>
+                    ) : chan === "direct" && s.app && mobile ? (
+                      <a
+                        href={appUrl(s.app, navigator.userAgent)}
+                        onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route.where, mobile, in_app: inApp, saved_monthly_krw: price, app_open: true })}
+                        className="mt-4 flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc font-extrabold text-white"
+                      >
+                        {s.app.label}에서 해지하러 가기
                         <ExternalLink size={18} strokeWidth={2.5} aria-hidden />
                       </a>
                     ) : (

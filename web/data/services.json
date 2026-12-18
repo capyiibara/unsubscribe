@@ -64,7 +64,12 @@
    }
   },
   "verified_at": "2026-12-12",
-  "timing": "쿠팡플레이 패스를 쓰고 있다면 패스부터 해지해야 해요"
+  "timing": "쿠팡플레이 패스를 쓰고 있다면 패스부터 해지해야 해요",
+  "app": {
+   "label": "쿠팡",
+   "ios": "https://apps.apple.com/kr/app/id454434967",
+   "android": "com.coupang.mobile"
+  }
  },
  {
   "service_id": "baemin",
@@ -92,7 +97,12 @@
     "where": "app"
    }
   },
-  "verified_at": "2026-12-12"
+  "verified_at": "2026-12-12",
+  "app": {
+   "label": "배민",
+   "ios": "https://apps.apple.com/kr/app/id378084485",
+   "android": "com.sampleapp"
+  }
  },
  {
   "service_id": "youtube",
@@ -1661,6 +1671,11 @@
   },
   "verified_at": null,
   "checked_at": "2026-12",
-  "timing": "결제일 당일엔 해지가 안 돼요. 7일 안에 혜택을 안 썼으면 전액 환불돼요"
+  "timing": "결제일 당일엔 해지가 안 돼요. 7일 안에 혜택을 안 썼으면 전액 환불돼요",
+  "app": {
+   "label": "요기요",
+   "ios": "https://apps.apple.com/kr/app/id543831532",
+   "android": "com.fineapp.yogiyo"
+  }
  }
 ]
