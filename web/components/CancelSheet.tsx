@@ -9,6 +9,18 @@ import { track } from "@/lib/track";
 // 확인일이 60일 넘으면 경로가 바뀌었을 수 있음(PRD 6장)
 const isStale = (d?: string | null) => !!d && Date.now() - Date.parse(d) > 60 * 864e5;
 
+// 앱 안 브라우저(스레드 등)에서 로그인된 바깥 브라우저·스토어 앱으로 넘기는 주소
+// shortcut: 스레드가 이 형식을 막는지는 실제 폰에서 확인 전, 막히면 hint의 ⋯ 안내로 대신함
+const escapeUrl = (url: string, ua: string) => {
+  const rest = url.replace(/^https:\/\//, "");
+  if (/Android/i.test(ua)) {
+    const pkg = url.startsWith("https://play.google.com/") ? "com.android.vending" : "com.android.chrome";
+    return `intent://${rest}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(url)};end`;
+  }
+  if (/iPhone|iPad/i.test(ua)) return `x-safari-https://${rest}`; // iOS 17+
+  return url;
+};
+
 type Props = {
   service: Service | null;
   price: number;
@@ -34,7 +46,7 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
   // shortcut: Threads 인앱 브라우저 UA 문자열(Barcelona)은 추정, 실제 폰에서 확인 후 고정
   const inApp = typeof navigator !== "undefined" && /Barcelona|Instagram|FBAN|FBAV|KAKAOTALK|Line\//i.test(navigator.userAgent);
   const hint = !route?.where ? null
-    : inApp && route.cancel_url ? "지금은 앱 안 화면이라 로그인이 풀려 있어요. 오른쪽 위 ⋯ → 외부 브라우저로 열면 바로 가요"
+    : inApp && route.cancel_url ? "버튼을 눌러도 안 열리면 오른쪽 위 ⋯ → 외부 브라우저로 열어 주세요. 앱 안 화면은 로그인이 풀려 있어요"
     : route.where === "web" ? (mobile ? "앱에는 해지 메뉴가 없어요. 로그인된 크롬·사파리에서 열어야 바로 가요" : "앱에는 해지 메뉴가 없어요. 웹에서만 돼요")
     : route.where === "app" ? (mobile ? "웹에는 해지 메뉴가 없어요. 앱에서만 돼요" : "PC에서는 해지할 수 없어요. 순서를 기억해 두세요")
     : null;
@@ -133,8 +145,8 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
                     {hint && <p className="mt-2 text-[13px] font-bold text-warn">{hint}</p>}
                     {route.cancel_url ? (
                       <a
-                        href={route.cancel_url}
-                        target="_blank"
+                        href={inApp ? escapeUrl(route.cancel_url, navigator.userAgent) : route.cancel_url}
+                        target={inApp ? undefined : "_blank"}
                         rel="noopener"
                         onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route.where, mobile, in_app: inApp, saved_monthly_krw: price })}
                         className="mt-4 flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc font-extrabold text-white"
