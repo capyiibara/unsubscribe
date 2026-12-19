@@ -60,7 +60,7 @@
 .receiptWrap {
   position: relative;
   z-index: 1;
-  margin: 0 46px -28px 22px;
+  margin: 0 34px -28px 34px; /* 좌우 같게: 멀티탭 상자 가운데에 맞춤 */
   filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.16));
 }
 .receipt {

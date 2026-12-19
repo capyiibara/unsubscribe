@@ -193,7 +193,7 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
             setSharing(true);
             track("share_card_opened", { step: lv.step });
           }}
-          className="mx-auto mt-4 flex min-h-11 items-center gap-2 rounded-chip border border-line px-4 text-label font-bold text-ink active:bg-chip"
+          className="mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-chip border border-line px-4 text-label font-bold text-ink active:bg-chip"
         >
           <Share2 size={16} aria-hidden />
           내 구독 영수증 뽑기
