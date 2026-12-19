@@ -40,8 +40,6 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
   const [sel, setSel] = useState<string[]>([]);
   const [cut, setCut] = useState<string[]>([]);
   const [plan, setPlan] = useState<Record<string, number>>({});
-  // 나눠 내는 인원. 영수증·멀티탭 금액은 내 몫(요금 ÷ 인원)으로 계산
-  const [share, setShare] = useState<Record<string, number>>({});
   const [sheet, setSheet] = useState<string | null>(null);
   const [cat, setCat] = useState(Object.keys(categories)[0]);
 
@@ -55,7 +53,7 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
     if (id && S.some((x) => x.service_id === id)) setSheet(id);
   }, []);
 
-  const price = (s: Service) => Math.round(s.plans[plan[s.service_id] ?? 0].monthly_krw / (share[s.service_id] ?? 1));
+  const price = (s: Service) => s.plans[plan[s.service_id] ?? 0].monthly_krw;
   const sumOf = (ids: string[], skip: string[]) => S.filter((s) => ids.includes(s.service_id) && !skip.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
   const total = sumOf(sel, cut);
   const saved = S.filter((s) => cut.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
@@ -107,12 +105,6 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
         price={sheetService ? price(sheetService) : 0}
         plan={sheet ? plan[sheet] ?? 0 : 0}
         onPlan={(i) => sheet && setPlan({ ...plan, [sheet]: i })}
-        people={sheet ? share[sheet] ?? 1 : 1}
-        onPeople={(n) => {
-          if (!sheet) return;
-          setShare({ ...share, [sheet]: n });
-          track("share_people_selected", { service_id: sheet, people: n });
-        }}
         cancelled={!!sheet && cut.includes(sheet)}
         onDone={(c) => {
           if (!sheet) return;

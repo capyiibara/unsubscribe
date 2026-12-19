@@ -32,40 +32,23 @@ const appUrl = (app: NonNullable<Service["app"]>, ua: string) =>
     ? `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${app.android};S.browser_fallback_url=${encodeURIComponent(`https://play.google.com/store/apps/details?id=${app.android}`)};end`
     : app.ios;
 
-// 나눠 내는 구독을 공유 서비스로 낼 때 파티를 나가는 곳
-// shortcut: 앱 안 메뉴 이름은 확인 전이라 단계는 일반 문구, 확인되면 앱별 단계로 바꿈
-const parties = [
-  { label: "피클플러스", web: "https://pickle.plus", app: { label: "피클플러스", ios: "https://apps.apple.com/kr/app/id6474522879", android: "com.picklepluswebview" } },
-  { label: "링키드", web: "https://apps.apple.com/kr/app/id1553412232", app: { label: "링키드", ios: "https://apps.apple.com/kr/app/id1553412232", android: "com.peachgrove.linkid" } },
-] as const;
-type Payer = "me" | "other" | "party";
-
 type Props = {
   service: Service | null;
   price: number;
   plan: number;
   onPlan: (i: number) => void;
-  people: number;
-  onPeople: (n: number) => void;
   cancelled: boolean;
   onDone: (checked: boolean) => void;
   onClose: () => void;
 };
 
-export default function CancelSheet({ service, price, plan, onPlan, people, onPeople, cancelled, onDone, onClose }: Props) {
+export default function CancelSheet({ service, price, plan, onPlan, cancelled, onDone, onClose }: Props) {
   const open = !!service;
   const [chan, setChan] = useState<Channel | "unknown" | null>(null);
-  const [payer, setPayer] = useState<Payer | null>(null);
-  const [party, setParty] = useState<number | null>(null);
-  const [copied, setCopied] = useState(false);
   const [shown, setShown] = useState(service);
-  if (service && service !== shown) { setShown(service); setChan(null); setPayer(null); setParty(null); setCopied(false); } // keep content while sliding out
+  if (service && service !== shown) { setShown(service); setChan(null); } // keep content while sliding out
 
   const s = shown;
-  const split = people > 1;
-  // 나눠 내면 결제한 사람이 누군지 골라야 다음 단계가 보임
-  const who: Payer | null = split ? payer : "me";
-  const full = s ? s.plans[plan]?.monthly_krw ?? 0 : 0;
   const channels = s ? (Object.keys(s.channels) as Channel[]) : [];
   const route = s && chan && chan !== "unknown" ? (chan === "direct" ? s.channels.direct : s.channels[chan] ?? commonRoutes[chan]) : null;
 
@@ -84,13 +67,8 @@ export default function CancelSheet({ service, price, plan, onPlan, people, onPe
   // 서비스 경로에 주소가 없으면 결제처 공통 주소를 씀
   const url = route?.cancel_url ?? (chan && chan !== "unknown" && chan !== "direct" ? commonRoutes[chan].cancel_url : null);
   // 어느 결제처를 골라도 누를 버튼이 하나는 있게 함
-  const pty = party === null ? null : parties[party] ?? null;
   const acts: { href: string; blank: boolean; label: string; extra?: Record<string, unknown> }[] =
-    !s || !who || who === "other" ? []
-    : who === "party"
-      ? party === null ? []
-        : pty ? [{ ...(mobile ? { href: appUrl(pty.app, ua), blank: false } : web(pty.web)), label: `${pty.label}에서 파티 나가러 가기`, extra: { party: pty.label, app_open: mobile } }]
-        : [{ ...web(`https://www.google.com/search?q=${encodeURIComponent(`${s.name} 공유 파티 나가기`)}`), label: "파티 나가는 방법 찾아보기", extra: { party: "기타", search: true } }]
+    !s ? []
     // shortcut: 공식 해지 안내 주소가 없는 서비스는 검색으로 보냄, services.json에 cancel_url이 채워지면 아래 분기로 바뀜
     : !channels.length || (chan === "direct" && !url && !(s.app && mobile))
       ? [{ ...web(`https://www.google.com/search?q=${encodeURIComponent(`${s.name} 구독 해지 방법`)}`), label: `${s.name} 해지 방법 찾아보기`, extra: { search: true } }]
@@ -113,23 +91,6 @@ export default function CancelSheet({ service, price, plan, onPlan, people, onPe
   const caption = chan === "unknown" ? "앱 스토어 구독 목록에 있는지 먼저 확인해 보세요"
     : chan === "carrier" && !url ? (mobile ? "가입한 통신사 앱을 열어요" : "가입한 통신사의 부가서비스 화면을 열어요")
     : null;
-
-  // 같이 쓰는 사람에게 보낼 말. 폰은 공유 창(카카오톡 등), PC는 복사
-  const msg = !s ? "" : who === "other"
-    ? `${s.name} 이번 결제까지만 쓸게! 다음 결제부터는 나 빼고 정산해 줘 🙏`
-    : `${s.name} 이번 결제일까지만 유지하고 해지할게. 그 뒤로는 따로 가입해 줘!`;
-  const send = async () => {
-    if (!s) return;
-    track("share_message_sent", { service_id: s.service_id, payer: who, native: !!navigator.share });
-    if (navigator.share) {
-      try { await navigator.share({ text: msg }); } catch { /* 공유 창을 닫음 */ }
-      return;
-    }
-    await navigator.clipboard?.writeText(msg);
-    setCopied(true);
-  };
-  const doneLabel = who === "other" ? "알렸어요" : who === "party" ? "파티 나갔어요" : "해지했어요";
-  const showDone = (who === "me" && route) || who === "other" || (who === "party" && party !== null);
 
   const checked = chan === "direct" ? s?.verified_at : chan && chan !== "unknown" ? commonRoutes[chan].verified_at : null;
   const [stale, setStale] = useState(false);
@@ -155,14 +116,12 @@ export default function CancelSheet({ service, price, plan, onPlan, people, onPe
         {s && (
           <>
           {/* 내용만 스크롤하고 버튼 줄은 시트 아래에 붙여 둠 */}
-          <div className={`min-h-0 overflow-y-auto px-5 ${acts.length || who !== "me" ? "pb-4" : "pb-7"}`}>
+          <div className={`min-h-0 overflow-y-auto px-5 ${acts.length ? "pb-4" : "pb-7"}`}>
             <div className="flex items-center gap-2.5">
               <Mark s={s} size={40} />
               <div className="flex-1">
-                <Drawer.Title className="text-sheet-title font-black">{s.name}{who === "other" ? "에서 빠지기" : who === "party" ? " 파티 나가기" : " 해지하기"}</Drawer.Title>
-                <p className="text-sm text-soft tabular-nums">
-                  {split ? <>내 몫 <b className="text-ink">월 {won(price)}</b> · {who === "party" ? "수수료 별도" : `${people}명이 나눠요`}</> : <>월 {won(price)} · 1년이면 {won(price * 12)}</>}
-                </p>
+                <Drawer.Title className="text-sheet-title font-black">{s.name} 해지하기</Drawer.Title>
+                <p className="text-sm text-soft tabular-nums">월 {won(price)} · 1년이면 {won(price * 12)}</p>
               </div>
               <Drawer.Close aria-label="닫기" className="grid size-11 place-items-center rounded-full bg-chip">
                 <X size={20} strokeWidth={2.5} aria-hidden />
@@ -185,106 +144,7 @@ export default function CancelSheet({ service, price, plan, onPlan, people, onPe
               </div>
             )}
 
-            {s.share_max && (
-              <>
-                <p className="mb-2 mt-5 font-extrabold">몇 명이 내요?</p>
-                <div role="group" aria-label="나눠 내는 인원" className="flex flex-wrap gap-1.5">
-                  {Array.from({ length: s.share_max }, (_, i) => i + 1).map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      aria-pressed={people === n}
-                      onClick={() => onPeople(n)}
-                      className="min-h-10 rounded-full border border-line px-3.5 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
-                    >
-                      {n === 1 ? "나 혼자" : `${n}명`}
-                    </button>
-                  ))}
-                </div>
-                {split && (
-                  <div className="mt-3 flex items-center justify-between rounded-2xl bg-chip px-4 py-3">
-                    <span className="text-[13px] text-soft tabular-nums">{won(full)} ÷ {people}명</span>
-                    <span className="text-right">
-                      <b className="block text-xl font-black tabular-nums">{won(price)}</b>
-                      <span className="text-xs text-soft">영수증에 이 금액만 들어가요</span>
-                    </span>
-                  </div>
-                )}
-                {split && (
-                  <>
-                    <p className="mb-2 mt-5 font-extrabold">결제는 누가 해요?</p>
-                    <div role="group" aria-label="결제하는 사람" className="flex flex-wrap gap-2">
-                      {(["me", "other", "party"] as const).map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          aria-pressed={payer === p}
-                          onClick={() => { setPayer(p); setCopied(false); track("share_payer_selected", { service_id: s.service_id, payer: p }); }}
-                          className="min-h-11 rounded-xl border-[1.5px] border-line px-3.5 text-[15px] font-semibold aria-pressed:border-acc aria-pressed:bg-acc/10"
-                        >
-                          {p === "me" ? "내가 결제해요" : p === "other" ? "다른 사람이 결제해요" : "피클플러스 같은 공유 서비스"}
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </>
-            )}
-
-            {who === "other" && (
-              <>
-                <p className="mt-4 rounded-2xl bg-acc/10 p-4 text-[15px]">
-                  계정 주인이 아니라서 {s.name}에는 해지 화면이 없어요. <b>결제하는 사람에게 빠진다고 말하고 송금을 멈추면 끝</b>이에요.
-                </p>
-                <p className="mb-2 mt-5 font-extrabold">이렇게 보내 드려요</p>
-                <p className="w-[88%] rounded-[4px_16px_16px_16px] bg-[#fee500] px-3.5 py-2.5 text-[14px] text-[#2a2200]">{msg}</p>
-                <ol className="mt-4">
-                  {["결제하는 사람에게 메시지 보내기", "자동이체·정기 송금 끄기"].map((t, i) => (
-                    <li key={i} className="flex items-center gap-3 border-b border-line py-2.5 font-semibold">
-                      <span className={`grid size-7 flex-none place-items-center rounded-full text-[13px] text-background ${i === 1 ? "bg-warn" : "bg-ink"}`}>{i + 1}</span>
-                      {t}
-                    </li>
-                  ))}
-                </ol>
-              </>
-            )}
-
-            {who === "party" && (
-              <>
-                <p className="mb-2 mt-5 font-extrabold">어떤 서비스예요?</p>
-                <div className="flex flex-wrap gap-2">
-                  {[...parties.map((x) => x.label), "기타"].map((l, i) => (
-                    <button
-                      key={l}
-                      type="button"
-                      aria-pressed={party === i}
-                      onClick={() => setParty(i)}
-                      className="min-h-11 rounded-xl border-[1.5px] border-line px-3.5 text-[15px] font-semibold aria-pressed:border-acc aria-pressed:bg-acc/10"
-                    >
-                      {l}
-                    </button>
-                  ))}
-                </div>
-                {party !== null && (
-                  <>
-                    <p className="mt-4 rounded-2xl bg-acc/10 p-4 text-[15px]">
-                      {s.name} 말고 <b>{pty?.label ?? "이용 중인 공유 서비스"}에서 파티를 나가야</b> 다음 달 돈이 안 나가요.
-                    </p>
-                    <ol className="mt-4">
-                      {[`${pty?.label ?? "공유 서비스"} 앱 열기`, `내 파티에서 ${s.name} 찾기`, "파티 나가기"].map((t, i) => (
-                        <li key={i} className="flex items-center gap-3 border-b border-line py-2.5 font-semibold">
-                          <span className={`grid size-7 flex-none place-items-center rounded-full text-[13px] text-background ${i === 2 ? "bg-warn" : "bg-ink"}`}>{i + 1}</span>
-                          {t}
-                        </li>
-                      ))}
-                    </ol>
-                    <p className="mt-2.5 text-[13px] text-soft">메뉴 이름은 앱마다 조금 달라요</p>
-                  </>
-                )}
-              </>
-            )}
-
-            {who !== "me" ? null : !channels.length ? (
+            {!channels.length ? (
               <p className="mt-4 rounded-2xl bg-chip p-4">아직 해지 경로를 확인하고 있어요. 확인되면 결제처별 단계와 확인일을 함께 보여 드릴게요.</p>
             ) : (
               <>
@@ -309,11 +169,6 @@ export default function CancelSheet({ service, price, plan, onPlan, people, onPe
                   </p>
                 )}
 
-                {route && split && (
-                  <p className="mt-4 rounded-2xl bg-[#fff4e5] p-4 text-[15px] text-[#7a4300]">
-                    <b>해지하면 같이 쓰는 {people - 1}명도 못 봐요.</b> 끊기 전에 먼저 알려 주세요. 다음 결제일까지는 다 같이 볼 수 있어요.
-                  </p>
-                )}
                 {route && (
                   <>
                     <ol className="mt-4">
@@ -336,23 +191,9 @@ export default function CancelSheet({ service, price, plan, onPlan, people, onPe
               </>
             )}
           </div>
-          {split && !who && (
-            <div className="flex-none border-t border-line px-5 pb-7 pt-3">
-              <p className="flex min-h-13 items-center justify-center rounded-btn bg-chip font-extrabold text-soft">결제하는 사람을 골라 주세요</p>
-            </div>
-          )}
-          {(acts.length > 0 || who === "other") && (
+          {acts.length > 0 && (
             <div className="flex-none border-t border-line px-5 pb-7 pt-3">
               {caption && <p className="mb-2 text-[13px] font-bold text-soft">{caption}</p>}
-              {(who === "other" || (who === "me" && split && route)) && (
-                <button
-                  type="button"
-                  onClick={send}
-                  className={`flex min-h-13 w-full items-center justify-center rounded-btn px-2 font-extrabold ${who === "other" ? "bg-acc text-white" : "mb-2 bg-chip text-ink"}`}
-                >
-                  {copied ? "복사했어요. 붙여 넣어 보내세요" : who === "other" ? "카카오톡 등으로 빠진다고 알리기" : "같이 쓰는 사람에게 보낼 말 보내기"}
-                </button>
-              )}
               <div className={acts.length === 1 ? "" : acts.length === 2 ? "grid grid-cols-2 gap-2" : "grid grid-cols-3 gap-2"}>
                 {acts.map((a) => (
                   <a
@@ -368,18 +209,18 @@ export default function CancelSheet({ service, price, plan, onPlan, people, onPe
                   </a>
                 ))}
               </div>
-              {showDone && (
+              {route && (
                 <label className="mt-3 flex min-h-11 items-center gap-2.5 font-bold">
                   <input
                     type="checkbox"
                     checked={cancelled}
                     onChange={(e) => {
                       onDone(e.target.checked);
-                      if (e.target.checked) track("cancel_done_checked", { service_id: s.service_id, channel: chan, payer: who, people, saved_monthly_krw: price });
+                      if (e.target.checked) track("cancel_done_checked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price });
                     }}
                     className="size-5.5 accent-acc"
                   />
-                  {doneLabel}
+                  해지했어요
                 </label>
               )}
             </div>
