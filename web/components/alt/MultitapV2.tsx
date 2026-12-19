@@ -96,8 +96,8 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
             </p>
             {saved > 0 && (
               <p className={`${s_.row} ${s_.saved}`}>
-                <span>꺼서 아낀 돈 (1년)</span>
-                <span>+{won(saved * 12)}</span>
+                <span>꺼서 아낀 돈 (한 달)</span>
+                <span>-{won(saved)}</span>
               </p>
             )}
             {items.length > 0 && <p className={s_.fine}>공식 원화 가격 기준 · 달러 결제는 환율로 조금 달라요</p>}

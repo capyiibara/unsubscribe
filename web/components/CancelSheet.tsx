@@ -310,9 +310,14 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                       onDone(e.target.checked);
                       if (e.target.checked) track("cancel_done_checked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price });
                     }}
-                    className="size-5.5 accent-brand"
+                    className="peer sr-only"
                   />
-                  해지 끝냈어요 <span className="text-sm font-medium text-soft">영수증에서 빠져요</span>
+                  {/* 체크 = 플러그 뽑기: 빈 네모 → 주황 칠 위로 플러그가 튀어 오름 */}
+                  <span aria-hidden className="grid size-5.5 flex-none place-items-center rounded-[5px] border-[1.5px] border-soft bg-background peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-checked:border-sub peer-checked:bg-sub">
+                    {cancelled && <Unplug size={15} strokeWidth={2.6} className="animate-[unplug_.45s_cubic-bezier(.3,1.6,.5,1)] text-on-sub" />}
+                  </span>
+                  {cancelled ? "뽑았어요!" : "해지 끝냈어요"}{" "}
+                  <span className="text-sm font-medium text-soft">{cancelled ? `월 ${won(price)} 아꼈어요` : "영수증에서 빠져요"}</span>
                 </label>
               )}
             </div>

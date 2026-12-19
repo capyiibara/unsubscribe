@@ -245,6 +245,13 @@
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.2s; }
 
+/* 해지 끝냈어요 체크: 플러그가 툭 뽑혀 튀었다 앉음 */
+@keyframes unplug {
+  0% { transform: translateY(6px) scale(.4); opacity: 0; }
+  60% { transform: translateY(-5px) rotate(-18deg) scale(1.15); opacity: 1; }
+  100% { transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
