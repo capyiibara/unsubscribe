@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
-
-const noto = Noto_Sans_KR({ variable: "--font-noto", subsets: ["latin"], weight: ["400", "600", "700", "800", "900"] });
 
 export const metadata: Metadata = {
   title: "구독오프 · 구독 해지 화면으로 바로",
@@ -12,7 +9,11 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${noto.variable} h-full antialiased`}>
+    <html lang="ko" className="h-full antialiased">
+      <head>
+        {/* Pretendard: 쓰는 글자만 받아 오는 분할 파일. shortcut: 외부 CDN, 정식 배포 전 next/font/local로 옮김 */}
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+      </head>
       <body className="min-h-full font-sans">{children}</body>
     </html>
   );

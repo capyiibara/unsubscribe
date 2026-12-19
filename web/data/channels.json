@@ -1,6 +1,6 @@
 {
  "apple": {
-  "label": "Apple (iPhone 앱에서 가입)",
+  "label": "iPhone 앱스토어",
   "steps": [
    "iPhone 설정",
    "내 이름",
@@ -28,7 +28,7 @@
   "where": "both"
  },
  "carrier": {
-  "label": "통신사 상품",
+  "label": "통신사 요금에 포함",
   "steps": [
    "가입한 통신사 앱",
    "부가서비스·구독",

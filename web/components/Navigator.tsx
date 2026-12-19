@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import { categories, services as S, won, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
 import CancelSheet from "./CancelSheet";
-import Rug, { type PlaceProps } from "./Rug";
+import Rug, { Mark, type PlaceProps } from "./Rug";
 import Shelf from "./Shelf";
 
 function useCountUp(to: number) {
@@ -40,8 +40,17 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
   const [sel, setSel] = useState<string[]>([]);
   const [cut, setCut] = useState<string[]>([]);
   const [plan, setPlan] = useState<Record<string, number>>({});
+  // 내가 실제로 내는 돈(나눠 내기·할인). 없으면 요금제 공식 가격
+  const [pay, setPay] = useState<Record<string, number>>({});
   const [sheet, setSheet] = useState<string | null>(null);
   const [cat, setCat] = useState(Object.keys(categories)[0]);
+  // 방금 꽂은 구독: 아래에 "해지하러 가기" 바를 잠깐 띄워 다음 행동을 바로 보여 줌
+  const [just, setJust] = useState<string | null>(null);
+  useEffect(() => {
+    if (!just) return;
+    const t = setTimeout(() => setJust(null), 5000);
+    return () => clearTimeout(t);
+  }, [just]);
 
   // ?s=서비스id 로 들어오면 그 해지 시트를 바로 열고, utm_source는 유입 경로로 기록
   useEffect(() => {
@@ -53,7 +62,7 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
     if (id && S.some((x) => x.service_id === id)) setSheet(id);
   }, []);
 
-  const price = (s: Service) => s.plans[plan[s.service_id] ?? 0].monthly_krw;
+  const price = (s: Service) => pay[s.service_id] ?? s.plans[plan[s.service_id] ?? 0].monthly_krw;
   const sumOf = (ids: string[], skip: string[]) => S.filter((s) => ids.includes(s.service_id) && !skip.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
   const total = sumOf(sel, cut);
   const saved = S.filter((s) => cut.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
@@ -67,23 +76,26 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
       setSel(next);
       setCut(nextCut);
     });
+    setJust(on ? (just === id ? null : just) : id);
     track("subscription_toggled", { service_id: id, total_monthly_krw: sumOf(next, nextCut) });
   };
 
-  const openSheet = (id: string) => {
+  const openSheet = (id: string, from = "place") => {
     setSheet(id);
-    track("cancel_guide_opened", { service_id: id });
+    setJust(null);
+    track("cancel_guide_opened", { service_id: id, from });
   };
   const closeSheet = useCallback(() => setSheet(null), []);
   const sheetService = S.find((x) => x.service_id === sheet) ?? null;
+  const justService = S.find((x) => x.service_id === just) ?? null;
   const onRug = sel.map((id) => S.find((x) => x.service_id === id)!).filter(Boolean);
 
   return (
     <main className="mx-auto flex min-h-svh max-w-[430px] flex-col px-5 pt-4">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-extrabold">구독오프</h1>
-          <p className="text-sm text-soft">안 쓰는 구독, 플러그 뽑듯 해지 화면으로 바로</p>
+          <h1 className="text-section font-extrabold">구독오프</h1>
+          <p className="text-caption text-soft">안 쓰는 구독, 플러그 뽑듯 해지 화면으로 바로</p>
         </div>
       </header>
 
@@ -96,15 +108,47 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
         <p className="min-h-5 text-sm font-bold text-warn">{saved ? `해지로 한 달 ${won(saved)}, 1년 ${won(saved * 12)} 아꼈어요` : ""}</p>
       </section>
 
-      <Place items={onRug} cut={cut} price={price} onOpen={openSheet} />
+      <Place items={onRug} cut={cut} price={price} onOpen={openSheet} active={sheet} />
 
       <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={toggle} />
+
+      {justService && !sheet && (
+        <div
+          key={justService.service_id}
+          role="status"
+          className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[430px] px-4 pb-[max(16px,env(safe-area-inset-bottom))] animate-in fade-in slide-in-from-bottom-4 duration-200"
+        >
+          <div className="flex items-center gap-3 rounded-2xl bg-[#15171c] p-3 pl-4 text-white shadow-[0_8px_24px_rgb(0_0_0/0.25)] ring-1 ring-white/10">
+            <Mark s={justService} size={32} />
+            <p className="min-w-0 flex-1 text-caption leading-snug">
+              <b className="block truncate text-label">{justService.name} 꽂았어요</b>
+              <span className="text-white/70">월 {won(price(justService))}</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => openSheet(justService.service_id, "toast")}
+              className="flex-none rounded-chip bg-[var(--steel-100)] px-4 py-2.5 text-label font-bold text-[var(--steel-900)] active:bg-[var(--steel-300)]"
+            >
+              해지하러 가기 →
+            </button>
+          </div>
+        </div>
+      )}
 
       <CancelSheet
         service={sheetService}
         price={sheetService ? price(sheetService) : 0}
         plan={sheet ? plan[sheet] ?? 0 : 0}
-        onPlan={(i) => sheet && setPlan({ ...plan, [sheet]: i })}
+        onPlan={(i) => {
+          if (!sheet) return;
+          setPlan({ ...plan, [sheet]: i });
+          // 요금제를 바꾸면 직접 고친 금액은 버리고 새 공식 가격부터
+          setPay(Object.fromEntries(Object.entries(pay).filter(([k]) => k !== sheet)));
+        }}
+        onPay={(n) => {
+          if (!sheet) return;
+          setPay(n === null ? Object.fromEntries(Object.entries(pay).filter(([k]) => k !== sheet)) : { ...pay, [sheet]: n });
+        }}
         cancelled={!!sheet && cut.includes(sheet)}
         onDone={(c) => {
           if (!sheet) return;

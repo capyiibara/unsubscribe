@@ -8,15 +8,18 @@
   "plans": [
    {
     "name": "광고형",
-    "monthly_krw": 5500
+    "monthly_krw": 5500,
+    "share": 2
    },
    {
     "name": "스탠다드",
-    "monthly_krw": 13500
+    "monthly_krw": 13500,
+    "share": 2
    },
    {
     "name": "프리미엄",
-    "monthly_krw": 17000
+    "monthly_krw": 17000,
+    "share": 4
    }
   ],
   "channels": {
@@ -124,8 +127,13 @@
     "monthly_krw": 14900
    },
    {
+    "name": "라이트",
+    "monthly_krw": 8500
+   },
+   {
     "name": "가족",
-    "monthly_krw": 23900
+    "monthly_krw": 23900,
+    "share": 6
    }
   ],
   "channels": {
@@ -144,21 +152,37 @@
    "apple": null,
    "carrier": null
   },
-  "verified_at": "2026-12-12",
+  "verified_at": "2026-12-19",
   "timing": "지금 해지해도 결제 기간 마지막 날까지 혜택이 남아요",
   "logo": "/logos/youtube.png",
   "logo_bg": "#ffffff"
  },
  {
   "service_id": "chatgpt",
-  "name": "ChatGPT Plus",
+  "name": "ChatGPT",
   "mark": "AI",
   "bg": "#0d0d0d",
   "fg": "#ffffff",
   "plans": [
    {
+    "name": "Go",
+    "monthly_krw": 13000
+   },
+   {
     "name": "Plus",
     "monthly_krw": 29000
+   },
+   {
+    "name": "Pro 100",
+    "monthly_krw": 159000
+   },
+   {
+    "name": "Pro 200",
+    "monthly_krw": 299000
+   },
+   {
+    "name": "Pro 500",
+    "monthly_krw": 790000
    }
   ],
   "channels": {
@@ -177,7 +201,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": "2026-12-12",
+  "verified_at": "2026-12-19",
   "timing": "다음 결제 24시간 전까지 해지해야 요금이 안 나가요. 기간 끝까지는 써요",
   "logo": "/logos/chatgpt.png",
   "logo_bg": "#ffffff"
@@ -190,8 +214,23 @@
   "fg": "#ffffff",
   "plans": [
    {
+    "name": "광고형 스탠다드",
+    "monthly_krw": 5500,
+    "share": 2
+   },
+   {
     "name": "베이직",
     "monthly_krw": 9500
+   },
+   {
+    "name": "스탠다드",
+    "monthly_krw": 13500,
+    "share": 2
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 17000,
+    "share": 4
    }
   ],
   "channels": {
@@ -208,7 +247,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "결제 예정일 전날까지 해지해야 해요. 만료일까지는 써요",
   "logo": "/logos/tving.png",
@@ -223,15 +262,18 @@
   "plans": [
    {
     "name": "광고형 스탠다드",
-    "monthly_krw": 7000
+    "monthly_krw": 7000,
+    "share": 2
    },
    {
     "name": "스탠다드",
-    "monthly_krw": 11500
+    "monthly_krw": 11500,
+    "share": 2
    },
    {
     "name": "프리미엄",
-    "monthly_krw": 16500
+    "monthly_krw": 16500,
+    "share": 4
    }
   ],
   "channels": {
@@ -272,6 +314,10 @@
    {
     "name": "스트리밍 플러스",
     "monthly_krw": 11990
+   },
+   {
+    "name": "Hi-Fi 스트리밍클럽",
+    "monthly_krw": 13200
    }
   ],
   "channels": {
@@ -289,7 +335,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "정기결제 해지는 다음 결제일까지 쓰고, 중도해지는 바로 끝나요",
   "logo": "/logos/melon.png",
@@ -337,7 +383,8 @@
    },
    {
     "name": "가족",
-    "monthly_krw": 13500
+    "monthly_krw": 13500,
+    "share": 6
    }
   ],
   "channels": {
@@ -381,7 +428,8 @@
    },
    {
     "name": "듀오",
-    "monthly_krw": 17985
+    "monthly_krw": 17985,
+    "share": 2
    }
   ],
   "channels": {
@@ -514,15 +562,15 @@
   "fg": "#00bfe8",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 4900
+    "name": "VIP",
+    "monthly_krw": 11900
    }
   ],
   "channels": {
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/snow.png",
   "logo_bg": "#ffffff"
  },
@@ -534,8 +582,12 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 13000
+    "name": "Nitro Basic",
+    "monthly_krw": 3500
+   },
+   {
+    "name": "Nitro",
+    "monthly_krw": 9500
    }
   ],
   "channels": {
@@ -551,7 +603,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/discord.png",
   "logo_bg": "#5662f6"
  },
@@ -584,7 +636,15 @@
   "plans": [
    {
     "name": "Pro",
-    "monthly_krw": 29000
+    "monthly_krw": 33000
+   },
+   {
+    "name": "Max",
+    "monthly_krw": 199000
+   },
+   {
+    "name": "Ultra",
+    "monthly_krw": 449000
    }
   ],
   "channels": {
@@ -600,7 +660,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "다음 결제 24시간 전까지 해지해야 요금이 안 나가요. 기간 끝까지는 써요",
   "logo": "/logos/claude.png",
@@ -614,8 +674,18 @@
   "fg": "#4f7cf7",
   "plans": [
    {
+    "name": "AI Plus",
+    "monthly_krw": 7500,
+    "share": 6
+   },
+   {
     "name": "AI Pro",
-    "monthly_krw": 29000
+    "monthly_krw": 29000,
+    "share": 6
+   },
+   {
+    "name": "AI Ultra",
+    "monthly_krw": 300000
    }
   ],
   "channels": {
@@ -632,7 +702,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "logo": "/logos/gemini.png",
   "logo_bg": "#ffffff"
@@ -646,11 +716,17 @@
   "plans": [
    {
     "name": "Google AI Plus",
-    "monthly_krw": 7500
+    "monthly_krw": 7500,
+    "share": 6
    },
    {
     "name": "Google AI Pro",
-    "monthly_krw": 29000
+    "monthly_krw": 29000,
+    "share": 6
+   },
+   {
+    "name": "Google AI Ultra",
+    "monthly_krw": 300000
    }
   ],
   "channels": {
@@ -667,7 +743,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-12",
   "timing": "제미나이와 같은 Google AI 요금제예요. 둘 다 고르면 두 번 계산돼요",
   "logo": "/logos/notebooklm.png",
@@ -681,8 +757,9 @@
   "fg": "#7c5cff",
   "plans": [
    {
-    "name": "Pro",
-    "monthly_krw": 29000
+    "name": "Microsoft 365 Premium",
+    "monthly_krw": 29000,
+    "share": 6
    }
   ],
   "channels": {
@@ -700,7 +777,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/copilot.svg",
   "logo_bg": "#FFFFFF"
  },
@@ -714,6 +791,10 @@
    {
     "name": "Pro",
     "monthly_krw": 29000
+   },
+   {
+    "name": "Max",
+    "monthly_krw": 349000
    }
   ],
   "channels": {
@@ -730,7 +811,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "결제 주기 끝까지 Pro를 써요",
   "logo": "/logos/perplexity.png",
@@ -744,8 +825,8 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "Plus ($24.99)",
-    "monthly_krw": 33600
+    "name": "Plus",
+    "monthly_krw": 33000
    },
    {
     "name": "Pro ($249.99)",
@@ -767,7 +848,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-12",
   "timing": "달러로 결제돼요. 환율·카드 해외 수수료에 따라 청구액이 조금 달라져요",
   "logo": "/logos/genspark.png",
@@ -781,20 +862,20 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "Plus",
-    "monthly_krw": 10000
+    "name": "SuperGrok Lite",
+    "monthly_krw": 14000
    },
    {
-    "name": "Premium",
-    "monthly_krw": 45000
+    "name": "SuperGrok",
+    "monthly_krw": 44000
    },
    {
-    "name": "Super",
-    "monthly_krw": 150000
+    "name": "SuperGrok Plus",
+    "monthly_krw": 149000
    },
    {
-    "name": "Ultra",
-    "monthly_krw": 295000
+    "name": "SuperGrok Heavy",
+    "monthly_krw": 449000
    }
   ],
   "channels": {
@@ -812,7 +893,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-12",
   "timing": "갱신 24시간 전까지 해지해야 다음 요금이 안 나가요",
   "logo": "/logos/grok.png",
@@ -877,7 +958,7 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "기본",
+    "name": "CLASS101+",
     "monthly_krw": 19900
    }
   ],
@@ -896,7 +977,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/class101.png",
   "logo_bg": "#ffffff",
   "logo_size": 66
@@ -909,15 +990,15 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 9900
+    "name": "1인 멤버십",
+    "monthly_krw": 19500
    }
   ],
   "channels": {
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/vocab.png",
   "logo_bg": "#0a0050"
  },
@@ -929,15 +1010,15 @@
   "fg": "#2f5bea",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 15000
+    "name": "프리미엄",
+    "monthly_krw": 29000
    }
   ],
   "channels": {
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/speak.png",
   "logo_bg": "#ffffff",
   "logo_size": 72
@@ -1003,14 +1084,14 @@
   "fg": "#1fa3e0",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 1500
+    "name": "베이직",
+    "monthly_krw": 2200
    }
   ],
   "channels": {
    "apple": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/goodnotes.png"
  },
  {
@@ -1021,15 +1102,15 @@
   "fg": "#f04444",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 4900
+    "name": "프리미엄",
+    "monthly_krw": 3500
    }
   ],
   "channels": {
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/timeblocks.png",
   "logo_bg": "#ffffff"
  },
@@ -1042,15 +1123,18 @@
   "plans": [
    {
     "name": "50GB",
-    "monthly_krw": 1100
+    "monthly_krw": 1100,
+    "share": 6
    },
    {
     "name": "200GB",
-    "monthly_krw": 4400
+    "monthly_krw": 4400,
+    "share": 6
    },
    {
     "name": "2TB",
-    "monthly_krw": 14000
+    "monthly_krw": 14000,
+    "share": 6
    }
   ],
   "channels": {
@@ -1072,7 +1156,8 @@
   "plans": [
    {
     "name": "기본",
-    "monthly_krw": 4900
+    "monthly_krw": 4900,
+    "share": 4
    }
   ],
   "channels": {
@@ -1133,8 +1218,16 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "Creative Cloud",
-    "monthly_krw": 24000
+    "name": "Adobe Express",
+    "monthly_krw": 12000
+   },
+   {
+    "name": "Photoshop",
+    "monthly_krw": 34900
+   },
+   {
+    "name": "Creative Cloud Pro (모든 앱)",
+    "monthly_krw": 78100
    }
   ],
   "channels": {
@@ -1153,7 +1246,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "처음 구매하고 14일 안이면 전액 환불돼요. 그 뒤엔 기간 끝까지 써요",
   "logo": "/logos/adobe.svg",
@@ -1200,8 +1293,16 @@
   "fg": "#a259ff",
   "plans": [
    {
-    "name": "Professional",
-    "monthly_krw": 20000
+    "name": "Professional 콜라보 시트 ($3)",
+    "monthly_krw": 4000
+   },
+   {
+    "name": "Professional 데브 시트 ($12)",
+    "monthly_krw": 16100
+   },
+   {
+    "name": "Professional 풀 시트 ($16)",
+    "monthly_krw": 21500
    }
   ],
   "channels": {
@@ -1217,7 +1318,7 @@
     "where": "web"
    }
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/figma.png",
   "logo_bg": "#1e1e1e"
  },
@@ -1229,15 +1330,19 @@
   "fg": "#ffffff",
   "plans": [
    {
+    "name": "Standard",
+    "monthly_krw": 9900
+   },
+   {
     "name": "Pro",
-    "monthly_krw": 13000
+    "monthly_krw": 19800
    }
   ],
   "channels": {
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "logo": "/logos/capcut.png"
  },
  {
@@ -1280,7 +1385,8 @@
   "plans": [
    {
     "name": "개인",
-    "monthly_krw": 6500
+    "monthly_krw": 6500,
+    "share": 6
    }
   ],
   "channels": {
@@ -1311,8 +1417,12 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "기본",
+    "name": "모바일 무제한 듣기",
     "monthly_krw": 9900
+   },
+   {
+    "name": "무제한 듣기+오프라인",
+    "monthly_krw": 15000
    }
   ],
   "channels": {
@@ -1329,7 +1439,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "결제일 하루 전까지 해지 예약해야 해요. 이용권은 종료일까지 써요",
   "logo": "/logos/flo.png",
@@ -1344,7 +1454,18 @@
   "plans": [
    {
     "name": "Basic 100GB",
-    "monthly_krw": 2400
+    "monthly_krw": 2400,
+    "share": 6
+   },
+   {
+    "name": "AI Plus 2TB",
+    "monthly_krw": 11900,
+    "share": 6
+   },
+   {
+    "name": "AI Pro 5TB",
+    "monthly_krw": 29000,
+    "share": 6
    }
   ],
   "channels": {
@@ -1361,7 +1482,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "결제 주기 끝까지 저장공간을 그대로 써요",
   "logo": "/logos/googleone.png",
@@ -1375,8 +1496,13 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "기본",
+    "name": "베이직",
     "monthly_krw": 9900
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 14900,
+    "share": 4
    }
   ],
   "channels": {
@@ -1392,7 +1518,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "남은 기간은 그대로 쓰고 다음 결제만 멈춰요",
   "logo": "/logos/laftel.png"
@@ -1405,12 +1531,22 @@
   "fg": "#ffffff",
   "plans": [
    {
+    "name": "Basic",
+    "monthly_krw": 3300
+   },
+   {
     "name": "Personal",
     "monthly_krw": 12500
    },
    {
     "name": "Family",
-    "monthly_krw": 15500
+    "monthly_krw": 15500,
+    "share": 6
+   },
+   {
+    "name": "Premium",
+    "monthly_krw": 29000,
+    "share": 6
    }
   ],
   "channels": {
@@ -1427,7 +1563,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "표시된 만료일까지 계속 써요",
   "logo": "/logos/ms365.png",
@@ -1441,8 +1577,20 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 9900
+    "name": "Basic ($10)",
+    "monthly_krw": 13400
+   },
+   {
+    "name": "Standard ($30)",
+    "monthly_krw": 40300
+   },
+   {
+    "name": "Pro ($60)",
+    "monthly_krw": 80600
+   },
+   {
+    "name": "Mega ($120)",
+    "monthly_krw": 161200
    }
   ],
   "channels": {
@@ -1459,7 +1607,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "결제 주기 끝까지 모든 기능을 써요",
   "logo": "/logos/midjourney.svg",
@@ -1506,8 +1654,12 @@
   "fg": "#111111",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 9900
+    "name": "Plus",
+    "monthly_krw": 17000
+   },
+   {
+    "name": "Business",
+    "monthly_krw": 39000
    }
   ],
   "channels": {
@@ -1525,7 +1677,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "결제 주기 끝까지 유료 기능을 써요",
   "logo": "/logos/notion.png",
@@ -1634,8 +1786,13 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 9900
+    "name": "베이직",
+    "monthly_krw": 7900
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 12900,
+    "share": 4
    }
   ],
   "channels": {
@@ -1652,7 +1809,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "만료 전에 해지해도 남은 날짜만큼 환불되지 않아요",
   "logo": "/logos/watcha.png",
@@ -1666,8 +1823,23 @@
   "fg": "#ffffff",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 9900
+    "name": "광고형 스탠다드",
+    "monthly_krw": 5500,
+    "share": 2
+   },
+   {
+    "name": "베이직",
+    "monthly_krw": 7900
+   },
+   {
+    "name": "스탠다드",
+    "monthly_krw": 10900,
+    "share": 2
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 13900,
+    "share": 4
    }
   ],
   "channels": {
@@ -1684,7 +1856,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "결제일 전날까지 해지해야 반영돼요",
   "logo": "/logos/wavve.png",
@@ -1698,8 +1870,8 @@
   "fg": "#111111",
   "plans": [
    {
-    "name": "기본",
-    "monthly_krw": 9900
+    "name": "통합 멤버십",
+    "monthly_krw": 14000
    }
   ],
   "channels": {
@@ -1715,7 +1887,7 @@
    "apple": null,
    "google_play": null
   },
-  "verified_at": null,
+  "verified_at": "2026-12-19",
   "checked_at": "2026-10",
   "timing": "만료 24시간 전까지 해지해야 해요. 무료 기간 중이면 바로 끝날 수 있어요",
   "logo": "/logos/welaaa.png",

@@ -20,7 +20,8 @@ export type Service = {
   logo_size?: number;
   bg: string;
   fg: string;
-  plans: { name: string; monthly_krw: number }[];
+  // share: 이 요금제로 나눠 쓸 수 있는 최대 인원(가족·동시 시청 기준). 있으면 "내가 내는 돈"에 1/n 칩이 보임
+  plans: { name: string; monthly_krw: number; share?: number }[];
   // null = 이 결제처로 가입 가능하지만 경로는 channels.json의 공통 경로를 씀
   channels: Partial<Record<Channel, Route | null>>;
   verified_at: string | null;

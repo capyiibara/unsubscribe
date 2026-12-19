@@ -22,10 +22,10 @@ export default function Shelf({ cat, onCat, selected, onToggle }: Props) {
     : (cat === "전체" ? ALL : categories[cat]).map(byId).filter((s): s is Service => !!s);
 
   return (
-    <section aria-labelledby="shelf-h" className="mt-7">
-      <h2 id="shelf-h" className="font-extrabold">쓰는 구독 고르기</h2>
+    <section aria-labelledby="shelf-h" className="mt-8">
+      <h2 id="shelf-h" className="text-section font-extrabold">쓰는 구독 고르기</h2>
 
-      <div role="search" className="relative mt-2.5">
+      <div role="search" className="relative mt-3">
         <Search aria-hidden size={18} className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-soft" />
         <Input
           type="search"
@@ -44,18 +44,18 @@ export default function Shelf({ cat, onCat, selected, onToggle }: Props) {
       </div>
 
       {query ? (
-        <p className="mt-3 text-sm font-semibold text-soft" aria-live="polite">
+        <p className="mt-3 text-caption font-semibold text-soft" aria-live="polite">
           {list.length ? `'${q.trim()}' 찾은 구독 ${list.length}개` : `'${q.trim()}'에 맞는 구독이 없어요. 목록에 없는 서비스는 아직 넣을 수 없어요.`}
         </p>
       ) : (
-        <div role="group" aria-label="카테고리" className="-mx-5 mt-2.5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
+        <div role="group" aria-label="카테고리" className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
           {NAMES.map((c) => (
             <Button
               key={c}
               variant={cat === c ? "default" : "outline"}
               aria-pressed={cat === c}
               onClick={() => onCat(c)}
-              className={`h-10 flex-none rounded-full px-4 text-sm font-bold backdrop-blur-xl backdrop-saturate-150 ${
+              className={`h-10 flex-none rounded-full px-4 text-label font-bold backdrop-blur-xl backdrop-saturate-150 ${
                 cat === c
                   ? "bg-foreground/85 shadow-[inset_0_1px_0_rgb(255_255_255/0.2)] hover:bg-foreground/75"
                   : "border-white/70 bg-white/45 shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_2px_8px_rgb(0_0_0/0.05)] dark:border-white/15 dark:bg-white/8"
@@ -67,7 +67,7 @@ export default function Shelf({ cat, onCat, selected, onToggle }: Props) {
         </div>
       )}
 
-      <ul className="mt-3 grid grid-cols-4 items-start gap-x-1 gap-y-3">
+      <ul className="mt-4 grid grid-cols-4 items-start gap-x-1 gap-y-4">
         {list.map((s) => {
           const on = selected.includes(s.service_id);
           return (
@@ -76,17 +76,17 @@ export default function Shelf({ cat, onCat, selected, onToggle }: Props) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => onToggle(s.service_id)}
-                className="group flex w-full flex-col items-center gap-1 rounded-xl py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-acc"
+                className="group flex w-full flex-col items-center gap-1 rounded-xl py-2 outline-none focus-visible:ring-3 focus-visible:ring-brand"
               >
                 {on ? (
                   // 양탄자로 올라간 자리: 빈 자국만 남김
-                  <span className="grid size-[52px] place-items-center rounded-full border-2 border-dashed border-acc/50 text-acc">
+                  <span className="grid size-[52px] place-items-center rounded-full border-2 border-dashed border-brand text-acc">
                     <Check size={22} strokeWidth={3} aria-hidden />
                   </span>
                 ) : (
                   <span className="transition-transform group-active:scale-95"><Mark s={s} vt /></span>
                 )}
-                <span className={`line-clamp-2 w-full break-keep text-center text-xs leading-tight font-semibold ${on ? "text-acc" : ""}`}>{s.name}</span>
+                <span className={`line-clamp-2 w-full break-keep text-center text-micro leading-tight font-semibold ${on ? "text-acc" : ""}`}>{s.name}</span>
               </button>
             </li>
           );

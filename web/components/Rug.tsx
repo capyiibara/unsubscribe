@@ -15,7 +15,8 @@ export function Mark({ s, size = 52, vt }: { s: Service; size?: number; vt?: boo
   );
 }
 
-export type PlaceProps = { items: Service[]; cut: string[]; price: (s: Service) => number; onOpen: (id: string) => void };
+// active: 지금 해지 시트가 열린 구독(스위치를 "반쯤 누른" 상태로 보여 줌)
+export type PlaceProps = { items: Service[]; cut: string[]; price: (s: Service) => number; onOpen: (id: string) => void; active?: string | null };
 
 export default function Rug({ items, cut, price, onOpen }: PlaceProps) {
   return (
@@ -24,7 +25,7 @@ export default function Rug({ items, cut, price, onOpen }: PlaceProps) {
         <h2 id="rug-h" className="font-extrabold">
           내 구독 <span className="tabular-nums text-acc">{items.length}</span>
         </h2>
-        {items.length > 0 && <p className="text-[13px] text-soft">눌러서 해지 방법 보기</p>}
+        {items.length > 0 && <p className="text-[13px] text-soft">눌러서 요금 확인 · 해지하러 가기</p>}
       </div>
 
       <div className="rug mt-2.5">
@@ -44,8 +45,8 @@ export default function Rug({ items, cut, price, onOpen }: PlaceProps) {
                     <button
                       type="button"
                       onClick={() => onOpen(s.service_id)}
-                      aria-label={`${s.name} 월 ${won(price(s))}${off ? ", 해지함" : ""}. 해지 방법 보기`}
-                      className="group flex w-full flex-col items-center gap-1 rounded-xl py-1 outline-none focus-visible:ring-3 focus-visible:ring-acc"
+                      aria-label={`${s.name} 월 ${won(price(s))}${off ? ", 해지함" : ""}. 요금 확인·해지하러 가기`}
+                      className="group flex w-full flex-col items-center gap-1 rounded-xl py-1 outline-none focus-visible:ring-3 focus-visible:ring-brand"
                     >
                       <span className={`relative transition-transform group-active:scale-95 ${off ? "opacity-40 grayscale" : ""}`}>
                         <Mark s={s} vt />

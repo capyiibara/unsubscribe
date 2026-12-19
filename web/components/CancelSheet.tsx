@@ -37,18 +37,31 @@ type Props = {
   price: number;
   plan: number;
   onPlan: (i: number) => void;
+  // null이면 공식 가격으로 되돌림
+  onPay: (n: number | null) => void;
   cancelled: boolean;
   onDone: (checked: boolean) => void;
   onClose: () => void;
 };
 
-export default function CancelSheet({ service, price, plan, onPlan, cancelled, onDone, onClose }: Props) {
+export default function CancelSheet({ service, price, plan, onPlan, onPay, cancelled, onDone, onClose }: Props) {
   const open = !!service;
   const [chan, setChan] = useState<Channel | "unknown" | null>(null);
+  const [editing, setEditing] = useState(false);
   const [shown, setShown] = useState(service);
-  if (service && service !== shown) { setShown(service); setChan(null); } // keep content while sliding out
+  if (service && service !== shown) { setShown(service); setChan(null); setEditing(false); } // keep content while sliding out
 
   const s = shown;
+  const cur = s?.plans[plan];
+  const full = cur?.monthly_krw ?? 0;
+  // 직접 입력하기를 눌렀거나 고친 금액이 있으면 입력 칸을 보여 줌
+  // 닫히는 동안엔 price가 0으로 들어오므로 열려 있을 때만 판단
+  const custom = open && (editing || price !== full);
+  const shares = cur?.share ? Array.from({ length: cur.share }, (_, i) => i + 1) : [];
+  const setAmount = (n: number, how: string) => {
+    onPay(n === full ? null : n);
+    if (s) track("my_payment_set", { service_id: s.service_id, how, amount: n, full });
+  };
   const channels = s ? (Object.keys(s.channels) as Channel[]) : [];
   const route = s && chan && chan !== "unknown" ? (chan === "direct" ? s.channels.direct : s.channels[chan] ?? commonRoutes[chan]) : null;
 
@@ -75,14 +88,14 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
     : chan === "unknown"
       ? (/iPhone|iPad/i.test(ua) ? (["apple"] as const) : /Android/i.test(ua) ? (["google_play"] as const) : (["apple", "google_play"] as const)).map((c) => ({
           ...web(commonRoutes[c].cancel_url!),
-          label: c === "apple" ? "Apple 구독 목록 열기" : "구글플레이 정기 결제 열기",
+          label: c === "apple" ? "iPhone 구독 목록에서 해지하기" : "구글플레이 정기 결제에서 해지하기",
           extra: { target: c },
         }))
     : !route ? []
     // 앱에서만 해지되는 서비스는 폰에서 안내 글보다 앱 열기가 먼저
     : chan === "direct" && s.app && mobile
       ? [{ href: appUrl(s.app, ua), blank: false, label: `${s.app.label}에서 해지하러 가기`, extra: { app_open: true } }]
-    : url ? [{ ...web(url), label: inApp ? "외부 브라우저에서 해지 화면 열기" : route.where === "web" ? (mobile ? "브라우저에서 해지 화면 열기" : "웹에서 해지 화면 열기") : "해지 화면 열기" }]
+    : url ? [{ ...web(url), label: inApp ? "바깥 브라우저에서 해지 화면 열기" : chan === "direct" ? `${s.name} 해지 화면으로 가기` : `${commonRoutes[chan as Exclude<Channel, "direct">].label} 해지 화면으로 가기` }]
     : chan === "carrier"
       ? carriers.map((k) => (mobile
           ? { href: appUrl(k.app, ua), blank: false, label: k.label, extra: { carrier: k.label, app_open: true } }
@@ -112,15 +125,15 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
         aria-describedby={undefined}
         className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[88svh] w-full max-w-[430px] flex-col rounded-t-sheet bg-background pt-2.5 outline-none"
       >
-        <Drawer.Handle className="mb-3.5 flex-none !h-[5px] !w-10 !bg-line" />
+        <Drawer.Handle className="mb-4 flex-none !h-[5px] !w-10 !bg-line" />
         {s && (
           <>
           {/* 내용만 스크롤하고 버튼 줄은 시트 아래에 붙여 둠 */}
-          <div className={`min-h-0 overflow-y-auto px-5 ${acts.length ? "pb-4" : "pb-7"}`}>
-            <div className="flex items-center gap-2.5">
+          <div className={`min-h-0 overflow-y-auto px-5 ${acts.length ? "pb-4" : "pb-8"}`}>
+            <div className="flex items-center gap-3">
               <Mark s={s} size={40} />
               <div className="flex-1">
-                <Drawer.Title className="text-sheet-title font-black">{s.name} 해지하기</Drawer.Title>
+                <Drawer.Title className="text-sheet-title font-black">{s.name}</Drawer.Title>
                 <p className="text-sm text-soft tabular-nums">월 {won(price)} · 1년이면 {won(price * 12)}</p>
               </div>
               <Drawer.Close aria-label="닫기" className="grid size-11 place-items-center rounded-full bg-chip">
@@ -128,19 +141,69 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
               </Drawer.Close>
             </div>
 
-            {s.plans.length > 1 && (
-              <div role="group" aria-label="요금제" className="mt-4 flex flex-wrap gap-1.5">
-                {s.plans.map((p, i) => (
-                  <button
-                    key={p.name}
-                    type="button"
-                    aria-pressed={plan === i}
-                    onClick={() => onPlan(i)}
-                    className="min-h-10 rounded-full border border-line px-3.5 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
-                  >
-                    {p.name} <span className="tabular-nums opacity-70">{won(p.monthly_krw)}</span>
-                  </button>
-                ))}
+            <p className="mb-3 mt-6 text-body-strong font-bold">얼마 내고 있어요?</p>
+            <div role="group" aria-label="요금제" className="flex flex-wrap gap-2">
+              {s.plans.map((p, i) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  aria-pressed={plan === i && !custom}
+                  onClick={() => { setEditing(false); onPlan(i); }}
+                  className="min-h-10 rounded-full border border-line px-4 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+                >
+                  {p.name} <span className="tabular-nums opacity-70">{won(p.monthly_krw)}</span>
+                </button>
+              ))}
+              <button
+                type="button"
+                aria-pressed={custom}
+                onClick={() => { setEditing(true); if (s) track("my_payment_opened", { service_id: s.service_id }); }}
+                className="min-h-10 rounded-full border border-line px-4 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+              >
+                직접 입력하기
+              </button>
+            </div>
+
+            {custom && (
+              <div className="mt-4 rounded-2xl border-[1.5px] border-brand p-4">
+                <p className="mb-2 flex items-baseline justify-between font-extrabold">
+                  내가 내는 돈
+                  <span className="text-xs font-medium text-soft tabular-nums">{cur?.name} {won(full)}{shares.length ? ` · 최대 ${cur?.share}명` : ""}</span>
+                </p>
+                {shares.length > 0 && (
+                  <div role="group" aria-label="몇 명이 나눠 내요" className="mb-3 flex flex-wrap gap-2">
+                    {shares.map((n) => {
+                      const v = Math.round(full / n);
+                      return (
+                        <button
+                          key={n}
+                          type="button"
+                          aria-pressed={price === v}
+                          onClick={() => setAmount(v, `split_${n}`)}
+                          className="flex min-h-11 flex-col items-center justify-center rounded-xl border border-line px-3 py-1 text-sm font-bold leading-tight aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+                        >
+                          {n === 1 ? "혼자" : `${n}명`}
+                          <span className="text-xs font-medium opacity-70 tabular-nums">{won(v)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                <label className="flex min-h-12 items-center gap-2 rounded-xl border-[1.5px] border-line bg-background px-3 focus-within:border-ink">
+                  <span className="flex-none text-caption text-soft">직접 입력</span>
+                  <input
+                    inputMode="numeric"
+                    value={price.toLocaleString("ko-KR")}
+                    onChange={(e) => {
+                      const n = Number(e.target.value.replace(/[^0-9]/g, "").slice(0, 7));
+                      onPay(n === full ? null : n);
+                    }}
+                    onBlur={() => setAmount(price, "input")}
+                    aria-label="내가 내는 돈(원)"
+                    className="min-w-0 flex-1 bg-transparent text-right text-lg font-black tabular-nums outline-none"
+                  />
+                  <span className="font-bold text-soft">원</span>
+                </label>
               </div>
             )}
 
@@ -148,7 +211,10 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
               <p className="mt-4 rounded-2xl bg-chip p-4">아직 해지 경로를 확인하고 있어요. 확인되면 결제처별 단계와 확인일을 함께 보여 드릴게요.</p>
             ) : (
               <>
-                <p className="mb-2 mt-5 font-extrabold">어디서 결제했어요?</p>
+                <div className="mt-8 border-t border-line pt-6">
+                  <p className="text-section font-extrabold">해지하러 가기</p>
+                  <p className="mb-3 mt-1 text-caption text-soft">결제한 곳을 고르면 그곳의 해지 화면으로 바로 보내 드려요</p>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {[...channels, "unknown" as const].map((c) => (
                     <button
@@ -156,15 +222,15 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
                       type="button"
                       aria-pressed={chan === c}
                       onClick={() => pick(c)}
-                      className="min-h-11 rounded-xl border-[1.5px] border-line px-3.5 text-[15px] font-semibold aria-pressed:border-acc aria-pressed:bg-acc/10"
+                      className="min-h-11 rounded-xl border-[1.5px] border-line px-4 text-body font-semibold aria-pressed:border-brand aria-pressed:bg-brand-soft"
                     >
-                      {c === "direct" ? `${s.name}에서 직접` : c === "unknown" ? <span className="flex items-center gap-1.5"><CircleHelp size={18} strokeWidth={2.25} aria-hidden />잘 모르겠어요</span> : commonRoutes[c].label}
+                      {c === "direct" ? `${s.name}에서 바로 결제` : c === "unknown" ? <span className="flex items-center gap-2"><CircleHelp size={18} strokeWidth={2.25} aria-hidden />어디서 했는지 모르겠어요</span> : commonRoutes[c].label}
                     </button>
                   ))}
                 </div>
 
                 {chan === "unknown" && (
-                  <p className="mt-4 rounded-2xl bg-chip p-4 text-[15px]">
+                  <p className="mt-4 rounded-2xl bg-chip p-4 text-body">
                     카드 명세서의 가맹점 이름을 보세요. <b>Apple</b>이면 iPhone에서, <b>Google</b>이면 구글플레이에서, 통신 요금에 붙어 나오면 통신사에서 해지해요. 그 외에는 {s.name}에서 직접 결제한 거예요.
                   </p>
                 )}
@@ -173,27 +239,37 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
                   <>
                     <ol className="mt-4">
                       {route.steps.map((t, i) => (
-                        <li key={i} className="flex items-center gap-3 border-b border-line py-2.5 font-semibold">
-                          <span className={`grid size-7 flex-none place-items-center rounded-full text-[13px] text-background ${i === route.steps.length - 1 ? "bg-warn" : "bg-ink"}`}>{i + 1}</span>
+                        <li key={i} className="flex items-center gap-3 border-b border-line py-3 font-semibold">
+                          <span className={`grid size-7 flex-none place-items-center rounded-full text-caption text-background ${i === route.steps.length - 1 ? "bg-warn" : "bg-ink"}`}>{i + 1}</span>
                           {t}
                         </li>
                       ))}
                     </ol>
-                    <p className="mt-2.5 text-[13px] text-soft">
+                    <p className="mt-3 text-caption text-soft">
                       {route.source}
                       {checked ? ` · ${checked} 확인` : ""}
                     </p>
-                    {stale && <p className="mt-1 text-[13px] font-bold text-warn">확인한 지 60일이 넘어 경로가 바뀌었을 수 있어요</p>}
-                    {chan === "direct" && s.timing && <p className="mt-3 text-[14px] font-semibold">{s.timing}</p>}
-                    {hint && <p className="mt-2 text-[13px] font-bold text-warn">{hint}</p>}
+                    {stale && <p className="mt-1 text-caption font-bold text-warn">확인한 지 60일이 넘어 경로가 바뀌었을 수 있어요</p>}
+                    {chan === "direct" && s.timing && <p className="mt-3 text-label font-semibold">{s.timing}</p>}
+                    {hint && <p className="mt-2 text-caption font-bold text-warn">{hint}</p>}
                   </>
                 )}
               </>
             )}
           </div>
+          {channels.length > 0 && !chan && (
+            <div className="flex-none border-t border-line px-5 pb-8 pt-3">
+              <p className="flex min-h-13 items-center justify-center rounded-btn bg-chip px-3 text-center text-body font-bold text-soft">결제한 곳을 고르면 해지 화면으로 연결돼요</p>
+            </div>
+          )}
           {acts.length > 0 && (
-            <div className="flex-none border-t border-line px-5 pb-7 pt-3">
-              {caption && <p className="mb-2 text-[13px] font-bold text-soft">{caption}</p>}
+            <div className="flex-none border-t border-line px-5 pb-8 pt-3">
+              {caption && <p className="mb-2 text-caption font-bold text-soft">{caption}</p>}
+              {price < full && (
+                <p className="mb-3 rounded-xl bg-brand-soft px-3 py-3 text-caption leading-snug">
+                  <b>나눠 내고 있다면</b> 결제한 사람이 해지해야 끊겨요. 내가 결제한 게 아니면 결제한 사람이나 공유 앱(피클플러스 등)에서 빠지면 돼요.
+                </p>
+              )}
               <div className={acts.length === 1 ? "" : acts.length === 2 ? "grid grid-cols-2 gap-2" : "grid grid-cols-3 gap-2"}>
                 {acts.map((a) => (
                   <a
@@ -202,7 +278,7 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
                     target={a.blank ? "_blank" : undefined}
                     rel="noopener"
                     onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route?.where, mobile, in_app: inApp, saved_monthly_krw: price, ...a.extra })}
-                    className="flex min-h-13 items-center justify-center gap-1.5 rounded-btn bg-acc px-2 text-center font-extrabold text-white"
+                    className="flex min-h-13 items-center justify-center gap-2 rounded-btn bg-brand px-2 text-center font-extrabold text-on-brand active:bg-brand-strong"
                   >
                     {a.label}
                     <ExternalLink size={18} strokeWidth={2.5} aria-hidden className="flex-none" />
@@ -210,7 +286,7 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
                 ))}
               </div>
               {route && (
-                <label className="mt-3 flex min-h-11 items-center gap-2.5 font-bold">
+                <label className="mt-3 flex min-h-11 items-center gap-3 font-bold">
                   <input
                     type="checkbox"
                     checked={cancelled}
@@ -218,9 +294,9 @@ export default function CancelSheet({ service, price, plan, onPlan, cancelled, o
                       onDone(e.target.checked);
                       if (e.target.checked) track("cancel_done_checked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price });
                     }}
-                    className="size-5.5 accent-acc"
+                    className="size-5.5 accent-brand"
                   />
-                  해지했어요
+                  해지 끝냈어요 <span className="text-sm font-medium text-soft">영수증에서 빠져요</span>
                 </label>
               )}
             </div>
