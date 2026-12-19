@@ -196,7 +196,7 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
           className="mx-auto mt-5 flex min-h-11 items-center gap-2 rounded-chip border border-line px-4 text-label font-bold text-ink active:bg-chip"
         >
           <Share2 size={16} aria-hidden />
-          내 구독 영수증 뽑기
+          내 구독 영수증 공유하기
         </button>
       )}
       <ShareReceipt open={sharing} onClose={() => setSharing(false)} items={items} cut={cut} price={price} />
