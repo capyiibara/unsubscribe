@@ -119,7 +119,7 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
       setCut(nextCut);
     });
     setJust(on ? (just === id ? null : just) : id);
-    track("subscription_toggled", { service_id: id, total_monthly_krw: sumOf(next, nextCut) });
+    track("subscription_toggled", { service_id: id, on: !on, total_monthly_krw: sumOf(next, nextCut) });
   };
 
   const openSheet = (id: string, from = "place") => {

@@ -66,7 +66,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
       if (!b) return;
       const file = new File([b], name, { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text: `내 구독 연말정산: ${data.title}, 문어발 ${data.step}단계. 너도 뽑아봐 ${location.origin}` });
+        await navigator.share({ files: [file], text: `내 구독 연말정산: ${data.title}, 문어발 ${data.step}단계. 너도 뽑아봐 ${location.origin}/?utm_source=share_card` });
         track("share_card_shared", { step: data.step, masked });
         if (shouldAsk("share_after")) setAsk(true);
       } else save(b);
