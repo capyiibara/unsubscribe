@@ -245,6 +245,11 @@
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.2s; }
 
+/* 피드백 질문: 아래에서 올라옴 */
+@keyframes feedback-up {
+  from { transform: translateY(100%); }
+}
+
 /* 해지 끝냈어요 체크: 플러그가 툭 뽑혀 튀었다 앉음 */
 @keyframes unplug {
   0% { transform: translateY(6px) scale(.4); opacity: 0; }

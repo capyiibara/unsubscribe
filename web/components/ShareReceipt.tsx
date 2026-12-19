@@ -7,6 +7,8 @@ import type { Service } from "@/lib/data";
 import { level, title } from "@/lib/persona";
 import { CARD_H, CARD_W, crayon, drawCard, type CardData } from "@/lib/sketch";
 import { track } from "@/lib/track";
+import FeedbackCard from "@/components/FeedbackCard";
+import { shouldAsk } from "@/lib/feedback";
 
 const SCALE = 3; // 저장 이미지 1080×1920
 
@@ -22,12 +24,11 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
   const live = items.filter((s) => !cut.includes(s.service_id));
   const dead = items.filter((s) => cut.includes(s.service_id));
   const monthly = live.reduce((a, s) => a + price(s), 0);
-  const ordered = [...live, ...dead];
+  // 해지한 구독을 맨 위에, 전부 보여 줌(화면 영수증과 같은 기준)
+  const ordered = [...dead, ...live];
   const data: Omit<CardData, "year"> = {
-    rows: ordered.slice(0, 5).map((s) => ({ name: s.name, yearly: price(s) * 12, cut: cut.includes(s.service_id) })),
-    more: Math.max(0, ordered.length - 5),
-    total: monthly * 12,
-    refund: dead.reduce((a, s) => a + price(s), 0) * 12,
+    rows: ordered.map((s) => ({ name: s.name, monthly: price(s), cut: cut.includes(s.service_id) })),
+    total: monthly,
     cutCount: dead.length,
     plugs: live.slice(0, 4).map((s) => ({ ...crayon(s.bg, s.fg), mark: s.mark })),
     extra: Math.max(0, live.length - 4),
@@ -57,6 +58,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
   const blob = () => new Promise<Blob | null>((r) => ref.current?.toBlob(r, "image/png"));
   const name = "구독오프-영수증.png";
 
+  const [ask, setAsk] = useState(false);
   async function share() {
     setBusy(true);
     try {
@@ -66,6 +68,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], text: `내 구독 연말정산: ${data.title}, 문어발 ${data.step}단계. 너도 뽑아봐 ${location.origin}` });
         track("share_card_shared", { step: data.step, masked });
+        if (shouldAsk("share_after")) setAsk(true);
       } else save(b);
     } catch {
       // 사용자가 공유 창을 닫은 경우: 아무것도 안 함
@@ -80,6 +83,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
     a.click();
     URL.revokeObjectURL(a.href);
     track("share_card_saved", { step: data.step, masked });
+    if (shouldAsk("share_after")) setAsk(true);
   }
 
   return (
@@ -133,6 +137,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
               공유하기
             </button>
           </div>
+          {ask && open && <FeedbackCard where="share_after" onClose={() => setAsk(false)} />}
         </Drawer.Content>
       </Drawer.Portal>
     </Drawer.Root>

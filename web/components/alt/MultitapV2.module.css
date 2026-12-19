@@ -154,12 +154,7 @@
 }
 .row[data-cut] {
   text-decoration: line-through;
-  opacity: 0.5;
-}
-.more {
-  margin-top: 8px;
-  font-size: 12px;
-  color: #9a9a9a;
+  color: #4a83d6;
 }
 .dash {
   margin: 12px 0 0;
@@ -180,9 +175,6 @@
   font-size: 24px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-}
-.saved {
-  color: #4a83d6;
 }
 .fine {
   margin-top: 10px;

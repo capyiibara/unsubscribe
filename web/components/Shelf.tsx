@@ -12,9 +12,9 @@ const norm = (t: string) => t.toLowerCase().replace(/\s+/g, "");
 // 전체: categories.json의 '전체'(많이 쓰는 순) 먼저, 나머지 서비스는 그 뒤에
 const ALL = [...categories["전체"], ...services.map((s) => s.service_id).filter((id) => !categories["전체"].includes(id))];
 
-type Props = { cat: string; onCat: (c: string) => void; selected: string[]; onToggle: (id: string) => void };
+type Props = { cat: string; onCat: (c: string) => void; selected: string[]; onToggle: (id: string) => void; onReset: () => void };
 
-export default function Shelf({ cat, onCat, selected, onToggle }: Props) {
+export default function Shelf({ cat, onCat, selected, onToggle, onReset }: Props) {
   const [q, setQ] = useState("");
   const query = norm(q);
   const list = query
@@ -23,7 +23,14 @@ export default function Shelf({ cat, onCat, selected, onToggle }: Props) {
 
   return (
     <section aria-labelledby="shelf-h" className="mt-8">
-      <h2 id="shelf-h" className="text-section font-extrabold">쓰는 구독 고르기</h2>
+      <div className="flex items-center justify-between">
+        <h2 id="shelf-h" className="text-section font-extrabold">쓰는 구독 고르기</h2>
+        {selected.length > 0 && (
+          <button type="button" onClick={onReset} className="-mr-2 min-h-11 px-2 text-caption font-semibold text-soft underline underline-offset-2">
+            싹 비우기
+          </button>
+        )}
+      </div>
 
       <div role="search" className="relative mt-3">
         <Search aria-hidden size={18} className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-soft" />

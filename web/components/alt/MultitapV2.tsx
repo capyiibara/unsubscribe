@@ -35,7 +35,6 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
   }, [any]);
   const live = items.filter((s) => !cut.includes(s.service_id));
   const leak = live.reduce((a, s) => a + price(s), 0);
-  const saved = items.filter((s) => cut.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
   const lv = level(leak);
   const who = title(live.map((s) => s.service_id), items.length - live.length, leak);
   const boxes = Array.from({ length: Math.max(1, Math.ceil(items.length / PER_BOX)) }, (_, t) => items.slice(t * PER_BOX, t * PER_BOX + PER_BOX));
@@ -78,13 +77,16 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
                 {live.length > 0 && <span>문어발 {lv.step}단계</span>}
               </p>
             )}
-            {[...live, ...items.filter((s) => cut.includes(s.service_id))].slice(0, 5).map((s) => (
-              <p key={s.service_id} className={s_.row} data-cut={cut.includes(s.service_id) || undefined}>
-                <span>{s.name}</span>
-                <span>{won(price(s))}</span>
-              </p>
-            ))}
-            {items.length > 5 && <p className={s_.more}>외 {items.length - 5}개</p>}
+            {/* 해지한 구독을 맨 위에 파랑 "-금액"으로, 전부 보여 줌(공유 카드와 같은 기준) */}
+            {[...items.filter((s) => cut.includes(s.service_id)), ...live].map((s) => {
+              const off = cut.includes(s.service_id);
+              return (
+                <p key={s.service_id} className={s_.row} data-cut={off || undefined}>
+                  <span>{s.name}</span>
+                  <span>{off && "-"}{won(price(s))}</span>
+                </p>
+              );
+            })}
             {items.length > 0 && <hr className={s_.dash} />}
             <p className={s_.sum}>
               <span>한 달 합계</span>
@@ -94,12 +96,6 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
               <span>1년이면</span>
               <span>{won(leak * 12)}</span>
             </p>
-            {saved > 0 && (
-              <p className={`${s_.row} ${s_.saved}`}>
-                <span>꺼서 아낀 돈 (한 달)</span>
-                <span>-{won(saved)}</span>
-              </p>
-            )}
             {items.length > 0 && <p className={s_.fine}>공식 원화 가격 기준 · 달러 결제는 환율로 조금 달라요</p>}
             {items.length === 0 && <p className={s_.hint}>쓰는 구독을 누르면 멀티탭에 하나씩 꽂혀요</p>}
             {items.length > 0 && live.length === 0 && <p className={s_.hint}>다 뽑았어요. 이제 새는 돈이 없어요</p>}

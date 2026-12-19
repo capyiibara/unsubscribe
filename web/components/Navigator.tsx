@@ -36,6 +36,22 @@ function moving(update: () => void) {
   document.startViewTransition(() => flushSync(update));
 }
 
+const SAVE_KEY = "guudok-record-v1";
+const IDS = new Set(S.map((s) => s.service_id));
+// 저장값은 사용자가 고칠 수 있는 값이라 아는 서비스 id와 숫자만 받아들임
+function readSaved() {
+  try {
+    const r = JSON.parse(localStorage.getItem(SAVE_KEY) ?? "null");
+    if (!r) return null;
+    const ids = (v: unknown) => (Array.isArray(v) ? v.filter((x) => IDS.has(x)) : []);
+    const nums = (v: unknown) => Object.fromEntries(Object.entries(v && typeof v === "object" ? v : {}).filter(([k, n]) => IDS.has(k) && Number.isFinite(n) && (n as number) >= 0)) as Record<string, number>;
+    const sel = ids(r.sel);
+    return { sel, cut: ids(r.cut).filter((x) => sel.includes(x)), plan: nums(r.plan), pay: nums(r.pay) };
+  } catch {
+    return null;
+  }
+}
+
 // Place: 고른 구독이 모이는 가운데 영역. 기본은 양탄자, /alt/* 에서 다른 은유로 바꿔 봄
 export default function Navigator({ Place = Rug }: { Place?: ComponentType<PlaceProps> }) {
   const [sel, setSel] = useState<string[]>([]);
@@ -69,6 +85,24 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (id && S.some((x) => x.service_id === id)) setSheet(id);
   }, []);
+
+  // 내 기록은 이 기기에만 저장(서버 X). 불러온 뒤부터 저장해야 빈 값으로 덮어쓰지 않음
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const r = readSaved();
+    // localStorage는 마운트 뒤에만 읽을 수 있어 effect에서 채움
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (r) { setSel(r.sel); setCut(r.cut); setPlan(r.plan); setPay(r.pay); }
+    setLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (loaded) localStorage.setItem(SAVE_KEY, JSON.stringify({ sel, cut, plan, pay }));
+  }, [loaded, sel, cut, plan, pay]);
+  const restart = () => {
+    if (!confirm("고른 구독을 모두 비우고 처음부터 다시 고를까요?")) return;
+    track("selection_reset", { selected_count: sel.length, cancelled_count: cut.length });
+    setSel([]); setCut([]); setPlan({}); setPay({});
+  };
 
   const price = (s: Service) => pay[s.service_id] ?? s.plans[plan[s.service_id] ?? 0].monthly_krw;
   const sumOf = (ids: string[], skip: string[]) => S.filter((s) => ids.includes(s.service_id) && !skip.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
@@ -133,7 +167,7 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
 
       <Place items={onRug} cut={cut} price={price} onOpen={openSheet} active={sheet} />
 
-      <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={toggle} />
+      <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={toggle} onReset={restart} />
 
       {undo && undoService && !sheet && (
         <div

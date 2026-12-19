@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Drawer } from "vaul";
 import { CircleHelp, ExternalLink, X, Unplug } from "lucide-react";
 import { commonRoutes, won, type Channel, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
+import FeedbackCard from "@/components/FeedbackCard";
+import { QUICK_RETURN_SEC, shouldAsk } from "@/lib/feedback";
 import { Mark } from "@/components/Rug";
 import channelsJson from "@/data/channels.json";
 
@@ -51,7 +53,26 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
   const [chan, setChan] = useState<Channel | "unknown" | null>(null);
   const [editing, setEditing] = useState(false);
   const [shown, setShown] = useState(service);
-  if (service && service !== shown) { setShown(service); setChan(null); setEditing(false); } // keep content while sliding out
+  const [ask, setAsk] = useState(false);
+  // 해지하러 가기를 누른 시각: 탭으로 돌아오면 의견을 물음
+  const leftAt = useRef(0);
+  if (service && service !== shown) { setShown(service); setChan(null); setEditing(false); setAsk(false); } // keep content while sliding out
+  useEffect(() => {
+    if (!open) return;
+    // shortcut: 같은 탭에서 이동해 페이지가 새로 로드되면 못 잡음(새 탭·앱 전환·뒤로가기 캐시만), 놓치는 게 많으면 sessionStorage로 이어받기
+    const back = () => {
+      if (document.visibilityState !== "visible" || !leftAt.current) return;
+      const sec = (Date.now() - leftAt.current) / 1000;
+      leftAt.current = 0;
+      if (sec >= QUICK_RETURN_SEC && shouldAsk("cancel_return")) setAsk(true);
+    };
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("pageshow", back);
+    return () => {
+      document.removeEventListener("visibilitychange", back);
+      window.removeEventListener("pageshow", back);
+    };
+  }, [open]);
 
   const s = shown;
   const cur = s?.plans[plan];
@@ -293,7 +314,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                     href={a.href}
                     target={a.blank ? "_blank" : undefined}
                     rel="noopener"
-                    onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route?.where, mobile, in_app: inApp, saved_monthly_krw: price, ...a.extra })}
+                    onClick={() => (leftAt.current = Date.now(), track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route?.where, mobile, in_app: inApp, saved_monthly_krw: price, ...a.extra }))}
                     className={`flex min-h-13 items-center justify-center gap-2 rounded-btn px-4 text-center text-body font-extrabold ${acts.length === 1 ? "bg-brand text-on-brand active:bg-brand-strong" : "border border-brand bg-brand-soft text-brand-ink active:bg-brand/20"}`}
                   >
                     {a.label}
@@ -324,6 +345,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
           )}
           </>
         )}
+        {ask && open && s && <FeedbackCard where="cancel_return" serviceId={s.service_id} onClose={() => setAsk(false)} />}
       </Drawer.Content>
       </Drawer.Portal>
     </Drawer.Root>

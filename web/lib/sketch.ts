@@ -23,10 +23,8 @@ const STAMP_X = 288, STAMP_UP = 11; // 도장: 영수증 오른쪽 아래 모서
 const TITLE_GAP = 54, LINE_H = 28, FOOT_Y = 626;
 
 export type CardData = {
-  rows: { name: string; yearly: number; cut: boolean }[];
-  more: number;
-  total: number; // 켜 둔 구독 1년 합계
-  refund: number; // 해지로 아낀 1년치
+  rows: { name: string; monthly: number; cut: boolean }[];
+  total: number; // 켜 둔 구독 한 달 합계 (화면 영수증과 같은 기준)
   cutCount: number;
   plugs: { fill: string; ink: string; mark: string }[];
   extra: number; // 멀티탭 4칸을 넘친 수
@@ -142,13 +140,25 @@ export function drawCard(ctx: CanvasRenderingContext2D, d: CardData) {
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
   // 영수증: 줄 수만큼 길어짐
-  const rowsH = (d.rows.length + (d.more ? 1 : 0)) * 20;
-  const rh = 46 + rowsH + (d.cutCount ? 62 : 42);
+  // 구독이 많아도 9:16 안에 전부: 간격 줄이기(최소 64) → 줄 간격 16(11줄부터) → 위로 올리기 → 카드 전체 축소
+  const ROW = d.rows.length > 10 ? 16 : 20;
+  const rowsH = d.rows.length * ROW;
+  // 아래 줄: 한 달 합계 · 1년이면
+  const rh = 46 + rowsH + 62;
+  // Figma 배치 기준점은 "1년이면" 줄이 생기기 전 높이로 잡혀 있어 그 높이로 찾음
+  const key = rh - 20;
   const TAP_H = 54;
-  const rx = RX, rw = RW, ry = lerp(AT.ry, rh);
+  const rx = RX, rw = RW;
+  let ry = lerp(AT.ry, key), gap = lerp(AT.gap, key), up = 0;
+  let over = ry + rh - 20 + gap + TAP_H + TITLE_GAP + LINE_H + 10 - (FOOT_Y - 14);
+  if (over > 0) { const g = Math.min(over, gap - 64); gap -= g; over -= g; }
+  if (over > 0) { const u = Math.min(over, ry - 100); ry -= u; up = u; over -= u; }
+  const f = over > 0 ? (CARD_H + over) / CARD_H : 1;
+  ctx.save();
+  if (f > 1) { ctx.translate((CARD_W * (1 - 1 / f)) / 2, 0); ctx.scale(1 / f, 1 / f); }
 
-  text(ctx, `${d.year} 구독 연말정산`, CARD_W / 2, lerp(AT.headY, rh), SANS(13), TEXT, "center");
-  const hy = lerp(AT.hillY, rh);
+  text(ctx, `${d.year} 구독 연말정산`, CARD_W / 2, lerp(AT.headY, key) - up, SANS(13), TEXT, "center");
+  const hy = lerp(AT.hillY, key) - up;
   line(ctx, [[20, 104 + hy], [70, 70 + hy], [120, 90 + hy], [170, 58 + hy], [230, 84 + hy], [290, 52 + hy], [340, 80 + hy]], { amp: 3 });
 
   const zig: Pt[] = [];
@@ -161,20 +171,16 @@ export function drawCard(ctx: CanvasRenderingContext2D, d: CardData) {
   text(ctx, "구독 원천징수 영수증", rx + rw / 2, ry + 30, RECEIPT(11), "#777", "center");
   let y = ry + 56;
   for (const r of d.rows) {
-    ctx.globalAlpha = r.cut ? 0.5 : 1;
-    text(ctx, r.name.length > 12 ? r.name.slice(0, 11) + "…" : r.name, Lx, y, RECEIPT(11), "#777");
-    const v = d.masked ? "●●●" : n(r.yearly);
-    text(ctx, v, R, y, RECEIPT(11), "#777", "right");
+    // 해지한 줄: 파랑 + 줄 긋기 + "-금액"
+    const c = r.cut ? BLUE : "#777";
+    text(ctx, r.name.length > 12 ? r.name.slice(0, 11) + "…" : r.name, Lx, y, RECEIPT(11), c);
+    const v = d.masked ? "●●●" : (r.cut ? "-" : "") + n(r.monthly);
+    text(ctx, v, R, y, RECEIPT(11), c, "right");
     if (r.cut) {
-      ctx.fillStyle = "#777";
+      ctx.fillStyle = BLUE;
       ctx.fillRect(Lx, y - 4, R - Lx, 1);
     }
-    ctx.globalAlpha = 1;
-    y += 20;
-  }
-  if (d.more) {
-    text(ctx, `외 ${d.more}개`, Lx, y, RECEIPT(11), "#999");
-    y += 20;
+    y += ROW;
   }
   ctx.setLineDash([3, 3]);
   ctx.strokeStyle = "#aaa";
@@ -185,30 +191,32 @@ export function drawCard(ctx: CanvasRenderingContext2D, d: CardData) {
   ctx.stroke();
   ctx.setLineDash([]);
   y += 14;
-  text(ctx, "총 납부액", Lx, y, RECEIPT(11), "#444");
-  text(ctx, d.masked ? "●●●,●●●원" : `${n(d.total)}원`, R, y, RECEIPT(15), "#444", "right");
+  text(ctx, "한 달 합계", Lx, y, RECEIPT(11), "#444");
+  text(ctx, d.masked ? "●●,●●●원" : `${n(d.total)}원`, R, y, RECEIPT(15), "#444", "right");
   y += 22;
-  if (d.cutCount) {
-    text(ctx, d.masked ? "해지한 구독" : "환급 예정액", Lx, y, RECEIPT(11), BLUE);
-    text(ctx, d.masked ? `${d.cutCount}개` : `+${n(d.refund)}`, R, y, RECEIPT(11), BLUE, "right");
-  }
+  text(ctx, "1년이면", Lx, y, RECEIPT(11), "#777");
+  text(ctx, d.masked ? "●●●,●●●원" : `${n(d.total * 12)}원`, R, y, RECEIPT(11), "#777", "right");
+  y += 20;
 
   // 도장: 1년 금액을 치킨으로(2만3천원 기준), 그보다 적으면 커피(4,500원)
-  const chick = Math.floor(d.total / 23000);
-  const sy = ry + rh - STAMP_UP;
+  const year = d.total * 12;
+  const chick = Math.floor(year / 23000);
+  // 간격이 좁으면 도장을 영수증 오른쪽 위 바깥으로 비키고 치킨은 뺌(금액·불꽃과 안 겹치게)
+  const tight = gap < 90;
+  const sy = ry + rh - STAMP_UP - (tight ? 70 : 0);
   ctx.save();
-  ctx.translate(STAMP_X, sy + 20);
+  ctx.translate(STAMP_X + (tight ? 24 : 0), sy + 20);
   ctx.rotate(-0.14);
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(-32, -20, 64, 40);
   rect(ctx, -32, -20, 64, 40, { c: RED, w: 2.6 });
   text(ctx, "1년이면", 0, -3, SANS(11, 600), RED, "center");
-  text(ctx, chick ? `치킨 ${chick}마리` : `커피 ${Math.floor(d.total / 4500)}잔`, 0, 12, SANS(11, 600), RED, "center");
+  text(ctx, chick ? `치킨 ${chick}마리` : `커피 ${Math.floor(year / 4500)}잔`, 0, 12, SANS(11, 600), RED, "center");
   ctx.restore();
-  if (chick) chicken(ctx, STAMP_X - 16, sy + 64);
+  if (chick && !tight) chicken(ctx, STAMP_X - 16, sy + 64);
 
   // 멀티탭
-  const tx = rx + TAP_X, ty = ry + rh + lerp(AT.gap, rh), tw = rw;
+  const tx = rx + TAP_X, ty = ry + rh - 20 + gap, tw = rw;
   rect(ctx, tx, ty, tw, 54);
   const cw = (tw - 20) / 4;
   for (let i = 0; i < 4; i++) {
@@ -239,8 +247,8 @@ export function drawCard(ctx: CanvasRenderingContext2D, d: CardData) {
   const titleY = ty + TAP_H + TITLE_GAP;
   text(ctx, `${d.title},`, CARD_W / 2, titleY, SANS(21, 500), TITLE, "center");
   text(ctx, `문어발 ${d.step}단계예요`, CARD_W / 2, titleY + LINE_H, SANS(21, 500), TITLE, "center");
-  text(ctx, "구독오프: 안 쓰는 구독, 플러그 뽑듯 해지", CARD_W / 2, FOOT_Y, SANS(10, 400), "#aaa", "center");
-
+  text(ctx, "구독오프: 안 쓰는 구독, 플러그 뽑듯 해지", CARD_W / 2, FOOT_Y + (f > 1 ? CARD_H * (f - 1) : 0), SANS(10, 400), "#aaa", "center");
+  ctx.restore();
 }
 
 // 서비스 색 → 크레용 색. 너무 어둡거나 흰 바탕이면 글자색(브랜드 색)을 칠함
