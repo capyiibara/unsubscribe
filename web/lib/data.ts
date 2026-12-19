@@ -18,6 +18,8 @@ export type Service = {
   logo_white?: boolean;
   // 로고가 놓이는 칸 크기(동그라미 대비 %). 기본 55, 가로로 긴 글자 로고만 키움
   logo_size?: number;
+  // 나눠 낼 수 있는 최대 인원(가족·공유 요금제 기준). 있으면 해지 시트에 "몇 명이 내요?"가 보임
+  share_max?: number;
   bg: string;
   fg: string;
   plans: { name: string; monthly_krw: number }[];

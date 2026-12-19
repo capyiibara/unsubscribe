@@ -37,7 +37,8 @@
   "verified_at": "2026-12-12",
   "timing": "지금 해지해도 이번 결제 기간 끝까지 볼 수 있어요",
   "logo": "/logos/netflix.png",
-  "logo_bg": "#000000"
+  "logo_bg": "#000000",
+  "share_max": 4
  },
  {
   "service_id": "coupang",
@@ -147,7 +148,8 @@
   "verified_at": "2026-12-12",
   "timing": "지금 해지해도 결제 기간 마지막 날까지 혜택이 남아요",
   "logo": "/logos/youtube.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "share_max": 6
  },
  {
   "service_id": "chatgpt",
@@ -212,7 +214,8 @@
   "checked_at": "2026-10",
   "timing": "결제 예정일 전날까지 해지해야 해요. 만료일까지는 써요",
   "logo": "/logos/tving.png",
-  "logo_bg": "#ff153c"
+  "logo_bg": "#ff153c",
+  "share_max": 4
  },
  {
   "service_id": "disney",
@@ -252,7 +255,8 @@
   "verified_at": null,
   "checked_at": "2026-12",
   "timing": "결제 주기 끝까지 볼 수 있고, 그 전엔 다시 되돌릴 수 있어요",
-  "logo": "/logos/disney.png"
+  "logo": "/logos/disney.png",
+  "share_max": 4
  },
  {
   "service_id": "melon",
@@ -322,7 +326,8 @@
   },
   "verified_at": null,
   "logo": "/logos/coupangplay.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "share_max": 2
  },
  {
   "service_id": "applemusic",
@@ -358,7 +363,8 @@
   "verified_at": null,
   "checked_at": "2026-10",
   "logo": "/logos/applemusic.png",
-  "logo_bg": "#fefefe"
+  "logo_bg": "#fefefe",
+  "share_max": 6
  },
  {
   "service_id": "spotify",
@@ -402,7 +408,8 @@
   "checked_at": "2026-10",
   "timing": "다음 청구일까지 Premium을 쓰고, 플레이리스트는 남아요",
   "logo": "/logos/spotify.png",
-  "logo_bg": "#121212"
+  "logo_bg": "#121212",
+  "share_max": 2
  },
  {
   "service_id": "ytmusic",
@@ -1061,7 +1068,8 @@
   "timing": "청구 기간이 끝나면 용량이 줄어요. 데이터부터 정리해 두세요",
   "logo": "/logos/icloud.svg",
   "logo_bg": "#3693F3",
-  "logo_white": true
+  "logo_white": true,
+  "share_max": 6
  },
  {
   "service_id": "naverplus",
@@ -1301,7 +1309,8 @@
   "verified_at": null,
   "checked_at": "2026-10",
   "logo": "/logos/appletv.png",
-  "logo_bg": "#2e2e2e"
+  "logo_bg": "#2e2e2e",
+  "share_max": 6
  },
  {
   "service_id": "flo",
@@ -1365,7 +1374,8 @@
   "checked_at": "2026-10",
   "timing": "결제 주기 끝까지 저장공간을 그대로 써요",
   "logo": "/logos/googleone.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "share_max": 6
  },
  {
   "service_id": "laftel",
@@ -1395,7 +1405,8 @@
   "verified_at": null,
   "checked_at": "2026-10",
   "timing": "남은 기간은 그대로 쓰고 다음 결제만 멈춰요",
-  "logo": "/logos/laftel.png"
+  "logo": "/logos/laftel.png",
+  "share_max": 4
  },
  {
   "service_id": "ms365",
@@ -1431,7 +1442,8 @@
   "checked_at": "2026-10",
   "timing": "표시된 만료일까지 계속 써요",
   "logo": "/logos/ms365.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "share_max": 6
  },
  {
   "service_id": "midjourney",
@@ -1496,7 +1508,8 @@
   "checked_at": "2026-10",
   "timing": "다음 결제일 전에 갱신을 멈춰야 해요. 안 썼다면 7일 안에 청약 철회돼요",
   "logo": "/logos/nintendo.png",
-  "logo_bg": "#e60012"
+  "logo_bg": "#e60012",
+  "share_max": 8
  },
  {
   "service_id": "notion",
@@ -1656,7 +1669,8 @@
   "checked_at": "2026-10",
   "timing": "만료 전에 해지해도 남은 날짜만큼 환불되지 않아요",
   "logo": "/logos/watcha.png",
-  "logo_bg": "#000000"
+  "logo_bg": "#000000",
+  "share_max": 4
  },
  {
   "service_id": "wavve",
@@ -1688,7 +1702,8 @@
   "checked_at": "2026-10",
   "timing": "결제일 전날까지 해지해야 반영돼요",
   "logo": "/logos/wavve.png",
-  "logo_bg": "#0050ff"
+  "logo_bg": "#0050ff",
+  "share_max": 4
  },
  {
   "service_id": "welaaa",
