@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Drawer } from "vaul";
-import { CircleHelp, ExternalLink, X } from "lucide-react";
+import { CircleHelp, ExternalLink, X, Unplug } from "lucide-react";
 import { commonRoutes, won, type Channel, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
 import { Mark } from "@/components/Rug";
@@ -42,9 +42,11 @@ type Props = {
   cancelled: boolean;
   onDone: (checked: boolean) => void;
   onClose: () => void;
+  // 멀티탭에 꽂힌 구독일 때만: 잘못 꽂은 걸 목록에서 빼기(해지와 다름, 아낀 돈에 안 셈)
+  onRemove?: () => void;
 };
 
-export default function CancelSheet({ service, price, plan, onPlan, onPay, cancelled, onDone, onClose }: Props) {
+export default function CancelSheet({ service, price, plan, onPlan, onPay, cancelled, onDone, onClose, onRemove }: Props) {
   const open = !!service;
   const [chan, setChan] = useState<Channel | "unknown" | null>(null);
   const [editing, setEditing] = useState(false);
@@ -134,7 +136,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
               <Mark s={s} size={40} />
               <div className="flex-1">
                 <Drawer.Title className="text-sheet-title font-black">{s.name}</Drawer.Title>
-                <p className="text-sm text-soft tabular-nums">월 {won(price)} · 1년이면 {won(price * 12)}</p>
+                <p className="text-sm text-soft tabular-nums">월 <span className="font-num">{won(price)}</span> · 1년이면 <span className="font-num">{won(price * 12)}</span></p>
               </div>
               <Drawer.Close aria-label="닫기" className="grid size-11 place-items-center rounded-full bg-chip">
                 <X size={20} strokeWidth={2.5} aria-hidden />
@@ -151,7 +153,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                   onClick={() => { setEditing(false); onPlan(i); }}
                   className="min-h-10 rounded-full border border-line px-4 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
                 >
-                  {p.name} <span className="tabular-nums opacity-70">{won(p.monthly_krw)}</span>
+                  {p.name} <span className="font-num tabular-nums opacity-70">{won(p.monthly_krw)}</span>
                 </button>
               ))}
               <button
@@ -183,7 +185,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                           className="flex min-h-11 flex-col items-center justify-center rounded-xl border border-line px-3 py-1 text-sm font-bold leading-tight aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
                         >
                           {n === 1 ? "혼자" : `${n}명`}
-                          <span className="text-xs font-medium opacity-70 tabular-nums">{won(v)}</span>
+                          <span className="font-num text-xs font-medium opacity-70 tabular-nums">{won(v)}</span>
                         </button>
                       );
                     })}
@@ -240,7 +242,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                     <ol className="mt-4">
                       {route.steps.map((t, i) => (
                         <li key={i} className="flex items-center gap-3 border-b border-line py-3 font-semibold">
-                          <span className={`grid size-7 flex-none place-items-center rounded-full text-caption text-background ${i === route.steps.length - 1 ? "bg-warn" : "bg-ink"}`}>{i + 1}</span>
+                          <span className={`grid size-8 flex-none place-items-center rounded-full border-[1.5px] font-receipt text-caption font-normal ${i === route.steps.length - 1 ? "border-warn text-warn" : "border-ink text-ink"}`}>#{i + 1}</span>
                           {t}
                         </li>
                       ))}
@@ -256,6 +258,19 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                 )}
               </>
             )}
+            {onRemove && (
+              <div className="mt-8 mb-2 border-t border-line pt-5">
+                <p className="text-caption text-soft">{cancelled ? "목록에서 지우면 아낀 돈 기록도 같이 지워져요" : "안 쓰는 구독을 잘못 꽂았다면"}</p>
+                <button
+                  type="button"
+                  onClick={onRemove}
+                  className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-btn border border-line bg-chip text-label font-bold text-ink active:bg-line"
+                >
+                  <Unplug size={18} strokeWidth={2.25} aria-hidden />
+                  멀티탭에서 빼기
+                </button>
+              </div>
+            )}
           </div>
           {channels.length > 0 && !chan && (
             <div className="flex-none border-t border-line px-5 pb-8 pt-3">
@@ -270,7 +285,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                   <b>나눠 내고 있다면</b> 결제한 사람이 해지해야 끊겨요. 내가 결제한 게 아니면 결제한 사람이나 공유 앱(피클플러스 등)에서 빠지면 돼요.
                 </p>
               )}
-              <div className={acts.length === 1 ? "" : acts.length === 2 ? "grid grid-cols-2 gap-2" : "grid grid-cols-3 gap-2"}>
+              {/* 버튼이 하나면 주 버튼. 여럿이면 "내 것 하나 고르기"라 모두 같은 무게(통신사처럼 짧으면 한 줄, 길면 세로로) */}
+              <div className={acts.length === 1 ? "" : acts.every((a) => a.label.length <= 6) ? "grid grid-cols-3 gap-2" : "flex flex-col gap-2"}>
                 {acts.map((a) => (
                   <a
                     key={a.href}
@@ -278,7 +294,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                     target={a.blank ? "_blank" : undefined}
                     rel="noopener"
                     onClick={() => track("cancel_link_clicked", { service_id: s.service_id, channel: chan, where: route?.where, mobile, in_app: inApp, saved_monthly_krw: price, ...a.extra })}
-                    className="flex min-h-13 items-center justify-center gap-2 rounded-btn bg-brand px-2 text-center font-extrabold text-on-brand active:bg-brand-strong"
+                    className={`flex min-h-13 items-center justify-center gap-2 rounded-btn px-4 text-center text-body font-extrabold ${acts.length === 1 ? "bg-brand text-on-brand active:bg-brand-strong" : "border border-brand bg-brand-soft text-brand-ink active:bg-brand/20"}`}
                   >
                     {a.label}
                     <ExternalLink size={18} strokeWidth={2.5} aria-hidden className="flex-none" />

@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* 영수증: 갈무리(도트). 그 외 본문·숫자는 Pretendard
+   shortcut: jsDelivr CDN에서 받음, 출시 전 web/public/fonts로 옮겨 self-host */
+@font-face { font-family: "Galmuri11"; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/galmuri/dist/Galmuri11.woff2") format("woff2"); }
+@font-face { font-family: "Galmuri11"; font-weight: 700; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/galmuri/dist/Galmuri11-Bold.woff2") format("woff2"); }
+
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 /* 구독오프 디자인 토큰
@@ -25,14 +30,26 @@
   --steel-600: #2f5b85;
   --steel-700: #264b6f;
   --steel-900: #1f3d5c;
-  /* 쓰임새 토큰 */
-  --brand: var(--steel-600);
-  --brand-strong: var(--steel-700);
-  --brand-soft: var(--steel-50);
-  --brand-ink: var(--steel-600);
+  /* 브랜드: 일렉트릭 블루. 검은 글자와 밝기가 비슷해 묻히던 스틸 대신 채도로 구분. 스틸은 금속 소재 색으로만 남김 */
+  --blue-50: #eef4ff;
+  --blue-100: #d9e6ff;
+  --blue-300: #7cb4ff;
+  --blue-400: #4d8bff;
+  --blue-600: #0057ff;
+  --blue-800: #0036a3;
+  /* 쓰임새 토큰 (흰 바탕 위 #0057ff 글자 5.5:1, 흰 글자 버튼 5.5:1) */
+  --brand: var(--blue-600);
+  --brand-strong: var(--blue-800);
+  --brand-soft: var(--blue-50);
+  --brand-ink: var(--blue-600);
   --on-brand: #ffffff;
+  /* 보조 색: 멀티탭 전원 LED 주황. 흰 바탕 글자로는 대비가 낮아(2.2:1) 늘 "칠"로 쓰고 글자는 진한 잉크(7.5:1) */
+  --sub: var(--amber-500);
+  --sub-soft: var(--amber-100);
+  --sub-ink: var(--amber-800);
+  --on-sub: #1d1f24;
   /* 다크 모드에서도 흰 종이인 곳(영수증) 위 브랜드 글자. 모드 따라 안 바뀜 */
-  --brand-paper: var(--steel-600);
+  --brand-paper: var(--blue-600);
   --soft: #5c6370;
   --line: #e7e8ec;
   --chip: #f3f4f6;
@@ -72,11 +89,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    /* 어두운 바탕에선 한 단계 밝힌 파랑 + 흰 글자(대비 약 5.3:1). 연한 파랑은 비활성처럼 보여서 안 씀 */
-    --brand: var(--steel-500);
-    --brand-strong: var(--steel-600);
-    --brand-soft: rgb(143 179 214 / 0.16);
-    --brand-ink: var(--steel-300);
+    /* 어두운 바탕: 밝힌 파랑 + 검은 글자(흰 글자는 3.2:1로 부족). 글자색 파랑은 #7cb4ff(8.4:1) */
+    --brand: var(--blue-400);
+    --brand-strong: var(--blue-300);
+    --on-brand: #0b0c0e;
+    --brand-soft: rgb(77 139 255 / 0.16);
+    --brand-ink: var(--blue-300);
     --soft: #a3a9b5;
     --line: #2a2d33;
     --chip: #1d1f24;
@@ -98,6 +116,10 @@
   --color-brand-ink: var(--brand-ink);
   --color-on-brand: var(--on-brand);
   --color-brand-paper: var(--brand-paper);
+  --color-sub: var(--sub);
+  --color-sub-soft: var(--sub-soft);
+  --color-sub-ink: var(--sub-ink);
+  --color-on-sub: var(--on-sub);
   --color-rug-ink: var(--rug-ink);
   --color-rug-soft: var(--rug-soft);
   /* 화면에서 쓰던 값을 그대로 토큰으로 고정 */
@@ -120,6 +142,9 @@
   --radius-chip: 999px;
   --radius-field: 12px;
   --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  /* 숫자도 본문과 같은 Pretendard. 위계는 굵기로 */
+  --font-num: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-receipt: "Galmuri11", "Pretendard Variable", monospace;
   --font-heading: "Pretendard Variable", Pretendard, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

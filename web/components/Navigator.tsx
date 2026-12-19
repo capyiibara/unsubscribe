@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "@/components/Logo";
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { flushSync } from "react-dom";
 import { categories, services as S, won, type Service } from "@/lib/data";
@@ -46,6 +47,13 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
   const [cat, setCat] = useState(Object.keys(categories)[0]);
   // 방금 꽂은 구독: 아래에 "해지하러 가기" 바를 잠깐 띄워 다음 행동을 바로 보여 줌
   const [just, setJust] = useState<string | null>(null);
+  // 방금 뺀 구독: 4초 동안 "되돌리기" 바
+  const [undo, setUndo] = useState<{ id: string; sel: string[]; cut: string[] } | null>(null);
+  useEffect(() => {
+    if (!undo) return;
+    const t = setTimeout(() => setUndo(null), 4000);
+    return () => clearTimeout(t);
+  }, [undo]);
   useEffect(() => {
     if (!just) return;
     const t = setTimeout(() => setJust(null), 5000);
@@ -86,6 +94,18 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
     track("cancel_guide_opened", { service_id: id, from });
   };
   const closeSheet = useCallback(() => setSheet(null), []);
+  // 빼기 = 플러그 뽑기(목록 정정). 해지(스위치 끄기)와 달리 아낀 돈에 안 셈
+  const remove = (id: string) => {
+    setSheet(null);
+    setJust(null);
+    setUndo({ id, sel, cut });
+    moving(() => {
+      setSel(sel.filter((x) => x !== id));
+      setCut(cut.filter((x) => x !== id));
+    });
+    track("subscription_removed", { service_id: id, was_cancelled: cut.includes(id) });
+  };
+  const undoService = S.find((x) => x.service_id === undo?.id) ?? null;
   const sheetService = S.find((x) => x.service_id === sheet) ?? null;
   const justService = S.find((x) => x.service_id === just) ?? null;
   const onRug = sel.map((id) => S.find((x) => x.service_id === id)!).filter(Boolean);
@@ -94,16 +114,19 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
     <main className="mx-auto flex min-h-svh max-w-[430px] flex-col px-5 pt-4">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-section font-extrabold">구독오프</h1>
-          <p className="text-caption text-soft">안 쓰는 구독, 플러그 뽑듯 해지 화면으로 바로</p>
+          <h1 className="flex items-center gap-1.5 text-section font-extrabold">
+            <Logo size={26} />
+            구독오프
+          </h1>
+          <p className="text-caption text-soft">안 쓰는 구독, 스위치 끄듯 해지 화면으로 바로</p>
         </div>
       </header>
 
       <section className="mt-5" aria-live="polite" aria-atomic>
         <p className="text-sm font-semibold text-soft">한 달에 나가는 구독료</p>
-        <p className="text-hero font-black tracking-tight tabular-nums">{won(shown)}</p>
+        <p className="font-num text-hero font-black tracking-tight tabular-nums">{won(shown)}</p>
         <p className="mt-1 text-soft">
-          1년이면 <b className="text-ink tabular-nums">{won(total * 12)}</b>
+          1년이면 <b className="font-num font-bold text-ink tabular-nums">{won(total * 12)}</b>
         </p>
         <p className="min-h-5 text-sm font-bold text-warn">{saved ? `해지로 한 달 ${won(saved)}, 1년 ${won(saved * 12)} 아꼈어요` : ""}</p>
       </section>
@@ -112,7 +135,33 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
 
       <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={toggle} />
 
-      {justService && !sheet && (
+      {undo && undoService && !sheet && (
+        <div
+          key={`undo-${undo.id}`}
+          role="status"
+          className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[430px] px-4 pb-[max(16px,env(safe-area-inset-bottom))] animate-in fade-in slide-in-from-bottom-4 duration-200"
+        >
+          <div className="flex items-center gap-3 rounded-2xl bg-[#15171c] p-3 pl-4 text-white shadow-[0_8px_24px_rgb(0_0_0/0.25)] ring-1 ring-white/10">
+            <Mark s={undoService} size={32} />
+            <p className="min-w-0 flex-1 truncate text-label font-bold">{undoService.name} 뺐어요</p>
+            <button
+              type="button"
+              onClick={() => {
+                moving(() => {
+                  setSel(undo.sel);
+                  setCut(undo.cut);
+                });
+                setUndo(null);
+              }}
+              className="flex-none rounded-chip px-4 py-2.5 text-label font-bold text-[var(--blue-300)] underline underline-offset-4"
+            >
+              되돌리기
+            </button>
+          </div>
+        </div>
+      )}
+
+      {justService && !sheet && !undo && (
         <div
           key={justService.service_id}
           role="status"
@@ -122,12 +171,12 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
             <Mark s={justService} size={32} />
             <p className="min-w-0 flex-1 text-caption leading-snug">
               <b className="block truncate text-label">{justService.name} 꽂았어요</b>
-              <span className="text-white/70">월 {won(price(justService))}</span>
+              <span className="font-num text-white/70">월 {won(price(justService))}</span>
             </p>
             <button
               type="button"
               onClick={() => openSheet(justService.service_id, "toast")}
-              className="flex-none rounded-chip bg-[var(--steel-100)] px-4 py-2.5 text-label font-bold text-[var(--steel-900)] active:bg-[var(--steel-300)]"
+              className="flex-none rounded-chip bg-[var(--blue-100)] px-4 py-2.5 text-label font-bold text-[var(--blue-800)] active:bg-[var(--blue-300)]"
             >
               해지하러 가기 →
             </button>
@@ -156,6 +205,7 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
           if (c && !sel.includes(sheet)) setSel([...sel, sheet]);
         }}
         onClose={closeSheet}
+        onRemove={sheet && sel.includes(sheet) ? () => remove(sheet) : undefined}
       />
     </main>
   );

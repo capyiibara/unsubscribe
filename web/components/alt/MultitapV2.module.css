@@ -19,6 +19,8 @@
   --paper: #ffffff;
   --cut: #b4232f;
   --gap: 40px;
+  /* 영수증·멀티탭 덧선이 같은 연필 */
+  --pencil: #3a3d42;
   --name-off: #4a4f56;
   --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.8' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='0.22'/%3E%3C/svg%3E");
   --sheen: linear-gradient(115deg, transparent 18%, rgb(255 255 255 / 0.45) 36%, transparent 56%);
@@ -58,82 +60,141 @@
 .receiptWrap {
   position: relative;
   z-index: 1;
-  margin: 0 22px -28px;
+  margin: 0 46px -28px 22px;
   filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.16));
 }
 .receipt {
-  padding: 18px 16px 44px;
-  background: var(--paper);
-  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
-  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+  /* 손그림 영수증: 연필 윤곽은 .paper SVG가 그림. 글자는 도트(갈무리) */
+  position: relative;
+  font-family: var(--font-receipt);
+  padding: 24px 16px 44px;
+  font-weight: 400;
 }
-.rHead {
+.paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: -1;
+}
+.paperFill {
+  fill: var(--paper);
+}
+.paperLine {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: url(#rc-pencil);
+}
+/* 연필로 한 번 더 그은 듯 살짝 어긋난 두 번째 선 */
+.paperLine2 {
+  opacity: 0.5;
+  translate: 1.5px 1px;
+}
+.who {
   display: flex;
-  justify-content: space-between;
-  padding-bottom: 8px;
-  border-bottom: 1px dashed #9a9ea5;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: 12px;
   color: var(--engrave);
 }
-.total {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  margin-top: 12px;
-  padding: 8px 12px;
-  border-radius: 4px;
-  background: var(--ink);
-  color: #fff;
+/* 칭호: 보조 색(LED 주황) 크레용 형광펜 위에 진한 글자 */
+.who b {
+  padding: 1px 5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M3 6 L97 4 L2 11 L98 9 L3 16 L96 15' fill='none' stroke='%23ff9f1a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' opacity='.75'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--on-sub);
+  word-break: keep-all;
 }
-.total span {
-  font-size: 13px;
+/* 내 구독 수: 보조 색(LED 주황) 숫자. 흰 종이 대비가 낮아 크고 굵게 */
+.count {
+  margin-left: 2px;
+  font-size: 16px;
   font-weight: 700;
-}
-.total b {
-  margin-left: auto;
-  font-size: 24px;
-  font-weight: 900;
+  color: var(--sub);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
-.line {
+/* 카드 영수증과 같은 글씨: 갈무리 보통 굵기, 연필 회색 */
+/* 머리줄: 왼쪽 제목, 오른쪽 구독 수, 아래 점선 */
+.rTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #9a9ea5;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--engrave);
+  letter-spacing: 0.06em;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6f6f6f;
+}
+.row span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row span:last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.row[data-cut] {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+.more {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+.dash {
+  margin: 12px 0 0;
+  border: 0;
+  border-top: 1px dashed #aaa;
+}
+.sum {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-top: 8px;
-  padding: 0 12px;
-  font-size: 15px;
-  font-weight: 700;
+  margin-top: 10px;
+  color: #444;
 }
-.line b {
+.sum span {
+  font-size: 12px;
+}
+.sum b {
+  font-size: 24px;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 .saved {
-  color: var(--cut);
-}
-.savedYear {
-  margin-top: 4px;
-  padding: 0 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--cut);
+  color: #4a83d6;
 }
 .fine {
-  margin-top: 8px;
-  padding: 0 12px;
+  margin-top: 10px;
   font-size: 12px;
-  font-weight: 500;
-  color: var(--engrave);
+  color: #9a9a9a;
   word-break: keep-all;
 }
 .hint {
   margin-top: 8px;
   text-align: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--engrave);
+  font-size: 12px;
+  color: #6f6f6f;
   word-break: keep-all;
 }
 
@@ -386,6 +447,7 @@ button.cell.pulled:active .plug {
   text-decoration: line-through;
 }
 .price {
+  font-family: var(--font-num);
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -490,4 +552,21 @@ button.cell.pulled:active .plug {
     opacity: 0;
     transform: translate(-50%, 6px);
   }
+}
+
+/* 금속은 그대로, 상자·콘센트 윤곽만 영수증과 같은 연필로 덧그림 */
+.box::before,
+.outlet::before {
+  content: "";
+  position: absolute;
+  /* 바깥은 어두운 배경이라 안 보임: 금속 안쪽에 그음 */
+  inset: 3px;
+  border: 2.2px solid var(--pencil);
+  border-radius: inherit;
+  filter: url(#rc-sketch);
+  pointer-events: none;
+}
+.outlet::before {
+  inset: -1px;
+  border-width: 1.8px;
 }

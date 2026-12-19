@@ -1,9 +1,15 @@
 import { useEffect, useState } from "react";
 import { Mark, type PlaceProps } from "@/components/Rug";
 import { won } from "@/lib/data";
+import { track } from "@/lib/track";
+import { level, title } from "@/lib/persona";
+import { Share2 } from "lucide-react";
+import ShareReceipt from "@/components/ShareReceipt";
 import s_ from "./MultitapV2.module.css";
 
 const PER_BOX = 3;
+// 손그림 영수증 종이(위는 뜯긴 지그재그). 늘려 써도 선 굵기는 그대로
+const PAPER = "M0.0 0.4 L2.0 3.2 L4.0 0.5 L6.0 3.4 L8.0 0.5 L10.0 3.3 L12.0 0.2 L14.0 3.0 L16.0 0.6 L18.0 3.1 L20.0 0.6 L22.0 2.7 L24.0 0.4 L26.0 2.8 L28.0 0.4 L30.0 3.1 L32.0 0.2 L34.0 2.8 L36.0 0.3 L38.0 3.3 L40.0 0.5 L42.0 2.7 L44.0 0.5 L46.0 2.7 L48.0 0.4 L50.0 2.7 L52.0 0.2 L54.0 3.3 L56.0 0.3 L58.0 2.8 L60.0 0.6 L62.0 3.3 L64.0 0.3 L66.0 3.4 L68.0 0.4 L70.0 3.1 L72.0 0.3 L74.0 3.4 L76.0 0.5 L78.0 3.4 L80.0 0.6 L82.0 2.8 L84.0 0.3 L86.0 2.7 L88.0 0.3 L90.0 2.7 L92.0 0.3 L94.0 3.1 L96.0 0.2 L98.0 3.1 L99.6 0.5 L99.3 8.0 L99.3 16.0 L99.6 24.0 L99.4 32.0 L99.3 40.0 L99.4 48.0 L99.5 56.0 L99.1 64.0 L99.7 72.0 L99.1 80.0 L99.6 88.0 L99.6 96.0 L0.6 100.0 L0.3 92.0 L0.8 84.0 L0.5 76.0 L0.7 68.0 L0.3 60.0 L0.3 52.0 L0.4 44.0 L0.9 36.0 L0.4 28.0 L0.8 20.0 L0.9 12.0 L0.9 4.0Z";
 const TIP_SEEN = "switch_tip_seen";
 // 아래 상자일수록 조금씩 더 비스듬히 놓임
 const TILT = [0, -1.5, 2, -2.5, 3, -3.5];
@@ -15,6 +21,7 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
   const [press, setPress] = useState<string | null>(null);
   // 처음 꽂았을 때 스위치 위 말풍선. 스위치를 한 번 누르면 다시 안 띄움
   const [tip, setTip] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const any = items.length > 0;
   useEffect(() => {
     if (!any || localStorage.getItem(TIP_SEEN)) return;
@@ -29,37 +36,71 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
   const live = items.filter((s) => !cut.includes(s.service_id));
   const leak = live.reduce((a, s) => a + price(s), 0);
   const saved = items.filter((s) => cut.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
+  const lv = level(leak);
+  const who = title(live.map((s) => s.service_id), items.length - live.length, leak);
   const boxes = Array.from({ length: Math.max(1, Math.ceil(items.length / PER_BOX)) }, (_, t) => items.slice(t * PER_BOX, t * PER_BOX + PER_BOX));
 
   return (
     <section aria-labelledby="tap-h" className="mt-5">
-      {items.length > 0 && <p className="text-right text-caption text-soft">꽂은 플러그를 누르면 해지 화면까지 데려다 드려요</p>}
 
       <div className={s_.board}>
         <div className={s_.receiptWrap} aria-live="polite" aria-atomic>
           <div className={s_.receipt}>
-            <p className={s_.rHead}>
+            <svg aria-hidden className={s_.paper} viewBox="0 0 100 100" preserveAspectRatio="none">
+              <defs>
+                <filter id="rc-pencil">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n" />
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="0.45" />
+                </filter>
+                {/* 멀티탭 연필 덧선: 낮은 주파수로 선이 손으로 그은 듯 일렁임 */}
+                <filter id="rc-sketch">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n" />
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="3" />
+                </filter>
+                <filter id="rc-crayon">
+                  <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" result="n" />
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" />
+                </filter>
+              </defs>
+              <path d={PAPER} className={s_.paperFill} />
+              <path d={PAPER} className={s_.paperLine} />
+              <path d={PAPER} className={`${s_.paperLine} ${s_.paperLine2}`} />
+            </svg>
+            <p className={s_.rTitle}>
               <span>새는 돈 영수증</span>
               <span id="tap-h">
-                내 구독 <span className="tabular-nums font-black text-brand-paper">{items.length}</span>
+                내 구독 <span className={s_.count}>{items.length}</span>
               </span>
             </p>
-            <p className={s_.total}>
-              <span>한 달에 나가는 구독료</span>
-              <b>{won(leak)}</b>
-            </p>
-            <p className={s_.line}>
-              <span>1년이면</span>
-              <b>{won(leak * 12)}</b>
-            </p>
-            {saved > 0 && (
-              <p className={`${s_.line} ${s_.saved}`}>
-                <span>뽑아서 아낀 돈</span>
-                <b>-{won(saved)}</b>
+            {who && (
+              <p className={s_.who}>
+                <b>{who}</b>
+                {live.length > 0 && <span>문어발 {lv.step}단계</span>}
               </p>
             )}
-            {saved > 0 && <p className={s_.savedYear}>1년이면 {won(saved * 12)} 아껴요</p>}
-            {items.length > 0 && <p className={s_.fine}>공식 원화 가격 기준 · 달러로 결제했다면 환율·수수료로 조금 달라져요</p>}
+            {[...live, ...items.filter((s) => cut.includes(s.service_id))].slice(0, 5).map((s) => (
+              <p key={s.service_id} className={s_.row} data-cut={cut.includes(s.service_id) || undefined}>
+                <span>{s.name}</span>
+                <span>{won(price(s))}</span>
+              </p>
+            ))}
+            {items.length > 5 && <p className={s_.more}>외 {items.length - 5}개</p>}
+            {items.length > 0 && <hr className={s_.dash} />}
+            <p className={s_.sum}>
+              <span>한 달 합계</span>
+              <b>{won(leak)}</b>
+            </p>
+            <p className={s_.row}>
+              <span>1년이면</span>
+              <span>{won(leak * 12)}</span>
+            </p>
+            {saved > 0 && (
+              <p className={`${s_.row} ${s_.saved}`}>
+                <span>꺼서 아낀 돈 (1년)</span>
+                <span>+{won(saved * 12)}</span>
+              </p>
+            )}
+            {items.length > 0 && <p className={s_.fine}>공식 원화 가격 기준 · 달러 결제는 환율로 조금 달라요</p>}
             {items.length === 0 && <p className={s_.hint}>쓰는 구독을 누르면 멀티탭에 하나씩 꽂혀요</p>}
             {items.length > 0 && live.length === 0 && <p className={s_.hint}>다 뽑았어요. 이제 새는 돈이 없어요</p>}
           </div>
@@ -144,6 +185,21 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
           </div>
         ))}
       </div>
+
+      {items.length > 0 && (
+        <button
+          type="button"
+          onClick={() => {
+            setSharing(true);
+            track("share_card_opened", { step: lv.step });
+          }}
+          className="mx-auto mt-4 flex min-h-11 items-center gap-2 rounded-chip border border-line px-4 text-label font-bold text-ink active:bg-chip"
+        >
+          <Share2 size={16} aria-hidden />
+          내 구독 영수증 뽑기
+        </button>
+      )}
+      <ShareReceipt open={sharing} onClose={() => setSharing(false)} items={items} cut={cut} price={price} />
     </section>
   );
 }
