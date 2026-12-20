@@ -115,8 +115,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
           extra: { target: c },
         }))
     : !route ? []
-    // 앱에서만 해지되는 서비스는 폰에서 안내 글보다 앱 열기가 먼저
-    : chan === "direct" && s.app && mobile
+    // 앱에서만 해지되는 서비스는 약관·안내 글 대신 앱으로 보냄(PC는 앱 스토어 화면)
+    : chan === "direct" && s.app && (mobile || route.where === "app")
       ? [{ href: appUrl(s.app, ua), blank: false, label: `${s.app.label}에서 해지하러 가기`, extra: { app_open: true } }]
     : url ? [{ ...web(url), label: inApp ? "바깥 브라우저에서 해지 화면 열기" : chan === "direct" ? `${s.name} 해지 화면으로 가기` : `${commonRoutes[chan as Exclude<Channel, "direct">].label} 해지 화면으로 가기` }]
     : chan === "carrier"
