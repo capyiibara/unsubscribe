@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   // 카톡 등 링크 미리보기. 이미지는 app/opengraph-image.png
   metadataBase: new URL("https://guudok-off.vercel.app"),
   openGraph: {
-    title: "내 구독료, 1년이면 치킨 몇 마리?",
-    description: "안 쓰는 구독, 스위치 끄듯 해지 화면으로 바로",
+    title: "안 쓰는 구독, 스위치 끄듯 해지",
+    description: "쓰는 구독만 고르면 해지 화면으로 바로 가요",
     siteName: "구독오프",
     locale: "ko_KR",
     type: "website",
