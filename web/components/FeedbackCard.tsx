@@ -10,7 +10,7 @@ const COPY: Record<FeedbackWhere, { q: string; down: string }> = {
   share_after: { q: "내 영수증, 마음에 들어요?", down: "어떤 점이 아쉬웠나요?" },
 };
 
-// 시트 아래에 겹쳐 뜨는 한 줄 질문: 👍/👎 한 번이면 답이 기록되고, 글은 선택
+// 시트 가운데 뜨는 한 줄 질문: 👍/👎 한 번이면 답이 기록되고, 글은 선택
 export default function FeedbackCard({ where, serviceId, onClose }: { where: FeedbackWhere; serviceId?: string; onClose: () => void }) {
   const [vote, setVote] = useState<"up" | "down" | null>(null);
   const [text, setText] = useState("");
@@ -42,10 +42,11 @@ export default function FeedbackCard({ where, serviceId, onClose }: { where: Fee
   };
 
   return (
-    <>
+    // 바텀시트로 띄우면 키보드가 올라올 때 화면이 같이 밀려서 가운데 모달로 띄움
+    <div className="absolute inset-0 z-10 flex items-center justify-center px-4">
     {/* 뒤 시트를 덮어 "지금 묻는 중"을 분명히: 시트 열 때 덮개와 같은 45% */}
-    <div aria-hidden onClick={close} className="absolute inset-0 z-10 rounded-t-sheet bg-black/45" />
-    <div role="dialog" aria-label="의견 남기기" data-vaul-no-drag className="absolute inset-x-0 bottom-0 z-10 animate-[feedback-up_.3s_cubic-bezier(.2,.9,.25,1)] rounded-t-sheet border-t border-line bg-background px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-4 shadow-[0_-12px_32px_rgb(0_0_0/0.35)]">
+    <div aria-hidden onClick={close} className="absolute inset-0 rounded-t-sheet bg-black/45" />
+    <div role="dialog" aria-modal aria-label="의견 남기기" data-vaul-no-drag className="relative w-full max-w-sm animate-[feedback-pop_.25s_cubic-bezier(.2,.9,.25,1)] rounded-sheet border border-line bg-background px-5 pb-5 pt-4 shadow-[0_12px_32px_rgb(0_0_0/0.35)]">
       {sent ? (
         <p className="py-6 text-center text-body font-bold">고마워요! 더 좋게 고칠게요</p>
       ) : (
@@ -82,15 +83,15 @@ export default function FeedbackCard({ where, serviceId, onClose }: { where: Fee
               }}
               className="mt-3 flex items-end gap-2 rounded-[12px] border border-line px-3 py-2 focus-within:border-brand"
             >
+              {/* 16px 미만이면 아이폰이 확대해서 화면이 옆으로 밀림, 자동 포커스도 키보드가 바로 떠서 뺌 */}
               <textarea
-                autoFocus
                 rows={2}
                 maxLength={500}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder={vote === "up" ? "어떤 점이 좋았나요? (선택)" : COPY[where].down}
                 aria-label="의견"
-                className="min-h-11 flex-1 resize-none bg-transparent text-body outline-none placeholder:text-soft"
+                className="min-h-11 flex-1 resize-none bg-transparent text-[16px] outline-none placeholder:text-soft"
               />
               <button type="submit" aria-label="보내기" className="grid size-11 flex-none place-items-center rounded-full text-brand-ink">
                 <SendHorizontal size={20} aria-hidden />
@@ -100,6 +101,6 @@ export default function FeedbackCard({ where, serviceId, onClose }: { where: Fee
         </>
       )}
     </div>
-    </>
+    </div>
   );
 }
