@@ -13,7 +13,7 @@ export const metadata = { title: "허브 · 구독오프", robots: { index: fals
 
 // 원본은 전부 레포 파일·git이라 따로 관리할 곳이 없음. 배포되는 브랜치는 multitap(Vercel이 push마다 배포)
 const DEPLOY_BRANCH = "multitap";
-const SITE = "https://guudok-off-multitap.vercel.app";
+const SITE = "https://guudok-off.vercel.app";
 const ROOT = join(process.cwd(), "..");
 const read = (p: string) => { try { return readFileSync(p, "utf8"); } catch { return null; } };
 const list = (dir: string, ext: string) => { try { return readdirSync(dir).filter((f) => f.endsWith(ext)).sort(); } catch { return []; } };

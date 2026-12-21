@@ -329,7 +329,7 @@ export default function DesignSystem({ audit }: { audit: Audit }) {
         <a href="#intro" className="text-[22px] font-bold text-brand">구독오프 DS</a>
         <div className="flex items-center gap-5 text-caption text-soft">
           <a href="/hub" className="hover:text-ink">허브</a>
-          <a href="https://guudok-off-multitap.vercel.app/" target="_blank" rel="noreferrer" className="hover:text-ink">배포 사이트 ↗</a>
+          <a href="https://guudok-off.vercel.app/" target="_blank" rel="noreferrer" className="hover:text-ink">배포 사이트 ↗</a>
         </div>
       </header>
       <div className="mx-auto flex max-w-[1280px]">
