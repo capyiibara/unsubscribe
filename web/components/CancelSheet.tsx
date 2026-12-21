@@ -247,7 +247,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                       onClick={() => pick(c)}
                       className="min-h-11 rounded-xl border-[1.5px] border-line px-4 text-body font-semibold aria-pressed:border-brand aria-pressed:bg-brand-soft"
                     >
-                      {c === "direct" ? `${s.name}에서 바로 결제` : c === "unknown" ? <span className="flex items-center gap-2"><CircleHelp size={18} strokeWidth={2.25} aria-hidden />어디서 했는지 모르겠어요</span> : commonRoutes[c].label}
+                      {c === "direct" ? `${s.name}에서 바로 결제` : c === "unknown" ? <span className="flex items-center gap-2"><CircleHelp size={18} strokeWidth={2.5} aria-hidden />어디서 했는지 모르겠어요</span> : commonRoutes[c].label}
                     </button>
                   ))}
                 </div>
@@ -287,7 +287,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                   onClick={onRemove}
                   className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-btn border border-line bg-chip text-label font-bold text-ink active:bg-line"
                 >
-                  <Unplug size={18} strokeWidth={2.25} aria-hidden />
+                  <Unplug size={18} strokeWidth={2.5} aria-hidden />
                   멀티탭에서 빼기
                 </button>
               </div>
@@ -335,7 +335,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                   />
                   {/* 체크 = 플러그 뽑기: 빈 네모 → 주황 칠 위로 플러그가 튀어 오름 */}
                   <span aria-hidden className="grid size-5.5 flex-none place-items-center rounded-[5px] border-[1.5px] border-soft bg-background peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-checked:border-sub peer-checked:bg-sub">
-                    {cancelled && <Unplug size={15} strokeWidth={2.6} className="animate-[unplug_.45s_cubic-bezier(.3,1.6,.5,1)] text-on-sub" />}
+                    {cancelled && <Unplug size={15} strokeWidth={2.5} className="animate-[unplug_.45s_cubic-bezier(.3,1.6,.5,1)] text-on-sub" />}
                   </span>
                   {cancelled ? "뽑았어요!" : "해지 끝냈어요"}{" "}
                   <span className="text-sm font-medium text-soft">{cancelled ? `월 ${won(price)} 아꼈어요` : "영수증에서 빠져요"}</span>

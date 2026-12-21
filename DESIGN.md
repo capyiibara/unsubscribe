@@ -6,8 +6,6 @@ colors:
   primary-soft: "#EEF4FF"
   on-primary: "#FFFFFF"
   secondary: "#FF9F1A"
-  secondary-soft: "#FFE8C4"
-  secondary-ink: "#9A5200"
   on-secondary: "#1D1F24"
   neutral: "#FFFFFF"
   text: "#15171C"
@@ -87,21 +85,26 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.md}"
     padding: 16px
     height: 52px
   bar-disabled:
     backgroundColor: "{colors.chip}"
     textColor: "{colors.text-soft}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.md}"
     padding: 12px
+    height: 52px
+  button-primary-pressed:
+    backgroundColor: "{colors.primary-strong}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.md}"
     height: 52px
   button-secondary:
     backgroundColor: "{colors.chip}"
     textColor: "{colors.text}"
     typography: "{typography.label}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.md}"
     height: 48px
   chip-value:
     backgroundColor: "{colors.neutral}"
@@ -124,6 +127,12 @@ components:
     rounded: "{rounded.lg}"
     padding: 16px
     height: 44px
+  divider:
+    backgroundColor: "{colors.line}"
+    height: 1px
+  text-warn:
+    textColor: "{colors.warn}"
+    typography: "{typography.caption}"
   input:
     backgroundColor: "{colors.neutral}"
     textColor: "{colors.text}"
@@ -168,6 +177,8 @@ components:
 
 ## Typography
 
+- 아이콘은 Lucide 하나, 선 굵기 2.5로 통일.
+
 - 본문·숫자 모두 Pretendard. 숫자는 굵기로 위계를 주고 항상 `tabular-nums`. 큰 금액은 hero(44px, 900) 하나만.
 - 크기 토큰은 Tailwind `text-micro`~`text-hero`(body-md = `text-body`). 새 크기를 만들면 `web/lib/utils.ts`의 cn 설정에도 넣는다. 안 넣으면 `text-label` 같은 크기 클래스가 글자색을 지운다.
 - 영수증 안 글자는 전부 갈무리11 도트(`var(--font-receipt)`), 12px·24px로만 써야 또렷하다. 지금 jsDelivr CDN, 출시 전 self-host.
@@ -190,7 +201,7 @@ components:
 
 ## Shapes
 
-- 값 고르기 칩 full(완전 둥글게) · 입력칸 md 12 · 결제처 칩·직접 입력 lg 14 · 버튼 xl 16 · 시트 위 sheet 24. 코드 클래스는 `rounded-chip`, `rounded-field`, `rounded-xl`, `rounded-btn`, `rounded-t-sheet`.
+- 값 고르기 칩 full(완전 둥글게) · 입력칸·버튼 md 12(당근 SEED 큰 버튼과 같음) · 결제처 칩·직접 입력 lg 14 · 안내 줄 xl 16 · 시트 위 sheet 24. 코드 클래스는 `rounded-chip`, `rounded-field`, `rounded-btn`, `rounded-xl`, `rounded-2xl`, `rounded-t-sheet`.
 - shadcn 버튼·입력칸도 이 값을 쓴다. shadcn `--radius`(10)는 다른 화면이 쓰고 있어 그대로 둔다.
 - 손그림은 영수증과 공유 카드에만: 연필 윤곽(위는 뜯긴 지그재그), 연필 물결 구분선, 총액 아래 블루 크레용 밑줄, 문어발 단계 도장. 멀티탭·버튼·시트는 반듯하게.
 
@@ -198,11 +209,13 @@ components:
 
 예시와 상태는 `web/stories/`가 원본이고 `/design-system`에서 본다.
 
-- **주 버튼 (button-primary):** 높이 52, 본문 크기 아주 굵게, 도착지를 말한다("넷플릭스 해지 화면으로 가기"). 한 화면에 하나.
+- **주 버튼 (button-primary / button-primary-pressed):** 높이 52, 모서리 12, 본문 크기 아주 굵게, 누르는 순간 primary-strong. 도착지를 말한다("넷플릭스 해지 화면으로 가기"). 한 화면에 하나.
 - **비활성 바 (bar-disabled):** 아직 누를 수 없을 때 버튼 자리에. 다음에 일어날 일을 말한다("결제한 곳을 고르면 해지 화면으로 연결돼요").
 - **보조 버튼 (button-secondary):** "멀티탭에서 빼기"처럼 해지와 다른 행동.
 - **값 고르기 칩 (chip-value / chip-value-selected):** 요금제처럼 값을 고름. 고르면 검정 채움.
 - **다음 행동 칩 (chip-action-selected):** 결제처처럼 다음 행동을 고름. 고르면 primary 1.5px 테두리 + primary-soft. 해지 버튼이 여럿이면(기기·통신사) 우열 없이 같은 모양, 짧으면 한 줄 3칸, 길면 세로로.
+- **구분선 (divider):** 1px line. 칩·시트 손잡이 테두리도 같은 색.
+- **경고 문구 (text-warn):** 경로가 오래됨, 해지 마지막 단계 번호, 아낀 돈 문구.
 - **입력칸 (input):** "직접 입력" 금액. 포커스 시 테두리가 text 색.
 - **안내 줄 (toast):** 꽂으면 "○○ 꽂았어요 · 월 금액 · 해지하러 가기", 빼면 "뺐어요 · 되돌리기". `web/components/Toasts.tsx`.
 - **바텀시트 (sheet):** 머리(아이콘 52 · 이름 sheet-title · 월/1년 금액 · 닫기 44), 위는 계산("얼마 내고 있어요?"), 구분선 아래는 해지("해지하러 가기").

@@ -45,8 +45,6 @@
   --on-brand: #ffffff;
   /* 보조 색: 멀티탭 전원 LED 주황. 흰 바탕 글자로는 대비가 낮아(2.2:1) 늘 "칠"로 쓰고 글자는 진한 잉크(7.5:1) */
   --sub: var(--amber-500);
-  --sub-soft: var(--amber-100);
-  --sub-ink: var(--amber-800);
   --on-sub: #1d1f24;
   /* 다크 모드에서도 흰 종이인 곳(영수증) 위 브랜드 글자. 모드 따라 안 바뀜 */
   --brand-paper: var(--blue-600);
@@ -118,13 +116,11 @@
   --color-on-brand: var(--on-brand);
   --color-brand-paper: var(--brand-paper);
   --color-sub: var(--sub);
-  --color-sub-soft: var(--sub-soft);
-  --color-sub-ink: var(--sub-ink);
   --color-on-sub: var(--on-sub);
   --color-rug-ink: var(--rug-ink);
   --color-rug-soft: var(--rug-soft);
   /* 화면에서 쓰던 값을 그대로 토큰으로 고정 */
-  --radius-btn: 16px;
+  --radius-btn: 12px; /* 당근 SEED 큰 버튼 r3(12)에 맞춤 */
   --radius-sheet: 24px;
   --text-hero: 44px;
   --text-hero--line-height: 1.05;

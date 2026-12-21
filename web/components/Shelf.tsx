@@ -88,7 +88,7 @@ export default function Shelf({ cat, onCat, selected, onToggle, onReset }: Props
                 {on ? (
                   // 양탄자로 올라간 자리: 빈 자국만 남김
                   <span className="grid size-[52px] place-items-center rounded-full border-2 border-dashed border-brand text-acc">
-                    <Check size={22} strokeWidth={3} aria-hidden />
+                    <Check size={22} strokeWidth={2.5} aria-hidden />
                   </span>
                 ) : (
                   <span className="transition-transform group-active:scale-95"><Mark s={s} vt /></span>
