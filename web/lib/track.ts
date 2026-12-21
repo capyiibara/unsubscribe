@@ -7,6 +7,8 @@ let ready = false;
 
 export function track(event: string, props: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
+  // 운영자 페이지에서 실제 컴포넌트를 눌러 봐도 실제 Amplitude에 안 쌓이게
+  if (/^\/(design-system|hub)(\/|$)/.test(location.pathname)) return void console.log("[amplitude:skip]", event, props);
   if (!KEY) return void console.log("[amplitude]", event, props); // 키 없으면 콘솔만(로컬 테스트)
   if (!ready) {
     // 페이지뷰·유입(utm_source=threads)·세션만 자동 수집. 버튼 클릭은 우리가 이름 붙인 이벤트로만

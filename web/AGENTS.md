@@ -15,3 +15,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- 구독오프 -->
+- UI를 만들거나 고치기 전에 레포 루트의 `DESIGN.md`를 읽고 따른다. 컴포넌트 예시는 `web/stories/*.examples.tsx`에 더하고 로컬 `/design-system`에서 확인한다.

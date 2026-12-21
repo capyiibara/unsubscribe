@@ -6,8 +6,9 @@ import { flushSync } from "react-dom";
 import { categories, services as S, won, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
 import CancelSheet from "./CancelSheet";
-import Rug, { Mark, type PlaceProps } from "./Rug";
+import Rug, { type PlaceProps } from "./Rug";
 import Shelf from "./Shelf";
+import { PlugToast, UndoToast } from "./Toasts";
 
 function useCountUp(to: number) {
   const [v, setV] = useState(to);
@@ -170,52 +171,21 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
       <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={toggle} onReset={restart} />
 
       {undo && undoService && !sheet && (
-        <div
+        <UndoToast
           key={`undo-${undo.id}`}
-          role="status"
-          className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[430px] px-4 pb-[max(16px,env(safe-area-inset-bottom))] animate-in fade-in slide-in-from-bottom-4 duration-200"
-        >
-          <div className="flex items-center gap-3 rounded-2xl bg-[#15171c] p-3 pl-4 text-white shadow-[0_8px_24px_rgb(0_0_0/0.25)] ring-1 ring-white/10">
-            <Mark s={undoService} size={32} />
-            <p className="min-w-0 flex-1 truncate text-label font-bold">{undoService.name} 뺐어요</p>
-            <button
-              type="button"
-              onClick={() => {
-                moving(() => {
-                  setSel(undo.sel);
-                  setCut(undo.cut);
-                });
-                setUndo(null);
-              }}
-              className="flex-none rounded-chip px-4 py-2.5 text-label font-bold text-[var(--blue-300)] underline underline-offset-4"
-            >
-              되돌리기
-            </button>
-          </div>
-        </div>
+          service={undoService}
+          onUndo={() => {
+            moving(() => {
+              setSel(undo.sel);
+              setCut(undo.cut);
+            });
+            setUndo(null);
+          }}
+        />
       )}
 
       {justService && !sheet && !undo && (
-        <div
-          key={justService.service_id}
-          role="status"
-          className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[430px] px-4 pb-[max(16px,env(safe-area-inset-bottom))] animate-in fade-in slide-in-from-bottom-4 duration-200"
-        >
-          <div className="flex items-center gap-3 rounded-2xl bg-[#15171c] p-3 pl-4 text-white shadow-[0_8px_24px_rgb(0_0_0/0.25)] ring-1 ring-white/10">
-            <Mark s={justService} size={32} />
-            <p className="min-w-0 flex-1 text-caption leading-snug">
-              <b className="block truncate text-label">{justService.name} 꽂았어요</b>
-              <span className="font-num text-white/70">월 {won(price(justService))}</span>
-            </p>
-            <button
-              type="button"
-              onClick={() => openSheet(justService.service_id, "toast")}
-              className="flex-none rounded-chip bg-[var(--blue-100)] px-4 py-2.5 text-label font-bold text-[var(--blue-800)] active:bg-[var(--blue-300)]"
-            >
-              해지하러 가기 →
-            </button>
-          </div>
-        </div>
+        <PlugToast key={justService.service_id} service={justService} price={price(justService)} onOpen={() => openSheet(justService.service_id, "toast")} />
       )}
 
       <CancelSheet
