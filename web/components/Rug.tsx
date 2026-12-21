@@ -16,7 +16,7 @@ export function Mark({ s, size = 52, vt }: { s: Service; size?: number; vt?: boo
 }
 
 // active: 지금 해지 시트가 열린 구독(스위치를 "반쯤 누른" 상태로 보여 줌)
-export type PlaceProps = { items: Service[]; cut: string[]; price: (s: Service) => number; onOpen: (id: string) => void; active?: string | null };
+export type PlaceProps = { items: Service[]; cut: string[]; price: (s: Service) => number; onOpen: (id: string) => void; active?: string | null; quiet?: boolean };
 
 export default function Rug({ items, cut, price, onOpen }: PlaceProps) {
   return (

@@ -6,9 +6,20 @@ const WRAP =
 const CARD = "flex items-center gap-3 rounded-2xl bg-[#15171c] p-3 pl-4 text-white shadow-[0_8px_24px_rgb(0_0_0/0.25)] ring-1 ring-white/10";
 
 // 구독을 꽂은 직후 화면 아래에 뜨는 안내 줄
-export function PlugToast({ service, price, onOpen }: { service: Service; price: number; onOpen: () => void }) {
+export function PlugToast({ service, price, onOpen, onHold }: { service: Service; price: number; onOpen: () => void; onHold?: (on: boolean) => void }) {
+  const on = () => onHold?.(true);
+  const off = () => onHold?.(false);
   return (
-    <div role="status" className={WRAP}>
+    <div
+      role="status"
+      className={WRAP}
+      onPointerEnter={on}
+      onPointerDown={on}
+      onPointerLeave={off}
+      onPointerCancel={off}
+      onFocus={on}
+      onBlur={off}
+    >
       <div className={CARD}>
         <Mark s={service} size={32} />
         <p className="min-w-0 flex-1 text-caption leading-snug">

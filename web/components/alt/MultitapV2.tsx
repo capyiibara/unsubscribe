@@ -16,7 +16,7 @@ const TILT = [0, -1.5, 2, -2.5, 3, -3.5];
 const cable = (t: number) => (t === 0 ? "M18 0 C18 42 3 38 3 68 S10 100 28 100" : `M0 2 C${36 + t * 4} 2 ${36 + t * 4} 98 0 98`);
 
 // 알루미늄 전원 상자: 콘센트마다 앱이 꽂히고 표시등이 켜짐. 3칸이 차면 케이블로 상자가 하나 더. 첫 상자 뒤에서 영수증이 위로 솟아 총액을 보여 줌
-export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceProps) {
+export default function MultitapV2({ items, cut, price, onOpen, active, quiet }: PlaceProps) {
   // 스위치가 반쯤 눌리는 걸 먼저 보여 주고 시트를 엶(바로 열면 시트에 가려 안 보임)
   const [press, setPress] = useState<string | null>(null);
   // 처음 꽂았을 때 스위치 위 말풍선. 스위치를 한 번 누르면 다시 안 띄움
@@ -25,11 +25,10 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
   const any = items.length > 0;
   useEffect(() => {
     if (!any || localStorage.getItem(TIP_SEEN)) return;
+    // 시간으로 끄지 않음: 스위치를 처음 누를 때까지(=배울 때까지) 계속 띄움
     const show = setTimeout(() => setTip(true), 600);
-    const hide = setTimeout(() => setTip(false), 4600);
     return () => {
       clearTimeout(show);
-      clearTimeout(hide);
       setTip(false);
     };
   }, [any]);
@@ -83,7 +82,7 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
               return (
                 <p key={s.service_id} className={s_.row} data-cut={off || undefined}>
                   <span>{s.name}</span>
-                  <span>{off && "-"}{won(price(s))}</span>
+                  <span>{off && "-"}{!off && price(s) === 0 ? "혜택, 0원" : won(price(s))}</span>
                 </p>
               );
             })}
@@ -151,7 +150,8 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
                             <Mark s={s} size={42} vt />
                           </span>
                         </span>
-                        {tip && t === 0 && row[0] === s && (
+                        {/* 안내 줄이 떠 있는 동안은 숨김: 한 번에 해지 안내는 하나 */}
+                        {tip && !quiet && t === 0 && row[0] === s && (
                           <span aria-hidden className={s_.tip}>
                             누르면 해지하러 가요
                           </span>
@@ -164,7 +164,7 @@ export default function MultitapV2({ items, cut, price, onOpen, active }: PlaceP
                         </span>
                         </span>
                         <span className={s_.name}>{s.name.replace(/\+/g, "⁠+")}</span>
-                        <span className={s_.price}>{off ? "해지함" : won(price(s))}</span>
+                        <span className={s_.price}>{off ? "해지함" : price(s) === 0 ? "혜택, 0원" : won(price(s))}</span>
                       </button>
                     </li>
                   );

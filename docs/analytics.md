@@ -32,6 +32,7 @@
 | subscription_removed | service_id, was_cancelled | 참고 |
 | cancel_guide_opened | service_id, from | 보조1 |
 | payment_channel_selected | service_id, channel | 결제처 분기 |
+| plan_sheet_opened / plan_picked / plan_sheet_dismissed | service_id / plan_index, how(plan·benefit·input), amount | 꽂을 때 요금제 고르기(시안 A): 연 사람 중 고른 비율, 잘 모르겠어요 비율, 닫고 안 꽂은 비율 |
 | my_payment_opened / my_payment_set | service_id / how, amount, full | 기능 사용률 |
 | **cancel_link_clicked** | service_id, channel, where, mobile, in_app, saved_monthly_krw | **North Star** |
 | cancel_done_checked | service_id, channel, saved_monthly_krw | 후행(자가 체크라 과소) |
@@ -76,3 +77,5 @@
 - 2026-12-20 예전 Untitled chart 5개 보관(스페이스 > 보관에서 되살릴 수 있음). 대시보드 차트 11개 그대로
 - 2026-12-20 순사용자 리플레이 필터: 코호트 ikx2oh7x "테스트 기기 v2"(internal_test 꼬리표·내 폰 device ID) 를 만들고, 코호트 xlk5khwo "순사용자"= New User(12/20 이후) AND 테스트 기기 v2 에 없음. 세션 리플레이 > 모든 리플레이에 "코호트 = 순사용자" 필터 저장(이름 오타 "공순유"). 망가진 코호트 sfbs5d06·z5tsa7sq 는 보관 대상
 - 2026-12-21 운영자 페이지(/design-system, /hub)에서는 track()이 이벤트를 보내지 않고 콘솔에만 남김(실제 컴포넌트를 견본으로 눌러 봐도 데이터 오염 없음). 이벤트 종류·속성 변경 없음
+- 2026-12-21 꽂을 때 요금제 고르기(시안 A) 로컬 적용(share-input, 미커밋·미배포): 요금제 2개 이상인 서비스를 선반에서 누르면 plan_sheet_opened → 칩 누르면 plan_picked 후 subscription_toggled(고른 요금으로 total 계산) / 닫으면 plan_sheet_dismissed(안 꽂힘). 시트의 '바로 해지하러 가기'는 기본 요금으로 꽂고 cancel_guide_opened from=plan_sheet. 퍼널 C1의 꽂기 단계 해석이 바뀌므로 배포 시점을 기록할 것
+- 2026-12-22 요금제 시트 칩 변경(로컬, 미커밋): '잘 모르겠어요' 삭제, '혜택으로 구독 0원'·'직접 입력' 추가. plan_picked의 unknown → how(plan/benefit/input)+amount. 0원 = 혜택으로 보고 멀티탭·화면 영수증·공유 카드에 '혜택' 표시. 해지 시트에서 혜택 칩을 누르면 my_payment_set how=benefit

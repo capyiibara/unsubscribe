@@ -1,0 +1,35 @@
+"use client";
+import { useState } from "react";
+import PlanSheet from "@/components/PlanSheet";
+import type { Service } from "@/lib/data";
+import { noop, 넷플릭스, 클로드 } from "@/lib/fixtures";
+import type { Meta, Story } from "./types";
+
+type P = Parameters<typeof PlanSheet>[0];
+// 선반에서 요금제가 여럿인 서비스를 누르면 뜨는 시트. 버튼으로 열어 봄. 고른 결과는 아래 글자로
+function Demo({ service }: { service: Service }) {
+  const [open, setOpen] = useState(false);
+  const [last, setLast] = useState("");
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="rounded-btn border border-line px-4 py-2.5 text-label font-bold">
+        선반에서 {service.name} 누르기
+      </button>
+      <p className="mt-2 text-caption text-soft">{last}</p>
+      <PlanSheet
+        service={open ? service : null}
+        onPick={(i, pay, how) => { setOpen(false); setLast(how === "benefit" ? "혜택으로 구독 → 0원으로 꽂힘" : how === "input" ? `${pay}원으로 꽂힘` : `${service.plans[i].name}으로 꽂힘`); }}
+        onCancel={() => { setOpen(false); setLast("꽂고 해지 시트로 이동"); }}
+        onClose={() => { setOpen(false); setLast("닫음 → 안 꽂힘"); }}
+      />
+    </>
+  );
+}
+export default {
+  title: "화면/꽂을 때 요금제 고르기",
+  component: PlanSheet,
+  args: { service: null, onPick: noop, onCancel: noop, onClose: noop },
+  parameters: { en: "Plan Sheet", src: "components/PlanSheet.tsx", note: "요금제가 2개 이상인 서비스만. 요금제·혜택(0원) 칩은 누르면 바로 꽂힘, 직접 입력은 칸에 적고 꽂기. 아래 작은 링크는 해지 시트로" },
+} satisfies Meta<P>;
+export const 넷플릭스_요금제_넷 = { render: () => <Demo service={넷플릭스} /> } satisfies Story<P>;
+export const 요금제_많음 = { render: () => <Demo service={클로드} /> } satisfies Story<P>;

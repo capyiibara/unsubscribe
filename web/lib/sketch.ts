@@ -174,7 +174,8 @@ export function drawCard(ctx: CanvasRenderingContext2D, d: CardData) {
     // 해지한 줄: 파랑 + 줄 긋기 + "-금액"
     const c = r.cut ? BLUE : "#777";
     text(ctx, r.name.length > 12 ? r.name.slice(0, 11) + "…" : r.name, Lx, y, RECEIPT(11), c);
-    const v = d.masked ? "●●●" : (r.cut ? "-" : "") + n(r.monthly);
+    // 0원 = 혜택으로 구독. 화면 영수증과 같은 "혜택, 0원"
+    const v = !r.cut && r.monthly === 0 ? "혜택, 0원" : d.masked ? "●●●" : (r.cut ? "-" : "") + n(r.monthly);
     text(ctx, v, R, y, RECEIPT(11), c, "right");
     if (r.cut) {
       ctx.fillStyle = BLUE;

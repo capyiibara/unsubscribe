@@ -79,7 +79,9 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
   const full = cur?.monthly_krw ?? 0;
   // 직접 입력하기를 눌렀거나 고친 금액이 있으면 입력 칸을 보여 줌
   // 닫히는 동안엔 price가 0으로 들어오므로 열려 있을 때만 판단
-  const custom = open && (editing || price !== full);
+  // 0원 = 혜택으로 구독(다른 구독·통신사 요금제에 포함). 입력 칸 대신 칩으로 보여 줌
+  const benefit = open && !editing && price === 0;
+  const custom = open && (editing || (price !== full && !benefit));
   const shares = cur?.share ? Array.from({ length: cur.share }, (_, i) => i + 1) : [];
   const setAmount = (n: number, how: string) => {
     onPay(n === full ? null : n);
@@ -170,7 +172,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                 <button
                   key={p.name}
                   type="button"
-                  aria-pressed={plan === i && !custom}
+                  aria-pressed={plan === i && !custom && !benefit}
                   onClick={() => { setEditing(false); onPlan(i); }}
                   className="min-h-10 rounded-full border border-line px-4 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
                 >
@@ -179,11 +181,19 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
               ))}
               <button
                 type="button"
+                aria-pressed={benefit}
+                onClick={() => { setEditing(false); setAmount(0, "benefit"); }}
+                className="min-h-10 rounded-chip border border-line px-4 text-label font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+              >
+                혜택으로 구독 <span className="font-num tabular-nums opacity-70">0원</span>
+              </button>
+              <button
+                type="button"
                 aria-pressed={custom}
                 onClick={() => { setEditing(true); if (s) track("my_payment_opened", { service_id: s.service_id }); }}
                 className="min-h-10 rounded-full border border-line px-4 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
               >
-                직접 입력하기
+                직접 입력
               </button>
             </div>
 

@@ -6,6 +6,7 @@ import { flushSync } from "react-dom";
 import { categories, services as S, won, type Service } from "@/lib/data";
 import { track } from "@/lib/track";
 import CancelSheet from "./CancelSheet";
+import PlanSheet from "./PlanSheet";
 import Rug, { type PlaceProps } from "./Rug";
 import Shelf from "./Shelf";
 import { PlugToast, UndoToast } from "./Toasts";
@@ -61,9 +62,13 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
   // 내가 실제로 내는 돈(나눠 내기·할인). 없으면 요금제 공식 가격
   const [pay, setPay] = useState<Record<string, number>>({});
   const [sheet, setSheet] = useState<string | null>(null);
+  // 꽂기 전 요금제 고르는 작은 시트(요금제가 2개 이상인 서비스만)
+  const [picking, setPicking] = useState<string | null>(null);
   const [cat, setCat] = useState(Object.keys(categories)[0]);
   // 방금 꽂은 구독: 아래에 "해지하러 가기" 바를 잠깐 띄워 다음 행동을 바로 보여 줌
   const [just, setJust] = useState<string | null>(null);
+  // 안내 줄을 누르고 있거나 포커스가 있는 동안은 타이머를 멈춤(당근 SEED 방식)
+  const [hold, setHold] = useState(false);
   // 방금 뺀 구독: 4초 동안 "되돌리기" 바
   const [undo, setUndo] = useState<{ id: string; sel: string[]; cut: string[] } | null>(null);
   useEffect(() => {
@@ -72,10 +77,11 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
     return () => clearTimeout(t);
   }, [undo]);
   useEffect(() => {
-    if (!just) return;
+    if (!just || hold) return;
+    // 5초: 토스 TDS의 버튼 있는 토스트 기본값
     const t = setTimeout(() => setJust(null), 5000);
     return () => clearTimeout(t);
-  }, [just]);
+  }, [just, hold]);
 
   // ?s=서비스id 로 들어오면 그 해지 시트를 바로 열고, utm_source는 유입 경로로 기록
   useEffect(() => {
@@ -105,13 +111,13 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
     setSel([]); setCut([]); setPlan({}); setPay({});
   };
 
-  const price = (s: Service) => pay[s.service_id] ?? s.plans[plan[s.service_id] ?? 0].monthly_krw;
-  const sumOf = (ids: string[], skip: string[]) => S.filter((s) => ids.includes(s.service_id) && !skip.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
+  const price = (s: Service, pl = plan, pa = pay) => pa[s.service_id] ?? s.plans[pl[s.service_id] ?? 0].monthly_krw;
+  const sumOf = (ids: string[], skip: string[], pl = plan, pa = pay) => S.filter((s) => ids.includes(s.service_id) && !skip.includes(s.service_id)).reduce((a, s) => a + price(s, pl, pa), 0);
   const total = sumOf(sel, cut);
   const saved = S.filter((s) => cut.includes(s.service_id)).reduce((a, s) => a + price(s), 0);
   const shown = useCountUp(total);
 
-  const toggle = (id: string) => {
+  const toggle = (id: string, pl = plan, pa = pay) => {
     const on = sel.includes(id);
     const next = on ? sel.filter((x) => x !== id) : [...sel, id];
     const nextCut = on ? cut.filter((x) => x !== id) : cut;
@@ -120,7 +126,25 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
       setCut(nextCut);
     });
     setJust(on ? (just === id ? null : just) : id);
-    track("subscription_toggled", { service_id: id, on: !on, total_monthly_krw: sumOf(next, nextCut) });
+    setHold(false); // 새 안내 줄은 타이머를 처음부터
+    track("subscription_toggled", { service_id: id, on: !on, total_monthly_krw: sumOf(next, nextCut, pl, pa) });
+  };
+  // 선반에서 누름: 이미 꽂혀 있으면 뽑기, 요금제가 여럿이면 먼저 고르기, 하나면 바로 꽂기
+  const tap = (id: string) => {
+    const s = S.find((x) => x.service_id === id);
+    if (sel.includes(id) || !s || s.plans.length < 2) return toggle(id);
+    setPicking(id);
+    track("plan_sheet_opened", { service_id: id });
+  };
+  const pick = (id: string, i: number, amount: number | null, how: string) => {
+    const pl = { ...plan, [id]: i };
+    const rest = Object.fromEntries(Object.entries(pay).filter(([k]) => k !== id));
+    const pa = amount === null ? rest : { ...rest, [id]: amount };
+    setPlan(pl);
+    setPay(pa);
+    setPicking(null);
+    track("plan_picked", { service_id: id, plan_index: i, how, amount: price(S.find((x) => x.service_id === id)!, pl, pa) });
+    toggle(id, pl, pa);
   };
 
   const openSheet = (id: string, from = "place") => {
@@ -166,9 +190,9 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
         <p className="min-h-5 text-sm font-bold text-warn">{saved ? `해지로 한 달 ${won(saved)}, 1년 ${won(saved * 12)} 아꼈어요` : ""}</p>
       </section>
 
-      <Place items={onRug} cut={cut} price={price} onOpen={openSheet} active={sheet} />
+      <Place items={onRug} cut={cut} price={price} onOpen={openSheet} active={sheet} quiet={!!justService && !sheet && !undo} />
 
-      <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={toggle} onReset={restart} />
+      <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={tap} onReset={restart} />
 
       {undo && undoService && !sheet && (
         <UndoToast
@@ -185,8 +209,24 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
       )}
 
       {justService && !sheet && !undo && (
-        <PlugToast key={justService.service_id} service={justService} price={price(justService)} onOpen={() => openSheet(justService.service_id, "toast")} />
+        <PlugToast key={justService.service_id} service={justService} price={price(justService)} onOpen={() => { setHold(false); openSheet(justService.service_id, "toast"); }} onHold={setHold} />
       )}
+
+      <PlanSheet
+        service={S.find((x) => x.service_id === picking) ?? null}
+        onPick={(i, amount, how) => picking && pick(picking, i, amount, how)}
+        onCancel={() => {
+          if (!picking) return;
+          const id = picking;
+          setPicking(null);
+          toggle(id); // 요금제는 해지 시트에서 고를 수 있게 기본값으로 꽂고 바로 해지 시트
+          openSheet(id, "plan_sheet");
+        }}
+        onClose={() => {
+          if (picking) track("plan_sheet_dismissed", { service_id: picking });
+          setPicking(null);
+        }}
+      />
 
       <CancelSheet
         service={sheetService}

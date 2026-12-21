@@ -6,8 +6,9 @@ import * as Multitap from "./Multitap.stories";
 import * as Shelf from "./Shelf.stories";
 import * as Toasts from "./Toasts.stories";
 import * as CancelSheet from "./CancelSheet.stories";
+import * as PlanSheet from "./PlanSheet.stories";
 import * as FeedbackCard from "./FeedbackCard.stories";
 import * as ShareReceipt from "./ShareReceipt.stories";
 import * as Ui from "./Ui.stories";
 
-export const stories = [Logo, Mark, Multitap, Shelf, Toasts, CancelSheet, FeedbackCard, ShareReceipt, Ui];
+export const stories = [Logo, Mark, Multitap, Shelf, Toasts, PlanSheet, CancelSheet, FeedbackCard, ShareReceipt, Ui];
