@@ -98,7 +98,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
           <div className="flex items-center justify-between px-5">
             <Drawer.Title className="text-sheet-title font-black">영수증 공유하기</Drawer.Title>
             <Drawer.Close aria-label="닫기" className="grid size-11 place-items-center rounded-full bg-chip">
-              <X size={20} aria-hidden />
+              <X size={20} strokeWidth={2.5} aria-hidden />
             </Drawer.Close>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-3 pt-3">
@@ -124,7 +124,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
               }}
               className="flex min-h-13 items-center justify-center gap-2 rounded-btn border border-brand bg-brand-soft text-body font-extrabold text-brand-ink active:bg-brand/20"
             >
-              <Download size={18} aria-hidden />
+              <Download size={18} strokeWidth={2.5} aria-hidden />
               이미지 저장
             </button>
             <button
@@ -133,7 +133,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
               onClick={share}
               className="flex min-h-13 items-center justify-center gap-2 rounded-btn bg-brand text-body font-extrabold text-on-brand active:bg-brand-strong disabled:opacity-60"
             >
-              <Share2 size={18} aria-hidden />
+              <Share2 size={18} strokeWidth={2.5} aria-hidden />
               공유하기
             </button>
           </div>

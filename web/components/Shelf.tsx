@@ -33,7 +33,7 @@ export default function Shelf({ cat, onCat, selected, onToggle, onReset }: Props
       </div>
 
       <div role="search" className="relative mt-3">
-        <Search aria-hidden size={18} className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-soft" />
+        <Search aria-hidden size={18} strokeWidth={2.5} className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-soft" />
         <Input
           type="search"
           value={q}
@@ -45,7 +45,7 @@ export default function Shelf({ cat, onCat, selected, onToggle, onReset }: Props
         />
         {q && (
           <button type="button" aria-label="검색어 지우기" onClick={() => setQ("")} className="absolute right-1 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full text-soft">
-            <X size={18} aria-hidden />
+            <X size={18} strokeWidth={2.5} aria-hidden />
           </button>
         )}
       </div>

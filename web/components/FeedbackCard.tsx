@@ -54,7 +54,7 @@ export default function FeedbackCard({ where, serviceId, onClose }: { where: Fee
           <div className="flex items-center justify-between">
             <p className="text-sheet-title font-black">{COPY[where].q}</p>
             <button type="button" aria-label="닫기" onClick={close} className="grid size-11 place-items-center rounded-full">
-              <X size={20} aria-hidden />
+              <X size={20} strokeWidth={2.5} aria-hidden />
             </button>
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -69,7 +69,7 @@ export default function FeedbackCard({ where, serviceId, onClose }: { where: Fee
                   onClick={() => pick(v)}
                   className={`flex min-h-15 items-center justify-center gap-2 rounded-btn border-[1.5px] text-body font-bold ${on ? (v === "up" ? "border-brand bg-brand-soft text-brand-ink" : "border-warn bg-chip text-warn") : vote ? "border-transparent bg-chip opacity-50" : "border-transparent bg-chip active:bg-line"}`}
                 >
-                  <Icon size={22} aria-hidden fill="var(--sub)" />
+                  <Icon size={22} strokeWidth={2.5} aria-hidden fill="var(--sub)" />
                   {v === "up" ? "도움됐어요" : "아쉬워요"}
                 </button>
               );
@@ -94,7 +94,7 @@ export default function FeedbackCard({ where, serviceId, onClose }: { where: Fee
                 className="min-h-11 flex-1 resize-none bg-transparent text-[16px] outline-none placeholder:text-soft"
               />
               <button type="submit" aria-label="보내기" className="grid size-11 flex-none place-items-center rounded-full text-brand-ink">
-                <SendHorizontal size={20} aria-hidden />
+                <SendHorizontal size={20} strokeWidth={2.5} aria-hidden />
               </button>
             </form>
           )}
