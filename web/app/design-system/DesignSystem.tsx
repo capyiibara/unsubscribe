@@ -94,7 +94,7 @@ function Intro() {
           <span className="rounded-chip bg-ink px-4 py-2 text-label font-semibold text-background">광고형 5,500원</span>
           <span className="rounded-chip border border-line bg-background px-4 py-2 text-label font-semibold">스탠다드</span>
         </div>
-        <div className="absolute right-8 top-10 rotate-3 rounded-xl border-[1.5px] border-brand bg-brand-soft px-4 py-2.5 text-body font-semibold">넷플릭스에서 바로 결제</div>
+        <div className="absolute right-8 top-10 rotate-3 rounded-field border-[1.5px] border-brand bg-brand-soft px-4 py-2.5 text-body font-semibold">넷플릭스에서 바로 결제</div>
         <div className="absolute right-10 top-28 rotate-2 rounded-btn bg-brand px-6 py-3.5 text-body font-extrabold text-on-brand">넷플릭스 해지 화면으로 가기</div>
         <div className="absolute bottom-0 left-4 h-24 w-[390px] -rotate-3 [transform:translateZ(0)]"><PlugToast service={넷플릭스} price={officialPrice(넷플릭스)} onOpen={() => {}} /></div>
       </div>

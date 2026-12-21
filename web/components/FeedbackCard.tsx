@@ -81,7 +81,7 @@ export default function FeedbackCard({ where, serviceId, onClose }: { where: Fee
                 e.preventDefault();
                 send();
               }}
-              className="mt-3 flex items-end gap-2 rounded-[12px] border border-line px-3 py-2 focus-within:border-brand"
+              className="mt-3 flex items-end gap-2 rounded-field border border-line px-3 py-2 focus-within:border-brand"
             >
               {/* 16px 미만이면 아이폰이 확대해서 화면이 옆으로 밀림, 자동 포커스도 키보드가 바로 떠서 뺌 */}
               <textarea

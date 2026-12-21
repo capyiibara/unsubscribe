@@ -67,7 +67,6 @@ typography:
 rounded:
   sm: 6px
   md: 12px
-  lg: 14px
   xl: 16px
   sheet: 24px
   full: 999px
@@ -124,7 +123,7 @@ components:
     backgroundColor: "{colors.primary-soft}"
     textColor: "{colors.text}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.md}"
     padding: 16px
     height: 44px
   divider:
@@ -201,7 +200,7 @@ components:
 
 ## Shapes
 
-- 값 고르기 칩 full(완전 둥글게) · 입력칸·버튼 md 12(당근 SEED 큰 버튼과 같음) · 결제처 칩·직접 입력 lg 14 · 안내 줄 xl 16 · 시트 위 sheet 24. 코드 클래스는 `rounded-chip`, `rounded-field`, `rounded-btn`, `rounded-xl`, `rounded-2xl`, `rounded-t-sheet`.
+- 누르거나 입력하는 네모는 전부 md 12(당근 SEED 큰 버튼과 같음): 버튼 `rounded-btn`, 결제처 칩·나눠 내기 칩·입력칸 `rounded-field`. 값 고르기 칩만 full(`rounded-chip`). 안내 줄·안내 상자 xl 16(`rounded-2xl`), 시트 위 sheet 24(`rounded-t-sheet`).
 - shadcn 버튼·입력칸도 이 값을 쓴다. shadcn `--radius`(10)는 다른 화면이 쓰고 있어 그대로 둔다.
 - 손그림은 영수증과 공유 카드에만: 연필 윤곽(위는 뜯긴 지그재그), 연필 물결 구분선, 총액 아래 블루 크레용 밑줄, 문어발 단계 도장. 멀티탭·버튼·시트는 반듯하게.
 
@@ -213,7 +212,7 @@ components:
 - **비활성 바 (bar-disabled):** 아직 누를 수 없을 때 버튼 자리에. 다음에 일어날 일을 말한다("결제한 곳을 고르면 해지 화면으로 연결돼요").
 - **보조 버튼 (button-secondary):** "멀티탭에서 빼기"처럼 해지와 다른 행동.
 - **값 고르기 칩 (chip-value / chip-value-selected):** 요금제처럼 값을 고름. 고르면 검정 채움.
-- **다음 행동 칩 (chip-action-selected):** 결제처처럼 다음 행동을 고름. 고르면 primary 1.5px 테두리 + primary-soft. 해지 버튼이 여럿이면(기기·통신사) 우열 없이 같은 모양, 짧으면 한 줄 3칸, 길면 세로로.
+- **다음 행동 칩 (chip-action-selected):** 결제처처럼 다음 행동을 고름. 고르면 primary 1.5px 테두리 + primary-soft, 모서리 12. 해지 버튼이 여럿이면(기기·통신사) 우열 없이 같은 모양, 짧으면 한 줄 3칸, 길면 세로로.
 - **구분선 (divider):** 1px line. 칩·시트 손잡이 테두리도 같은 색.
 - **경고 문구 (text-warn):** 경로가 오래됨, 해지 마지막 단계 번호, 아낀 돈 문구.
 - **입력칸 (input):** "직접 입력" 금액. 포커스 시 테두리가 text 색.

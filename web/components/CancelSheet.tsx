@@ -203,7 +203,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                           type="button"
                           aria-pressed={price === v}
                           onClick={() => setAmount(v, `split_${n}`)}
-                          className="flex min-h-11 flex-col items-center justify-center rounded-xl border border-line px-3 py-1 text-sm font-bold leading-tight aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+                          className="flex min-h-11 flex-col items-center justify-center rounded-field border border-line px-3 py-1 text-sm font-bold leading-tight aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
                         >
                           {n === 1 ? "혼자" : `${n}명`}
                           <span className="font-num text-xs font-medium opacity-70 tabular-nums">{won(v)}</span>
@@ -212,7 +212,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                     })}
                   </div>
                 )}
-                <label className="flex min-h-12 items-center gap-2 rounded-xl border-[1.5px] border-line bg-background px-3 focus-within:border-ink">
+                <label className="flex min-h-12 items-center gap-2 rounded-field border-[1.5px] border-line bg-background px-3 focus-within:border-ink">
                   <span className="flex-none text-caption text-soft">직접 입력</span>
                   <input
                     inputMode="numeric"
@@ -245,7 +245,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                       type="button"
                       aria-pressed={chan === c}
                       onClick={() => pick(c)}
-                      className="min-h-11 rounded-xl border-[1.5px] border-line px-4 text-body font-semibold aria-pressed:border-brand aria-pressed:bg-brand-soft"
+                      className="min-h-11 rounded-field border-[1.5px] border-line px-4 text-body font-semibold aria-pressed:border-brand aria-pressed:bg-brand-soft"
                     >
                       {c === "direct" ? `${s.name}에서 바로 결제` : c === "unknown" ? <span className="flex items-center gap-2"><CircleHelp size={18} strokeWidth={2.5} aria-hidden />어디서 했는지 모르겠어요</span> : commonRoutes[c].label}
                     </button>
