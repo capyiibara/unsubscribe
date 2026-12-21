@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/design-check.mjs",
     "build": "next build",
+    "design-check": "node scripts/design-check.mjs",
     "start": "next start",
     "lint": "eslint"
   },
