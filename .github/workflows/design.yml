@@ -1,0 +1,30 @@
+# 디자인 시스템 검사: DESIGN.md·토큰·컴포넌트를 바꾼 커밋이 올라오면 lint와 규칙 검사를 돌림
+name: design
+on:
+  push:
+    paths: [DESIGN.md, web/app/globals.css, "web/components/**", "web/stories/**", web/scripts/design-check.mjs, web/scripts/design-baseline.json]
+  pull_request:
+    paths: [DESIGN.md, web/app/globals.css, "web/components/**", "web/stories/**", web/scripts/design-check.mjs, web/scripts/design-baseline.json]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: DESIGN.md lint (형식·명도 대비)
+        run: npx design.md lint ../DESIGN.md
+      - name: 바뀐 토큰 (직전 커밋 대비)
+        run: |
+          git show HEAD~1:DESIGN.md > /tmp/before.md 2>/dev/null && npx design.md diff --format=text /tmp/before.md ../DESIGN.md || echo "직전 DESIGN.md 없음"
+      - name: 디자인 규칙 (DESIGN.md↔globals.css 값, 직접 값, 아이콘, 스토리)
+        run: node scripts/design-check.mjs

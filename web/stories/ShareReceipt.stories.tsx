@@ -17,7 +17,7 @@ function Demo({ items, cut = [] }: { items: Service[]; cut?: string[] }) {
     </>
   );
 }
-export default { title: "화면/영수증 공유 카드", component: ShareReceipt, args: { open: false, onClose: noop, items: [], cut: [], price: officialPrice } } satisfies Meta<P>;
+export default { title: "화면/영수증 공유 카드", parameters: { en: "Share Card", src: "components/ShareReceipt.tsx" }, component: ShareReceipt, args: { open: false, onClose: noop, items: [], cut: [], price: officialPrice } } satisfies Meta<P>;
 export const 한_줄 = { render: () => <Demo items={pick("netflix")} /> } satisfies Story<P>;
 export const 다섯_줄 = { render: () => <Demo items={pick("netflix", "youtube", "chatgpt", "spotify", "coupang")} /> } satisfies Story<P>;
 export const 다섯_넘음 = { render: () => <Demo items={pick("netflix", "youtube", "chatgpt", "spotify", "coupang", "claude", "melon")} /> } satisfies Story<P>;

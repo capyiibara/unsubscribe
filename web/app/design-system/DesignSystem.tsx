@@ -7,25 +7,15 @@ import { PlugToast } from "@/components/Toasts";
 import { officialPrice, 넷플릭스 } from "@/lib/fixtures";
 import { stories } from "@/stories";
 import type { Layout } from "@/stories/types";
+import Frame from "@/stories/Frame";
 
 type Count = [string, number][];
 export type Audit = { files: number; textToken: Count; textRaw: Count; roundToken: Count; roundRaw: Count; weight: Count; hex: Count };
 
-type Mod = { default: { title: string; component: ComponentType<Record<string, unknown>>; args?: Record<string, unknown>; parameters?: { layout?: Layout; height?: number; note?: string } } } & Record<string, unknown>;
+type Mod = { default: { title: string; component: ComponentType<Record<string, unknown>>; args?: Record<string, unknown>; parameters?: { en?: string; src?: string; layout?: Layout; height?: number; note?: string } } } & Record<string, unknown>;
 type St = { args?: Record<string, unknown>; render?: (a: Record<string, unknown>) => ReactNode };
 const MODS = stories as unknown as Mod[];
 // 사이드바 이름(TDS처럼 영어 이름)과 코드 위치. 새 예시 파일을 만들면 여기도 한 줄
-const INFO: Record<string, [string, string]> = {
-  "기본/로고": ["Logo", "components/Logo.tsx"],
-  "기본/서비스 아이콘": ["Service Mark", "components/Rug.tsx (Mark)"],
-  "화면/멀티탭 + 새는 돈 영수증": ["Multitap · Receipt", "components/alt/MultitapV2.tsx"],
-  "화면/쓰는 구독 고르기": ["Shelf", "components/Shelf.tsx"],
-  "안내 줄/꽂았어요 · 뺐어요": ["Toast", "components/Toasts.tsx"],
-  "화면/해지 시트": ["Bottom Sheet", "components/CancelSheet.tsx"],
-  "화면/의견 묻기 모달": ["Modal", "components/FeedbackCard.tsx"],
-  "화면/영수증 공유 카드": ["Share Card", "components/ShareReceipt.tsx"],
-  "기반 부품/shadcn (구독오프 색 연결)": ["Button · Input · Badge", "components/ui/*.tsx (shadcn)"],
-};
 const slug = (t: string) => "c-" + t.replace(/[^\p{L}\p{N}]+/gu, "-");
 const label = (k: string) => k.replaceAll("_", " ");
 const sum = (a: Count) => a.reduce((n, [, c]) => n + c, 0);
@@ -54,7 +44,7 @@ function Nav({ page, audit }: { page: string; audit: Audit }) {
       {Object.entries(groups).map(([g, ms]) => (
         <div key={g}>
           <p className="ml-4 px-6 pb-1 pt-2 text-micro text-soft">{g}</p>
-          {ms.map((m) => item(slug(m.default.title), INFO[m.default.title]?.[0] ?? m.default.title, true))}
+          {ms.map((m) => item(slug(m.default.title), m.default.parameters?.en ?? m.default.title, true))}
         </div>
       ))}
     </nav>
@@ -77,14 +67,6 @@ const Code = ({ children }: { children: ReactNode }) => <code className="rounded
 const Ul = ({ items }: { items: ReactNode[] }) => <ul className="list-disc space-y-3 pl-6 text-[17px] leading-[1.75]">{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
 const Ol = ({ items }: { items: ReactNode[] }) => <ol className="list-decimal space-y-3 pl-6 text-[17px] leading-[1.75]">{items.map((x, i) => <li key={i}>{x}</li>)}</ol>;
 
-function Frame({ layout = "padded", height, children }: { layout?: Layout; height?: number; children: ReactNode }) {
-  if (layout === "phone")
-    // transform이 있으면 안쪽 fixed 요소(안내 줄 등)가 이 상자 기준으로 놓임
-    return <div className="relative mx-auto w-[390px] max-w-full overflow-hidden rounded-btn border border-line bg-background px-5 [transform:translateZ(0)]" style={{ minHeight: height }}>{children}</div>;
-  if (layout === "sheet") return <div className="relative mx-auto w-[390px] max-w-full overflow-hidden rounded-t-sheet border border-line bg-background" style={{ height }}>{children}</div>;
-  return <div className="flex justify-center">{children}</div>;
-}
-
 function Intro() {
   return (
     <>
@@ -105,7 +87,7 @@ function Intro() {
       <Ul items={["해지하러 온 사람이 결제한 곳의 해지 화면까지 헤매지 않게, 버튼은 도착지를 말해요.", "파랑은 행동에만, 주황은 나에 대한 숫자·칭호에만 써서 눈이 갈 곳을 하나로 둬요.", "멀티탭·영수증의 장난스러움은 그 두 곳에만 두고, 버튼·시트는 반듯하게 둬요."]} />
       <H2>어디에 무엇이 있나</H2>
       <div className="grid gap-3 sm:grid-cols-2">
-        {[["값(토큰)", "DESIGN.md → web/app/globals.css"], ["부품", "web/components, web/components/ui (shadcn)"], ["예시", "web/stories/*.examples.tsx (스토리북 형식)"], ["피그마", "구독오프 디자인 시스템 파일 (같은 변수 이름)"]].map(([k, v]) => (
+        {[["값(토큰)", "DESIGN.md → web/app/globals.css"], ["부품", "web/components, web/components/ui (shadcn)"], ["예시", "web/stories/*.stories.tsx (스토리북과 같이 씀)"], ["피그마", "구독오프 디자인 시스템 파일 (같은 변수 이름)"]].map(([k, v]) => (
           <div key={k} className="rounded-sheet border border-line p-5"><p className="font-bold">{k}</p><p className="mt-1 text-caption text-soft">{v}</p></div>
         ))}
       </div>
@@ -289,7 +271,7 @@ function Icons() {
 function ComponentPage({ mod }: { mod: Mod }) {
   const { default: meta, ...rest } = mod;
   const Comp = meta.component;
-  const [en, src] = INFO[meta.title] ?? [meta.title, ""];
+  const { en = meta.title, src = "" } = meta.parameters ?? {};
   const ko = meta.title.split("/").pop();
   return (
     <>

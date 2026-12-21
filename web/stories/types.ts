@@ -2,5 +2,5 @@
 import type { ComponentType, ReactNode } from "react";
 
 export type Layout = "padded" | "phone" | "sheet";
-export type Meta<P> = { title: string; component: ComponentType<P>; args?: Partial<P>; parameters?: { layout?: Layout; height?: number; note?: string } };
+export type Meta<P> = { title: string; component: ComponentType<P>; args?: Partial<P>; parameters?: { en?: string; src?: string; layout?: Layout; height?: number; note?: string } };
 export type Story<P> = { name?: string; args?: Partial<P>; render?: (args: P) => ReactNode };

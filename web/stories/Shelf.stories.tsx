@@ -11,6 +11,6 @@ function Demo({ selected: init = [] as string[] }) {
   const [sel, setSel] = useState(init);
   return <Shelf cat={cat} onCat={setCat} selected={sel} onToggle={(id) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id])} onReset={() => setSel([])} />;
 }
-export default { title: "화면/쓰는 구독 고르기", component: Shelf, args: { cat: "전체", selected: [], onCat: noop, onToggle: noop, onReset: noop }, parameters: { layout: "phone" } } satisfies Meta<P>;
+export default { title: "화면/쓰는 구독 고르기", component: Shelf, args: { cat: "전체", selected: [], onCat: noop, onToggle: noop, onReset: noop }, parameters: { en: "Shelf", src: "components/Shelf.tsx", layout: "phone" } } satisfies Meta<P>;
 export const 처음 = { render: () => <Demo /> } satisfies Story<P>;
 export const 둘_고름 = { render: () => <Demo selected={["netflix", "youtube"]} /> } satisfies Story<P>;

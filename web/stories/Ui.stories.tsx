@@ -9,7 +9,7 @@ const V = ["default", "secondary", "outline", "ghost", "destructive", "link"] as
 export default {
   title: "기반 부품/shadcn (구독오프 색 연결)",
   component: Button,
-  parameters: { note: "새 화면을 만들 때 먼저 쓰는 부품. 색은 globals.css에서 구독오프 토큰을 가리켜요(--primary → --brand)" },
+  parameters: { en: "Button · Input · Badge", src: "components/ui/*.tsx (shadcn)", note: "새 화면을 만들 때 먼저 쓰는 부품. 색은 globals.css에서 구독오프 토큰을 가리켜요(--primary → --brand)" },
 } satisfies Meta<P>;
 export const 버튼 = { render: () => <div className="flex flex-wrap gap-2">{V.map((v) => <Button key={v} variant={v}>{v}</Button>)}</div> } satisfies Story<P>;
 export const 버튼_비활성 = { render: () => <div className="flex flex-wrap gap-2">{V.map((v) => <Button key={v} variant={v} disabled>{v}</Button>)}</div> } satisfies Story<P>;

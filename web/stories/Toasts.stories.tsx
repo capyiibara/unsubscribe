@@ -7,7 +7,7 @@ export default {
   title: "안내 줄/꽂았어요 · 뺐어요",
   component: PlugToast,
   args: { service: 넷플릭스, price: officialPrice(넷플릭스), onOpen: noop },
-  parameters: { layout: "phone", height: 96, note: "실제로는 화면 아래에 붙어 떠요(fixed)" },
+  parameters: { en: "Toast", src: "components/Toasts.tsx", layout: "phone", height: 96, note: "실제로는 화면 아래에 붙어 떠요(fixed)" },
 } satisfies Meta<P>;
 export const 꽂았어요 = {} satisfies Story<P>;
 export const 금액이_클_때 = { args: { service: 클로드, price: 199000 } } satisfies Story<P>;

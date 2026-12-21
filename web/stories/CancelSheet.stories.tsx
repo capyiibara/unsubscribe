@@ -35,7 +35,7 @@ export default {
   title: "화면/해지 시트",
   component: CancelSheet,
   args: { service: null, price: 0, plan: 0, onPlan: noop, onPay: noop, cancelled: false, onDone: noop, onClose: noop },
-  parameters: { note: "요금제 칩(값 고르기) · 결제처 칩(다음 행동) · 주 버튼 · 비활성 바 · 멀티탭에서 빼기가 모두 이 안에 있어요" },
+  parameters: { en: "Bottom Sheet", src: "components/CancelSheet.tsx", note: "요금제 칩(값 고르기) · 결제처 칩(다음 행동) · 주 버튼 · 비활성 바 · 멀티탭에서 빼기가 모두 이 안에 있어요" },
 } satisfies Meta<P>;
 export const 웹_결제처_여럿 = { render: () => <Demo service={넷플릭스} /> } satisfies Story<P>;
 export const 앱에서만_해지 = { render: () => <Demo service={배민클럽} /> } satisfies Story<P>;
