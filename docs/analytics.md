@@ -79,3 +79,6 @@
 - 2026-12-21 운영자 페이지(/design-system, /hub)에서는 track()이 이벤트를 보내지 않고 콘솔에만 남김(실제 컴포넌트를 견본으로 눌러 봐도 데이터 오염 없음). 이벤트 종류·속성 변경 없음
 - 2026-12-21 꽂을 때 요금제 고르기(시안 A) 로컬 적용(share-input, 미커밋·미배포): 요금제 2개 이상인 서비스를 선반에서 누르면 plan_sheet_opened → 칩 누르면 plan_picked 후 subscription_toggled(고른 요금으로 total 계산) / 닫으면 plan_sheet_dismissed(안 꽂힘). 시트의 '바로 해지하러 가기'는 기본 요금으로 꽂고 cancel_guide_opened from=plan_sheet. 퍼널 C1의 꽂기 단계 해석이 바뀌므로 배포 시점을 기록할 것
 - 2026-12-22 요금제 시트 칩 변경(로컬, 미커밋): '잘 모르겠어요' 삭제, '혜택으로 구독 0원'·'직접 입력' 추가. plan_picked의 unknown → how(plan/benefit/input)+amount. 0원 = 혜택으로 보고 멀티탭·화면 영수증·공유 카드에 '혜택' 표시. 해지 시트에서 혜택 칩을 누르면 my_payment_set how=benefit
+- 2026-12-22 꼭 볼 차트 3개 이름 앞에 ⭐: C3 fx6zvscj(edit bc0uriw5), C1 q5ktgtzm(edit fzjrd77e), C12 a5uhw6b1(edit t47m84ll). MCP로 이름 바꾼 편집본만 만들 수 있어 사용자가 각 링크에서 저장해야 반영. 나머지 차트는 참고용(이름 그대로)
+- 2026-12-22 대시보드: 똑같은 '차트 목록' 글상자 4개 중 옛 3개 제거, 남은 1개를 전체 폭·읽는 순서(C3→C1→C12)·plan_sheet·12/22 전후 메모로 정리. 이벤트 사전에 plan_sheet_opened/plan_picked/plan_sheet_dismissed 추가, cancel_guide_opened·cancel_link_clicked에 C12 표시. 차트 11개는 중복 없음(C7=C1을 나눈 것, C5·C12=같은 2단계를 서비스/진입 경로로 나눈 것이라 유지). ⭐ 이름 3개 사용자 저장 완료
+- 2026-12-22 대시보드에서 ⭐ C12를 C3·C4 줄 바로 아래(전체 폭)로 옮김. 그 아래 차트는 한 줄씩 밀림
