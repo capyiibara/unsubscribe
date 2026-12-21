@@ -1,176 +1,218 @@
 ---
-version: alpha
 name: 구독오프
-description: 안 쓰는 구독을 멀티탭에서 뽑듯 해지 화면으로 바로 보내는 모바일 웹. 뼈대는 shadcn/ui, 값은 이 파일, 코드는 web/app/globals.css.
 colors:
-  primary: "#0057ff"
-  primary-strong: "#0036a3"
-  primary-soft: "#eef4ff"
-  on-primary: "#ffffff"
-  secondary: "#ff9f1a"
-  secondary-soft: "#ffe8c4"
-  secondary-ink: "#9a5200"
-  on-secondary: "#1d1f24"
-  paper-accent: "#0057ff"
-  warn: "#b54708"
-  light:
-    background: "#ffffff"
-    foreground: "#15171c"
-    soft: "#5c6370"
-    line: "#e7e8ec"
-    chip: "#f3f4f6"
-  dark:
-    background: "#111214"
-    foreground: "#f3f4f6"
-    soft: "#a3a9b5"
-    line: "#2a2d33"
-    chip: "#1d1f24"
-    primary: "#4d8bff"
-    on-primary: "#0b0c0e"
-    warn: "#ffb27a"
+  primary: "#0057FF"
+  primary-strong: "#0036A3"
+  primary-soft: "#EEF4FF"
+  on-primary: "#FFFFFF"
+  secondary: "#FF9F1A"
+  secondary-soft: "#FFE8C4"
+  secondary-ink: "#9A5200"
+  on-secondary: "#1D1F24"
+  neutral: "#FFFFFF"
+  text: "#15171C"
+  text-soft: "#5C6370"
+  line: "#E7E8EC"
+  chip: "#F3F4F6"
+  warn: "#B54708"
+  toast: "#15171C"
+  on-toast: "#FFFFFF"
 typography:
   hero:
     fontFamily: Pretendard
-    fontSize: 44px
+    fontSize: 2.75rem
     fontWeight: 900
     lineHeight: 1.05
   sheet-title:
     fontFamily: Pretendard
-    fontSize: 24px
+    fontSize: 1.5rem
     fontWeight: 800
     lineHeight: 1.25
   section:
     fontFamily: Pretendard
-    fontSize: 20px
+    fontSize: 1.25rem
     fontWeight: 800
     lineHeight: 1.3
   body-strong:
     fontFamily: Pretendard
-    fontSize: 17px
+    fontSize: 1.0625rem
     fontWeight: 700
     lineHeight: 1.5
-  body:
+  body-md:
     fontFamily: Pretendard
-    fontSize: 15px
+    fontSize: 0.9375rem
     fontWeight: 400
     lineHeight: 1.5
   label:
     fontFamily: Pretendard
-    fontSize: 14px
+    fontSize: 0.875rem
     fontWeight: 600
     lineHeight: 1.5
   caption:
     fontFamily: Pretendard
-    fontSize: 13px
+    fontSize: 0.8125rem
     fontWeight: 400
     lineHeight: 1.5
   micro:
     fontFamily: Pretendard
-    fontSize: 12px
+    fontSize: 0.75rem
     fontWeight: 400
     lineHeight: 1.5
   receipt-lg:
     fontFamily: Galmuri11
-    fontSize: 24px
+    fontSize: 1.5rem
     fontWeight: 400
   receipt-sm:
     fontFamily: Galmuri11
-    fontSize: 12px
+    fontSize: 0.75rem
     fontWeight: 400
 rounded:
-  field: 12px
-  tile: 14px
-  btn: 16px
+  sm: 6px
+  md: 12px
+  lg: 14px
+  xl: 16px
   sheet: 24px
-  chip: 999px
+  full: 999px
 spacing:
-  "1": 4px
-  "2": 8px
-  "3": 12px
-  "4": 16px
-  "5": 20px
-  "6": 24px
-  "8": 32px
-  "10": 40px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 20px
+  2xl: 24px
+  3xl: 32px
+  4xl: 40px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.btn}"
-    typography: "{typography.body}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 16px
     height: 52px
-  chip-value-selected:
-    backgroundColor: "{colors.light.foreground}"
-    textColor: "{colors.light.background}"
-    rounded: "{rounded.chip}"
-    height: 40px
-  chip-action:
-    backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.light.foreground}"
-    rounded: "{rounded.tile}"
-    height: 44px
   bar-disabled:
-    backgroundColor: "{colors.light.chip}"
-    textColor: "{colors.light.soft}"
-    rounded: "{rounded.btn}"
+    backgroundColor: "{colors.chip}"
+    textColor: "{colors.text-soft}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 12px
+    height: 52px
+  button-secondary:
+    backgroundColor: "{colors.chip}"
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.xl}"
+    height: 48px
+  chip-value:
+    backgroundColor: "{colors.neutral}"
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: 16px
+    height: 40px
+  chip-value-selected:
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.neutral}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: 16px
+    height: 40px
+  chip-action-selected:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.text}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+    height: 44px
+  input:
+    backgroundColor: "{colors.neutral}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+    padding: 12px
+    height: 48px
+  toast:
+    backgroundColor: "{colors.toast}"
+    textColor: "{colors.on-toast}"
+    typography: "{typography.label}"
+    rounded: "{rounded.xl}"
+    padding: 12px
   sheet:
-    backgroundColor: "{colors.light.background}"
+    backgroundColor: "{colors.neutral}"
+    textColor: "{colors.text}"
     rounded: "{rounded.sheet}"
+    padding: 20px
+  badge-count:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.on-secondary}"
+    typography: "{typography.micro}"
+    rounded: "{rounded.full}"
 ---
-
-# 구독오프 디자인 시스템
-
-값은 이 파일이 원본이고 `web/app/globals.css`에 그대로 옮겨 둔다. 실제 컴포넌트 예시는 `web/stories/*.examples.tsx`(스토리북 형식)에 있고 로컬 `/design-system`에서 본다. 피그마 "구독오프 디자인 시스템" 파일의 변수 이름은 코드 이름(`--brand` 등)과 같다.
 
 ## Overview
 
-뼈대는 당근 SEED식 2단 토큰(기본 색 단계 → 쓰임새 토큰). 손맛은 토스식(큰 금액, 바텀시트, 화면 아래 버튼 하나). 얼굴은 구독오프의 멀티탭·영수증.
-컴포넌트는 shadcn/ui(base-nova)를 깔고 색만 구독오프 토큰으로 연결한다(`--primary` → `--brand`). 화면 코드는 쓰임새 토큰만 쓴다.
+구독오프는 안 쓰는 구독을 멀티탭에서 플러그 뽑듯 정리하고, 결제한 곳의 해지 화면으로 바로 보내 주는 모바일 웹이다. 해지하러 온 사람도, 귀여운 멀티탭·영수증을 보고 "나 한 달에 얼마 쓰지?"가 궁금해 들어온 사람도 같은 화면을 쓴다.
+
+- 뼈대는 쓰임새 토큰(이 파일) → 컴포넌트. 손맛은 큰 금액, 바텀시트, 화면 아래 버튼 하나. 얼굴은 멀티탭과 손그림 영수증.
+- 컴포넌트는 shadcn/ui(base-nova)를 깔고 색·모서리만 이 토큰으로 연결한다(`--primary` → `--brand`).
+- 값은 이 파일이 원본이고 `web/app/globals.css`에 옮긴다. 실제 컴포넌트 예시는 `web/stories/*.examples.tsx`, 로컬 `/design-system`에서 본다. 피그마 "구독오프 디자인 시스템"도 같은 값이다.
 
 ## Colors
 
-- **주 색 (primary, 코드 `--brand`):** 일렉트릭 블루. 행동에만 쓴다(주 버튼, 고른 결제처 칩).
-- **보조 색 (secondary, 코드 `--sub`):** 멀티탭 LED 주황. 나에 대한 숫자·칭호에만, "칠"로 쓴다. 흰 바탕 위 글자로 쓰면 대비 2.2:1이라 글자는 `--on-sub`. 예외: 영수증 "내 구독 N" 숫자(16px 굵게).
-- **영수증 강조 (paper-accent, 코드 `--brand-paper`):** 영수증은 다크 모드에서도 흰 종이라 모드와 상관없이 같은 파랑.
-- **바탕·글자 (light/dark):** background, foreground(Tailwind `text-ink`), soft(보조 글), line(구분선), chip(비활성 바, 닫기 버튼).
-- **주의 (warn):** 주의 글, 마지막 단계. shadcn의 destructive도 이 색을 쓴다.
-- 코드 이름 대응: primary-strong=`--brand-strong`, primary-soft=`--brand-soft`, on-primary=`--on-brand`, secondary-soft=`--sub-soft`, secondary-ink=`--sub-ink`, on-secondary=`--on-sub`. 멀티탭 은유 색(알루미늄, LED)은 `web/components/alt/MultitapV2.module.css`에 따로 있다.
+- **Primary (#0057FF, 코드 `--brand`):** 일렉트릭 블루. 행동에만 쓴다: 주 버튼, 고른 결제처 칩, 입력 포커스. 눌림은 primary-strong, 연한 바탕은 primary-soft.
+- **Secondary (#FF9F1A, 코드 `--sub`):** 멀티탭 LED 주황. 나에 대한 숫자·칭호에만, 면을 칠할 때만 쓴다. 흰 바탕 위 글자로 쓰면 대비 2.2:1이라 그 위 글자는 on-secondary. 예외: 영수증 "내 구독 N" 숫자(16px 굵게).
+- **Neutral (#FFFFFF, 코드 `--background`) / Text (#15171C, 코드 `--foreground`, Tailwind `text-ink`):** 바탕과 본문. 보조 글은 text-soft(`--soft`), 구분선은 line, 비활성 바·닫기 버튼은 chip.
+- **Warn (#B54708):** 주의 글, 해지 마지막 단계. shadcn destructive도 이 색.
+- **Toast (#15171C):** 안내 줄 카드. 모드와 상관없이 같은 검정.
+- **다크 모드:** 같은 이름의 값이 바뀐다(background #111214, foreground #F3F4F6, soft #A3A9B5, line #2A2D33, chip #1D1F24, brand #4D8BFF, on-brand #0B0C0E, warn #FFB27A). 영수증은 다크에서도 흰 종이라 강조 파랑은 `--brand-paper`(#0057FF) 고정.
+- 멀티탭 은유 색(알루미늄, LED)은 `web/components/alt/MultitapV2.module.css`에만 있다.
 
 ## Typography
 
-- 본문·숫자 모두 Pretendard. 숫자는 굵기로 위계를 주고 항상 `tabular-nums`.
-- 크기 토큰은 Tailwind `text-micro`~`text-hero`. 새 크기를 만들면 `web/lib/utils.ts`의 cn 설정에도 넣는다(안 넣으면 `text-label` 같은 크기가 글자색을 지운다).
-- 영수증 안 글자는 전부 갈무리11 도트(`var(--font-receipt)`), 12px·24px로만 써야 또렷하다. 웹폰트는 지금 jsDelivr CDN, 출시 전 self-host로 옮긴다.
+- 본문·숫자 모두 Pretendard. 숫자는 굵기로 위계를 주고 항상 `tabular-nums`. 큰 금액은 hero(44px, 900) 하나만.
+- 크기 토큰은 Tailwind `text-micro`~`text-hero`(body-md = `text-body`). 새 크기를 만들면 `web/lib/utils.ts`의 cn 설정에도 넣는다. 안 넣으면 `text-label` 같은 크기 클래스가 글자색을 지운다.
+- 영수증 안 글자는 전부 갈무리11 도트(`var(--font-receipt)`), 12px·24px로만 써야 또렷하다. 지금 jsDelivr CDN, 출시 전 self-host.
 
 ## Layout
 
-4의 배수만 쓴다. 화면 좌우 20, 섹션 사이 32, 제목과 내용 사이 12, 칩 사이 8, 아이콘 목록 줄 사이 16. 화면 폭은 최대 430px. 멀티탭에 새긴 모델명(TAP-1, 8~10px)은 장식이라 예외.
+- 4의 배수만 쓴다. 화면 좌우 20(xl), 섹션 사이 32(3xl), 제목과 내용 사이 12(md), 칩 사이 8(sm), 아이콘 목록 줄 사이 16(lg).
+- 화면 폭은 최대 430px, 가운데 정렬. 주 버튼은 시트 아래에 붙여 고정한다.
+- 멀티탭에 새긴 모델명(TAP-1, 8~10px)은 장식이라 예외.
+
+## Elevation & Depth
+
+그림자는 "떠 있는 것"에만 쓰고, 화면 안 카드·칩은 그림자 대신 line 테두리로 구분한다.
+
+- **안내 줄(toast):** `0 8px 24px rgb(0 0 0 / 0.25)` + 흰 10% 테두리. 화면 아래에 떠 있음.
+- **의견 묻기 모달:** `0 12px 32px rgb(0 0 0 / 0.35)`. 가운데 모달.
+- **바텀시트:** 그림자 없이 뒤를 `black / 45%` 막으로 덮는다.
+- **멀티탭·플러그:** 실물 느낌을 위한 은유 그림자(위 1px 흰 하이라이트 + 아래 짧은 그림자)는 `MultitapV2.module.css` 안에서만.
+- 공유 카드 미리보기만 `shadow-md`.
 
 ## Shapes
 
-값 고르기 칩 `rounded-chip`(완전 둥글게) · 입력칸 `rounded-field` 12 · 결제처 칩·직접 입력 `rounded-xl` 14(tile) · 버튼 `rounded-btn` 16 · 시트 위 `rounded-t-sheet` 24. shadcn 버튼·입력칸도 이 값을 쓴다. shadcn의 `--radius`(10)는 다른 화면의 `rounded-xl` 등이 쓰고 있어 그대로 둔다.
-손그림은 영수증과 공유 카드에만: 연필 윤곽(위는 뜯긴 지그재그), 연필 물결 구분선, 총액 아래 블루 크레용 밑줄, 문어발 단계 도장. 멀티탭·버튼·시트는 반듯하게.
-
-## Voice & Content Strategy
-
-버튼은 도착지를 말한다("넷플릭스 해지 화면으로 가기"). 문어발 단계(한 달 구독료): 2만 미만 1단계 · 5만 미만 2단계 · 10만 미만 3단계 · 10만 이상 4단계. 칭호 20개와 규칙은 `web/lib/persona.ts` 한 곳에서.
+- 값 고르기 칩 full(완전 둥글게) · 입력칸 md 12 · 결제처 칩·직접 입력 lg 14 · 버튼 xl 16 · 시트 위 sheet 24. 코드 클래스는 `rounded-chip`, `rounded-field`, `rounded-xl`, `rounded-btn`, `rounded-t-sheet`.
+- shadcn 버튼·입력칸도 이 값을 쓴다. shadcn `--radius`(10)는 다른 화면이 쓰고 있어 그대로 둔다.
+- 손그림은 영수증과 공유 카드에만: 연필 윤곽(위는 뜯긴 지그재그), 연필 물결 구분선, 총액 아래 블루 크레용 밑줄, 문어발 단계 도장. 멀티탭·버튼·시트는 반듯하게.
 
 ## Components
 
-예시와 상태는 `web/stories/`가 원본이다.
+예시와 상태는 `web/stories/`가 원본이고 `/design-system`에서 본다.
 
-- **값 고르기 칩 (chip-value-selected):** 요금제처럼 값을 고르면 검정 채움.
-- **다음 행동 칩 (chip-action):** 결제처처럼 다음 행동을 고르면 브랜드 테두리 + `bg-brand-soft`. 해지 버튼이 여럿인 건(기기·통신사) 우열 없이 같은 모양, 짧으면 한 줄, 길면 세로로 쌓는다.
-- **주 버튼 (button-primary):** 높이 52, 본문 크기 아주 굵게. 한 화면에 하나, 시트 아래에 붙인다.
-- **비활성 바 (bar-disabled):** 아직 누를 수 없을 때 `bg-chip` + 다음에 일어날 일("결제한 곳을 고르면 해지 화면으로 연결돼요").
-- **바텀시트 (sheet):** 위는 계산("얼마 내고 있어요?"), 구분선 아래는 해지("해지하러 가기").
-- **안내 줄:** 꽂으면 "○○ 꽂았어요 · 월 금액 · 해지하러 가기", 빼면 "뺐어요 · 되돌리기" (`web/components/Toasts.tsx`).
-- **금액 표시:** 큰 숫자 하나 + 보조 줄 하나(1년 금액).
+- **주 버튼 (button-primary):** 높이 52, 본문 크기 아주 굵게, 도착지를 말한다("넷플릭스 해지 화면으로 가기"). 한 화면에 하나.
+- **비활성 바 (bar-disabled):** 아직 누를 수 없을 때 버튼 자리에. 다음에 일어날 일을 말한다("결제한 곳을 고르면 해지 화면으로 연결돼요").
+- **보조 버튼 (button-secondary):** "멀티탭에서 빼기"처럼 해지와 다른 행동.
+- **값 고르기 칩 (chip-value / chip-value-selected):** 요금제처럼 값을 고름. 고르면 검정 채움.
+- **다음 행동 칩 (chip-action-selected):** 결제처처럼 다음 행동을 고름. 고르면 primary 1.5px 테두리 + primary-soft. 해지 버튼이 여럿이면(기기·통신사) 우열 없이 같은 모양, 짧으면 한 줄 3칸, 길면 세로로.
+- **입력칸 (input):** "직접 입력" 금액. 포커스 시 테두리가 text 색.
+- **안내 줄 (toast):** 꽂으면 "○○ 꽂았어요 · 월 금액 · 해지하러 가기", 빼면 "뺐어요 · 되돌리기". `web/components/Toasts.tsx`.
+- **바텀시트 (sheet):** 머리(아이콘 52 · 이름 sheet-title · 월/1년 금액 · 닫기 44), 위는 계산("얼마 내고 있어요?"), 구분선 아래는 해지("해지하러 가기").
+- **영수증 / 공유 카드:** 갈무리 글꼴 + 손그림. 줄·금액 기준은 화면 영수증과 공유 카드가 항상 같다. 문어발 단계(한 달 구독료): 2만 미만 1 · 5만 미만 2 · 10만 미만 3 · 10만 이상 4. 칭호 규칙은 `web/lib/persona.ts`.
 
 ## Do's and Don'ts
 
-- 화면 코드는 쓰임새 토큰만 쓴다. `#0057ff`처럼 값을 직접 쓰지 않는다.
-- 주 색(파랑)은 행동에만, 보조 색(주황)은 나에 대한 숫자·칭호에만 쓴다.
-- 주 버튼은 한 화면에 하나만 둔다.
-- 새로 만드는 화면에서는 shadcn 컴포넌트를 className으로 덮어쓰지 않고 `components/ui`에 variant를 더한다.
-- 값을 바꾸면 이 파일 → globals.css → 피그마 변수 순서로 고치고, 커밋 메시지를 `design:`으로 시작한다.
+- Do: 화면 코드는 토큰 클래스만 쓴다(`bg-brand`, `text-soft`). Don't: `#0057ff`처럼 값을 직접 쓰지 않는다.
+- Do: 파랑은 행동에만, 주황은 나에 대한 숫자·칭호에만. Don't: 주황을 흰 바탕 글자색으로 쓰지 않는다.
+- Do: 주 버튼은 한 화면에 하나. Don't: 해지 버튼 여러 개에 우열을 주지 않는다.
+- Do: shadcn 모양을 바꿀 땐 `components/ui`에 variant를 더한다. Don't: 화면에서 className으로 덮어쓰지 않는다.
+- Do: 버튼은 도착지를 말한다. Don't: "확인", "다음" 같은 말만 쓰지 않는다.
+- Do: 값을 바꾸면 이 파일 → globals.css → 피그마 순서로 고치고 커밋 메시지를 `design:`으로 시작한다.
