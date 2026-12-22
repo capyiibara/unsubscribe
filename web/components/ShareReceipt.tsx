@@ -20,6 +20,11 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
   const ref = useRef<HTMLCanvasElement>(null);
   const [masked, setMasked] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [url, setUrl] = useState("");
+  // 미리 만든 그림: 아이폰 사파리는 누른 직후에만 공유 창을 열어 줘서, 누른 뒤 그림을 만들면 막힘
+  const made = useRef<Blob | null>(null);
+  // 앱 안 브라우저 등 바로 저장이 안 될 때: 미리보기를 길게 눌러 저장하라고 알려 줌
+  const [pressHint, setPressHint] = useState(false);
 
   const live = items.filter((s) => !cut.includes(s.service_id));
   const dead = items.filter((s) => cut.includes(s.service_id));
@@ -49,13 +54,15 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
       const ctx = c.getContext("2d")!;
       ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
       drawCard(ctx, { ...JSON.parse(key), year: new Date().getFullYear() });
+      // 미리보기는 <img>로: 길게 누르면 폰이 '사진 앱에 저장'·'이미지 다운로드'를 띄움(캔버스는 안 됨)
+      c.toBlob((b) => { if (!off && b) { made.current = b; setUrl((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(b); }); } }, "image/png");
     });
     return () => {
       off = true;
     };
   }, [open, key]);
 
-  const blob = () => new Promise<Blob | null>((r) => ref.current?.toBlob(r, "image/png"));
+  const blob = async () => made.current ?? new Promise<Blob | null>((r) => ref.current?.toBlob(r, "image/png"));
   const name = "구독오프-영수증.png";
 
   const [ask, setAsk] = useState(false);
@@ -69,21 +76,42 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
         await navigator.share({ files: [file], text: `내 구독 연말정산: ${data.title}, 문어발 ${data.step}단계. 너도 뽑아봐 ${location.origin}/?utm_source=share_card` });
         track("share_card_shared", { step: data.step, masked });
         if (shouldAsk("share_after")) setAsk(true);
-      } else save(b);
+      } else download(b);
     } catch {
       // 사용자가 공유 창을 닫은 경우: 아무것도 안 함
     } finally {
       setBusy(false);
     }
   }
-  function save(b: Blob) {
+  // 안드로이드(갤럭시 등): 다운로드 폴더에 저장 → 갤러리·구글 포토의 'Download' 앨범에 보임
+  function download(b: Blob) {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(b);
     a.download = name;
     a.click();
     URL.revokeObjectURL(a.href);
-    track("share_card_saved", { step: data.step, masked });
-    if (shouldAsk("share_after")) setAsk(true);
+  }
+  // 이미지 저장 → 사진첩. 웹은 사진첩에 바로 못 넣어서 기기마다 사진첩으로 가는 길을 씀
+  async function save() {
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad/i.test(ua);
+    // shortcut: 앱 안 브라우저 UA는 해지 시트와 같은 추정 목록, 실제 폰에서 확인 후 고정
+    const inApp = /Barcelona|Instagram|FBAN|FBAV|KAKAOTALK|Line\//i.test(ua);
+    const b = await blob();
+    if (!b) return;
+    let how = "download";
+    if (inApp) { how = "long_press"; setPressHint(true); }
+    else if (ios) {
+      // 아이폰: 그림만 담아 공유 창을 열면 맨 위 '이미지 저장'이 사진 앱에 저장함(파일 앱 아님)
+      const file = new File([b], name, { type: "image/png" });
+      if (!navigator.canShare?.({ files: [file] })) { how = "long_press"; setPressHint(true); }
+      else {
+        try { await navigator.share({ files: [file] }); how = "photos_sheet"; }
+        catch { return; } // 공유 창을 닫음: 저장 안 한 것
+      }
+    } else download(b);
+    track("share_card_saved", { step: data.step, masked, how });
+    if (how !== "long_press" && shouldAsk("share_after")) setAsk(true);
   }
 
   return (
@@ -102,14 +130,14 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
             </Drawer.Close>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-3 pt-3">
-            <canvas
-              ref={ref}
-              width={CARD_W * SCALE}
-              height={CARD_H * SCALE}
-              role="img"
-              aria-label={`구독 연말정산 카드: ${data.title}, 문어발 ${data.step}단계`}
-              className="mx-auto block h-auto w-full max-w-[300px] rounded-lg shadow-md"
-            />
+            <canvas ref={ref} width={CARD_W * SCALE} height={CARD_H * SCALE} aria-hidden className="hidden" />
+            {url ? (
+              // eslint-disable-next-line @next/next/no-img-element -- 방금 그린 그림(blob 주소)이라 next/image가 필요 없음
+              <img src={url} alt={`구독 연말정산 카드: ${data.title}, 문어발 ${data.step}단계`} className="mx-auto block h-auto w-full max-w-[300px] rounded-lg shadow-md" />
+            ) : (
+              <div className="mx-auto aspect-[9/16] w-full max-w-[300px] rounded-lg bg-chip" />
+            )}
+            {pressHint && <p className="mt-3 text-center text-caption font-bold text-warn">이미지를 길게 눌러 &apos;사진 앱에 저장&apos;(갤럭시는 &apos;이미지 저장&apos;)을 눌러 주세요</p>}
             <label className="mt-4 flex min-h-11 items-center justify-center gap-2 text-label font-bold">
               <input type="checkbox" checked={masked} onChange={(e) => setMasked(e.target.checked)} className="size-5 accent-[var(--brand)]" />
               금액 가리기
@@ -118,10 +146,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
           <div className="grid grid-cols-2 gap-2 border-t border-line px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3">
             <button
               type="button"
-              onClick={async () => {
-                const b = await blob();
-                if (b) save(b);
-              }}
+              onClick={save}
               className="flex min-h-13 items-center justify-center gap-2 rounded-btn border border-brand bg-brand-soft text-body font-extrabold text-brand-ink active:bg-brand/20"
             >
               <Download size={18} strokeWidth={2.5} aria-hidden />
