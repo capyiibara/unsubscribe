@@ -26,7 +26,7 @@ export default {
   title: "화면/얼마 내고 있어요 칩",
   component: PayPicker,
   args: { service: 넷플릭스, submitLabel: "꽂기", onPick: noop },
-  parameters: { en: "Pay Picker", src: "components/PayPicker.tsx", note: "요금제 시트(꽂을 때)와 해지 시트(스위치 눌렀을 때)가 같은 칩. 함께 쓰는 요금제가 있으면 '친구랑 나눠 내요 1/n'" },
+  parameters: { en: "Pay Picker", src: "components/PayPicker.tsx", note: "요금제 시트(꽂을 때)와 해지 시트(스위치 눌렀을 때)가 같은 칩. 함께 쓰는 요금제가 있으면 '친구랑 나눠 내요 1/n'. 누른 칩은 모든 서비스에서 검정 채움으로 남아요(나눠 내기 인원 칸 포함). 꽂을 때(요금제 시트)는 눌린 칩을 0.25초 보여 준 뒤 꽂혀요" },
 } satisfies Meta<P>;
 export const 나눠_내기_있음 = { render: () => <Demo service={넷플릭스} /> } satisfies Story<P>;
 export const 나눠_내기_없음 = { render: () => <Demo service={클로드} /> } satisfies Story<P>;
