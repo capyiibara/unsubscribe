@@ -31,3 +31,5 @@ export default {
 export const 나눠_내기_있음 = { render: () => <Demo service={넷플릭스} /> } satisfies Story<P>;
 export const 나눠_내기_없음 = { render: () => <Demo service={클로드} /> } satisfies Story<P>;
 export const 해지_시트처럼_고른_값_표시 = { render: () => <Demo service={svc("icloud")} cancel /> } satisfies Story<P>;
+// 나눠 내기에서 인원을 누르면 그 칸이 검정으로 눌려 있어야 함(요금제·혜택 칩과 같은 눌림)
+export const 해지_시트_나눠_내기_인원_고르기 = { render: () => <Demo service={넷플릭스} cancel /> } satisfies Story<P>;

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { won, type Service } from "@/lib/data";
 
 export type PayHow = "plan" | "benefit" | "input" | `split_${number}`;
+type Sel = { k: "plan"; i: number } | { k: "split"; plan: number; n: number } | { k: "benefit" } | { k: "input" } | null;
 
 // '얼마 내고 있어요?' 칩 묶음: 요금제 시트(꽂을 때)와 해지 시트(스위치 눌렀을 때)가 같이 씀
 // 요금제·혜택·무료 체험(0원)·몇 명을 누르는 순간 onPick. 직접 입력은 칸에 적고 버튼
@@ -33,14 +34,20 @@ export default function PayPicker({ service: v, current, submitLabel, onPick, on
   const [sp, setSp] = useState(curSplit ? current!.plan : best ?? 0);
   const [focus, setFocus] = useState(false); // 직접 입력을 눌렀을 때만 키보드(해지 시트가 입력 칸 펼친 채 열려도 안 뜨게)
   const [amount, setAmount] = useState(current?.pay ?? v.plans[current?.plan ?? 0].monthly_krw);
+  // 눌린 칩은 여기서 기억: 부모가 넘기는 current는 금액에서 되짚은 값이라(요금제 가격과 같은 금액 등) 서비스마다 눌림이 달라 보였음
+  const [sel, setSel] = useState<Sel>(!current ? null : curSplit ? { k: "split", plan: current.plan, n: curSplit } : current.pay === 0 ? { k: "benefit" } : curInput ? { k: "input" } : { k: "plan", i: current.plan });
 
   const chip = "min-h-10 rounded-chip border border-line px-4 text-label font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background";
-  const pick = (plan: number, pay: number | null, how: PayHow) => { if (how === "plan" || how === "benefit") setOpen(null); onPick(plan, pay, how); };
+  const pick = (plan: number, pay: number | null, how: PayHow) => {
+    if (how === "plan" || how === "benefit") setOpen(null);
+    setSel(how === "plan" ? { k: "plan", i: plan } : how === "benefit" ? { k: "benefit" } : how === "input" ? { k: "input" } : { k: "split", plan, n: Number(how.slice(6)) });
+    onPick(plan, pay, how);
+  };
   return (
     <>
       <div role="group" aria-label="요금제" className="flex flex-wrap gap-2">
         {v.plans.map((p, i) => (
-          <button key={p.name} type="button" aria-pressed={!open && current?.plan === i && current.pay === null} onClick={() => pick(i, null, "plan")} className={chip}>
+          <button key={p.name} type="button" aria-pressed={!open && sel?.k === "plan" && sel.i === i} onClick={() => pick(i, null, "plan")} className={chip}>
             {p.name} <span className="font-num tabular-nums opacity-70">{won(p.monthly_krw)}</span>
           </button>
         ))}
@@ -49,7 +56,7 @@ export default function PayPicker({ service: v, current, submitLabel, onPick, on
             친구랑 나눠 내요 <span className="font-num opacity-70">1/n</span>
           </button>
         )}
-        <button type="button" aria-pressed={!open && current?.pay === 0} onClick={() => pick(current?.plan ?? 0, 0, "benefit")} className={chip}>
+        <button type="button" aria-pressed={!open && sel?.k === "benefit"} onClick={() => pick(current?.plan ?? 0, 0, "benefit")} className={chip}>
           혜택·무료 체험 <span className="font-num tabular-nums opacity-70">0원</span>
         </button>
         <button type="button" aria-pressed={open === "input"} onClick={() => { setOpen("input"); setFocus(true); onTyping?.(); }} className={chip}>
@@ -79,9 +86,9 @@ export default function PayPicker({ service: v, current, submitLabel, onPick, on
                 <button
                   key={n}
                   type="button"
-                  aria-pressed={current?.plan === sp && curSplit === n}
+                  aria-pressed={sel?.k === "split" && sel.plan === sp && sel.n === n}
                   onClick={() => pick(sp, each, `split_${n}`)}
-                  className="flex min-h-12 min-w-[60px] flex-1 flex-col items-center justify-center whitespace-nowrap rounded-field border border-line py-1 text-label font-bold leading-tight active:border-ink active:bg-ink active:text-background aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+                  className="flex min-h-12 min-w-[60px] flex-1 flex-col items-center justify-center whitespace-nowrap rounded-field border border-line py-1 text-label font-bold leading-tight aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
                 >
                   {n}명
                   <span className="font-num text-micro font-medium tabular-nums opacity-70">{won(each)}</span>
@@ -93,7 +100,7 @@ export default function PayPicker({ service: v, current, submitLabel, onPick, on
       )}
 
       {open === "input" && (
-        <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); onPick(current?.plan ?? 0, amount, "input"); }}>
+        <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); pick(current?.plan ?? 0, amount, "input"); }}>
           <label className="flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-field border-[1.5px] border-line px-3 focus-within:border-ink">
             <input
               autoFocus={focus}
