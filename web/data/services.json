@@ -523,6 +523,7 @@
  },
  {
   "service_id": "emoticon",
+  "short": "이모티콘 플러스",
   "name": "카카오 이모티콘 플러스",
   "mark": "☺",
   "bg": "#fee500",
@@ -1616,6 +1617,7 @@
  },
  {
   "service_id": "nintendo",
+  "short": "Switch Online",
   "name": "Nintendo Switch Online",
   "mark": "N",
   "bg": "#e60012",

@@ -9,6 +9,8 @@ export type Route = { steps: string[]; cancel_url: string | null; source: string
 export type Service = {
   service_id: string;
   name: string;
+  // 선반 이름 칸용 짧은 이름: 폭 320px에서 두 줄을 넘는 이름만
+  short?: string;
   mark: string;
   // 구글플레이 앱 아이콘(128px) 또는 공식 로고 SVG. 없으면 mark 글자를 씀
   logo?: string;

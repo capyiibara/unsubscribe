@@ -562,3 +562,11 @@ button.cell.pulled:active .plug {
   inset: -1px;
   border-width: 1.8px;
 }
+
+/* 폭 320px대 폰: 영수증 좌우 34px이면 글자 칸이 180px라 제목·합계가 한 글자씩 꺾이고,
+   콘센트 3칸(58+6+22px씩 = 264px)이 상자 안 222px를 넘음 → 여백 줄이고 콘센트 묶음만 0.88배 */
+@media (max-width: 359px) {
+  .receiptWrap { margin-inline: 14px; }
+  .box { padding-inline: 4px; }
+  .pair { gap: 2px; zoom: 0.88; }
+}

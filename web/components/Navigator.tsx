@@ -62,7 +62,7 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
   // 내가 실제로 내는 돈(나눠 내기·할인). 없으면 요금제 공식 가격
   const [pay, setPay] = useState<Record<string, number>>({});
   const [sheet, setSheet] = useState<string | null>(null);
-  // 꽂기 전 요금제 고르는 작은 시트(요금제가 2개 이상인 서비스만)
+  // 꽂기 전 요금제 고르는 작은 시트(모든 서비스: 요금제가 하나여도 혜택 0원·직접 입력이 있어서)
   const [picking, setPicking] = useState<string | null>(null);
   const [cat, setCat] = useState(Object.keys(categories)[0]);
   // 방금 꽂은 구독: 아래에 "해지하러 가기" 바를 잠깐 띄워 다음 행동을 바로 보여 줌
@@ -129,10 +129,10 @@ export default function Navigator({ Place = Rug }: { Place?: ComponentType<Place
     setHold(false); // 새 안내 줄은 타이머를 처음부터
     track("subscription_toggled", { service_id: id, on: !on, total_monthly_krw: sumOf(next, nextCut, pl, pa) });
   };
-  // 선반에서 누름: 이미 꽂혀 있으면 뽑기, 요금제가 여럿이면 먼저 고르기, 하나면 바로 꽂기
+  // 선반에서 누름: 이미 꽂혀 있으면 뽑기, 아니면 늘 요금제 시트 먼저
   const tap = (id: string) => {
     const s = S.find((x) => x.service_id === id);
-    if (sel.includes(id) || !s || s.plans.length < 2) return toggle(id);
+    if (sel.includes(id) || !s) return toggle(id);
     setPicking(id);
     track("plan_sheet_opened", { service_id: id });
   };

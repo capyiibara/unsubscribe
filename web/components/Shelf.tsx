@@ -82,6 +82,7 @@ export default function Shelf({ cat, onCat, selected, onToggle, onReset }: Props
               <button
                 type="button"
                 aria-pressed={on}
+                aria-label={s.name}
                 onClick={() => onToggle(s.service_id)}
                 className="group flex w-full flex-col items-center gap-1 rounded-xl py-2 outline-none focus-visible:ring-3 focus-visible:ring-brand"
               >
@@ -93,7 +94,7 @@ export default function Shelf({ cat, onCat, selected, onToggle, onReset }: Props
                 ) : (
                   <span className="transition-transform group-active:scale-95"><Mark s={s} vt /></span>
                 )}
-                <span className={`line-clamp-2 w-full break-keep text-center text-micro leading-tight font-semibold ${on ? "text-acc" : ""}`}>{s.name}</span>
+                <span className={`line-clamp-2 min-h-[2lh] w-full break-keep text-center text-micro leading-tight font-semibold ${on ? "text-acc" : ""}`}>{s.short ?? s.name}</span>
               </button>
             </li>
           );
