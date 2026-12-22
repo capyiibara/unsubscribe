@@ -4,25 +4,46 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/design-check.mjs",
     "build": "next build",
+    "design-check": "node scripts/design-check.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@amplitude/analytics-browser": "^2.55.1",
+    "@amplitude/plugin-session-replay-browser": "^1.39.6",
+    "@base-ui/react": "^1.9.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
     "lucide-react": "^1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "shadcn": "^4.24.1",
+    "tw-animate-css": "^1.5.0",
     "vaul": "^1.1.2"
   },
   "devDependencies": {
+    "@google/design.md": "^0.5.0",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/addon-mcp": "^11.0.7",
+    "@storybook/nextjs-vite": "^11.0.7",
     "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "eslint-plugin-storybook": "^11.0.7",
+    "storybook": "^11.0.7",
+    "storybook-addon-pseudo-states": "^11.0.7",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "latest"
   }
 }

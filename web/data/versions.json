@@ -1,7 +1,33 @@
 [
   {
+    "version": "v0.2",
+    "label": "멀티탭",
+    "route": "/",
+    "date": "2026-12-16",
+    "prd": "PRD v2",
+    "headline": "알루미늄 3구 멀티탭에 구독을 꽂고, 새는 돈 영수증으로 보여 줌",
+    "why": "원판을 돌려 고르는 방식보다 '내 구독을 꽂아 본다'는 은유가 금액을 내 이야기처럼 느끼게 한다고 보고 첫 화면을 바꿈.",
+    "changes": [
+      "멀티탭 + 손그림 영수증(갈무리 도트 글꼴), 칭호",
+      "해지 시트: 요금제 칩, 결제처별 해지하러 가기, 앱 전용은 앱으로",
+      "영수증 공유 카드, 의견 묻기 모달, Amplitude 이벤트·세션 리플레이"
+    ],
+    "result": "측정 중. Amplitude 대시보드 rob5cl44.",
+    "screens": [
+      {
+        "src": "/versions/v0.2/main.png",
+        "caption": "멀티탭과 영수증"
+      },
+      {
+        "src": "/versions/v0.2/sheet.png",
+        "caption": "해지 시트"
+      }
+    ]
+  },
+  {
     "version": "v0.1",
     "label": "MVP 1",
+    "route": "/versions",
     "date": "2026-12-13",
     "prd": "PRD v2",
     "headline": "원판으로 고르고, 결제처별로 해지 경로 안내",
@@ -13,8 +39,14 @@
     ],
     "result": "측정 전. 이벤트 6개는 아직 콘솔 로그로만 남김.",
     "screens": [
-      { "src": "/versions/v0.1/main.png", "caption": "총액과 원판" },
-      { "src": "/versions/v0.1/sheet.png", "caption": "결제처별 해지 가이드" }
+      {
+        "src": "/versions/v0.1/main.png",
+        "caption": "총액과 원판"
+      },
+      {
+        "src": "/versions/v0.1/sheet.png",
+        "caption": "결제처별 해지 가이드"
+      }
     ]
   }
 ]

@@ -1,25 +1,2024 @@
 [
-  {"service_id":"netflix","name":"넷플릭스","mark":"N","bg":"#141414","fg":"#e50914",
-   "plans":[{"name":"광고형","monthly_krw":5500},{"name":"스탠다드","monthly_krw":13500},{"name":"프리미엄","monthly_krw":17000}],
-   "channels":{"direct":{"steps":["계정","멤버십 관리","해지","해지 완료하기"],"cancel_url":"https://help.netflix.com/ko/node/407","source":"넷플릭스 고객센터"},"apple":null,"carrier":null},
-   "verified_at":"2026-12-12"},
-  {"service_id":"coupang","name":"쿠팡 와우","mark":"C","bg":"#e94b35","fg":"#ffffff",
-   "plans":[{"name":"와우","monthly_krw":7890}],
-   "channels":{"direct":{"steps":["마이쿠팡","설정","와우 멤버십","해지하기","해지 신청 완료하기"],"cancel_url":null,"source":"언론 보도 2025-12-12 · 앱에서만 가능"}},
-   "verified_at":"2026-12-12"},
-  {"service_id":"baemin","name":"배민클럽","mark":"배","bg":"#2ac1bc","fg":"#ffffff",
-   "plans":[{"name":"배민클럽","monthly_krw":3990}],
-   "channels":{"direct":{"steps":["마이배민","배민클럽","맨 아래 해지하기","사유 선택","배민클럽 해지하기"],"cancel_url":null,"source":"블로그 종합 · 공식 안내 확인 필요"}},
-   "verified_at":"2026-12-12"},
-  {"service_id":"youtube","name":"유튜브 프리미엄","mark":"▶","bg":"#ff0033","fg":"#ffffff",
-   "plans":[{"name":"개인","monthly_krw":14900},{"name":"가족","monthly_krw":23900}],
-   "channels":{"direct":{"steps":["유료 멤버십 페이지","멤버십 관리","비활성화","사유 선택","확인"],"cancel_url":"https://www.youtube.com/paid_memberships","source":"YouTube 고객센터"},"apple":null,"carrier":null},
-   "verified_at":"2026-12-12"},
-  {"service_id":"chatgpt","name":"ChatGPT Plus","mark":"AI","bg":"#0d0d0d","fg":"#ffffff",
-   "plans":[{"name":"Plus","monthly_krw":29000}],
-   "channels":{"direct":{"steps":["계정 메뉴","설정","결제","해지","확인"],"cancel_url":"https://help.openai.com/en/articles/7232927","source":"OpenAI 고객센터"},"apple":null,"google_play":null},
-   "verified_at":"2026-12-12"},
-  {"service_id":"tving","name":"티빙","mark":"T","bg":"#ff153c","fg":"#ffffff","plans":[{"name":"베이직","monthly_krw":9500}],"channels":{},"verified_at":null},
-  {"service_id":"disney","name":"디즈니+","mark":"D+","bg":"#0e2a8b","fg":"#ffffff","plans":[{"name":"스탠다드","monthly_krw":9900}],"channels":{},"verified_at":null},
-  {"service_id":"melon","name":"멜론","mark":"M","bg":"#00cd3c","fg":"#ffffff","plans":[{"name":"스트리밍","monthly_krw":7900}],"channels":{},"verified_at":null}
+ {
+  "service_id": "netflix",
+  "name": "넷플릭스",
+  "mark": "N",
+  "bg": "#141414",
+  "fg": "#e50914",
+  "plans": [
+   {
+    "name": "광고형",
+    "monthly_krw": 5500,
+    "share": 2
+   },
+   {
+    "name": "스탠다드",
+    "monthly_krw": 13500,
+    "share": 2
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 17000,
+    "share": 4
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "계정",
+     "멤버십 관리",
+     "해지",
+     "해지 완료하기"
+    ],
+    "cancel_url": "https://www.netflix.com/cancelplan",
+    "source": "넷플릭스 고객센터 · 해지 화면 딥링크",
+    "where": "web"
+   },
+   "apple": null,
+   "carrier": null
+  },
+  "verified_at": "2026-12-12",
+  "timing": "지금 해지해도 이번 결제 기간 끝까지 볼 수 있어요",
+  "logo": "/logos/netflix.png",
+  "logo_bg": "#000000"
+ },
+ {
+  "service_id": "coupang",
+  "name": "쿠팡 와우",
+  "mark": "C",
+  "bg": "#e94b35",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "와우",
+    "monthly_krw": 7890
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "마이쿠팡",
+     "설정",
+     "와우 멤버십",
+     "해지하기",
+     "해지 신청 완료하기"
+    ],
+    "cancel_url": "https://news.coupang.com/archives/64216/",
+    "source": "공식: 쿠팡 뉴스룸 자주 묻는 질문 와우 멤버십 해지 · 앱에서 해지 · 2026-12-18 확인",
+    "where": "app"
+   }
+  },
+  "verified_at": "2026-12-12",
+  "timing": "쿠팡플레이 패스를 쓰고 있다면 패스부터 해지해야 해요",
+  "app": {
+   "label": "쿠팡",
+   "ios": "https://apps.apple.com/kr/app/id454434967",
+   "android": "com.coupang.mobile"
+  },
+  "logo": "/logos/coupang.png",
+  "logo_bg": "#ffffff",
+  "logo_size": 80
+ },
+ {
+  "service_id": "baemin",
+  "name": "배민클럽",
+  "mark": "배",
+  "bg": "#2ac1bc",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "배민클럽",
+    "monthly_krw": 3990
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "마이배민",
+     "배민클럽",
+     "맨 아래 해지하기",
+     "사유 선택",
+     "배민클럽 해지하기"
+    ],
+    "cancel_url": "https://terms.baemin.com/terms/2026/10/2694_20261001120021252.html",
+    "source": "공식: 배민클럽 이용약관 제11조(해지) · 단계는 블로그 종합 · 2026-12-18 확인",
+    "where": "app"
+   }
+  },
+  "verified_at": "2026-12-12",
+  "app": {
+   "label": "배민",
+   "ios": "https://apps.apple.com/kr/app/id378084485",
+   "android": "com.sampleapp"
+  },
+  "logo": "/logos/baemin.png",
+  "logo_bg": "#00efdc",
+  "logo_size": 84
+ },
+ {
+  "service_id": "youtube",
+  "name": "유튜브 프리미엄",
+  "mark": "▶",
+  "bg": "#ff0033",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "개인",
+    "monthly_krw": 14900
+   },
+   {
+    "name": "라이트",
+    "monthly_krw": 8500
+   },
+   {
+    "name": "가족",
+    "monthly_krw": 23900,
+    "share": 6
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "유료 멤버십 페이지",
+     "멤버십 관리",
+     "비활성화",
+     "사유 선택",
+     "확인"
+    ],
+    "cancel_url": "https://www.youtube.com/paid_memberships",
+    "source": "YouTube 고객센터",
+    "where": "web"
+   },
+   "apple": null,
+   "carrier": null
+  },
+  "verified_at": "2026-12-19",
+  "timing": "지금 해지해도 결제 기간 마지막 날까지 혜택이 남아요",
+  "logo": "/logos/youtube.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "chatgpt",
+  "name": "ChatGPT",
+  "mark": "AI",
+  "bg": "#0d0d0d",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Go",
+    "monthly_krw": 13000
+   },
+   {
+    "name": "Plus",
+    "monthly_krw": 29000
+   },
+   {
+    "name": "Pro 100",
+    "monthly_krw": 159000
+   },
+   {
+    "name": "Pro 200",
+    "monthly_krw": 299000
+   },
+   {
+    "name": "Pro 500",
+    "monthly_krw": 790000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "계정 메뉴",
+     "설정",
+     "결제",
+     "해지",
+     "확인"
+    ],
+    "cancel_url": "https://chatgpt.com/#settings/Subscription",
+    "source": "OpenAI 고객센터",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "timing": "다음 결제 24시간 전까지 해지해야 요금이 안 나가요. 기간 끝까지는 써요",
+  "logo": "/logos/chatgpt.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "tving",
+  "name": "티빙",
+  "mark": "T",
+  "bg": "#ff153c",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "광고형 스탠다드",
+    "monthly_krw": 5500,
+    "share": 2
+   },
+   {
+    "name": "베이직",
+    "monthly_krw": 9500
+   },
+   {
+    "name": "스탠다드",
+    "monthly_krw": 13500,
+    "share": 2
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 17000,
+    "share": 4
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "MY",
+     "이용권 관리",
+     "정기 결제 해지"
+    ],
+    "cancel_url": "https://www.tving.com/my/membership",
+    "source": "공식: www.tving.com/help/faq · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null,
+   "carrier": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "결제 예정일 전날까지 해지해야 해요. 만료일까지는 써요",
+  "logo": "/logos/tving.png",
+  "logo_bg": "#ff153c",
+  "app": {
+   "label": "티빙",
+   "ios": "https://apps.apple.com/kr/app/id400101401",
+   "android": "net.cj.cjhv.gs.tving"
+  }
+ },
+ {
+  "service_id": "disney",
+  "name": "디즈니+",
+  "mark": "D+",
+  "bg": "#0e2a8b",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "광고형 스탠다드",
+    "monthly_krw": 7000,
+    "share": 2
+   },
+   {
+    "name": "스탠다드",
+    "monthly_krw": 11500,
+    "share": 2
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 16500,
+    "share": 4
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "프로필 › 계정",
+     "멤버십 선택",
+     "멤버십 취소",
+     "사유 고르고 취소 완료"
+    ],
+    "cancel_url": "https://www.disneyplus.com/account/subscription",
+    "source": "공식: help.disneyplus.com/ko/article/disneyplus-ko-kr-cancel · 2026-12 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null,
+   "carrier": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-12",
+  "timing": "결제 주기 끝까지 볼 수 있고, 그 전엔 다시 되돌릴 수 있어요",
+  "logo": "/logos/disney.png"
+ },
+ {
+  "service_id": "melon",
+  "name": "멜론",
+  "mark": "M",
+  "bg": "#00cd3c",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "스트리밍클럽",
+    "monthly_krw": 8690
+   },
+   {
+    "name": "모바일 스트리밍클럽",
+    "monthly_krw": 7590
+   },
+   {
+    "name": "스트리밍 플러스",
+    "monthly_krw": 11990
+   },
+   {
+    "name": "Hi-Fi 스트리밍클럽",
+    "monthly_krw": 13200
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "내정보",
+     "멜론이용권/결제정보",
+     "멜론이용권",
+     "이용권 해지신청"
+    ],
+    "cancel_url": "https://www.melon.com/commerce/mypage/product/web/producthistory_listCurUserProdView.htm",
+    "source": "공식: help.melon.com 이용권 해지 경로 FAQ · 2026-12-18 확인 · 해지 화면 주소는 melon.com '내정보' 버튼이 여는 주소(2026-12-22 확인)",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "정기결제 해지는 다음 결제일까지 쓰고, 중도해지는 바로 끝나요",
+  "logo": "/logos/melon.png",
+  "logo_bg": "#ffffff",
+  "app": {
+   "label": "멜론",
+   "ios": "https://apps.apple.com/kr/app/id415597317",
+   "android": "com.iloen.melon"
+  }
+ },
+ {
+  "service_id": "coupangplay",
+  "name": "쿠팡플레이",
+  "mark": "▷",
+  "bg": "#1e2a78",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "와우 포함",
+    "monthly_krw": 7890
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "프로필",
+     "설정",
+     "쿠팡 계정 관리",
+     "와우 멤버십 해지"
+    ],
+    "cancel_url": "https://www.coupangplay.com/faq",
+    "source": "공식: coupangplay.com FAQ 와우 멤버십 해지 · 2026-12-18 확인",
+    "where": "app"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "logo": "/logos/coupangplay.png",
+  "logo_bg": "#ffffff",
+  "app": {
+   "label": "쿠팡플레이",
+   "ios": "https://apps.apple.com/kr/app/id1536885649",
+   "android": "com.coupang.mobile.play"
+  }
+ },
+ {
+  "service_id": "applemusic",
+  "name": "애플뮤직",
+  "mark": "♪",
+  "bg": "#fa2d48",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "개인",
+    "monthly_krw": 8900
+   },
+   {
+    "name": "가족",
+    "monthly_krw": 13500,
+    "share": 6
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Apple 계정 구독 목록",
+     "Apple Music",
+     "구독 취소"
+    ],
+    "cancel_url": "https://apps.apple.com/account/subscriptions",
+    "source": "공식: support.apple.com/ko-kr/118399 · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "logo": "/logos/applemusic.png",
+  "logo_bg": "#fefefe"
+ },
+ {
+  "service_id": "spotify",
+  "name": "스포티파이",
+  "mark": "S",
+  "bg": "#191414",
+  "fg": "#1ed760",
+  "plans": [
+   {
+    "name": "개인",
+    "monthly_krw": 11990
+   },
+   {
+    "name": "베이직",
+    "monthly_krw": 8690
+   },
+   {
+    "name": "학생",
+    "monthly_krw": 6600
+   },
+   {
+    "name": "듀오",
+    "monthly_krw": 17985,
+    "share": 2
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "계정 › 요금제 관리하기",
+     "요금제 변경",
+     "Premium 해지"
+    ],
+    "cancel_url": "https://www.spotify.com/account/subscription/",
+    "source": "공식: support.spotify.com/kr-ko/article/cancel-premium/ · 2026-10 확인",
+    "where": "web"
+   },
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "다음 청구일까지 Premium을 쓰고, 플레이리스트는 남아요",
+  "logo": "/logos/spotify.png",
+  "logo_bg": "#121212"
+ },
+ {
+  "service_id": "ytmusic",
+  "name": "유튜브뮤직",
+  "mark": "◉",
+  "bg": "#ff0033",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 11990
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "멤버십 관리",
+     "비활성화 › 계속",
+     "사유 고르고 다음",
+     "취소"
+    ],
+    "cancel_url": "https://www.youtube.com/paid_memberships",
+    "source": "공식: support.google.com/youtubemusic/answer/6308278 · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "지금 해지해도 결제 기간 마지막 날까지 혜택이 남아요",
+  "logo": "/logos/ytmusic.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "genie",
+  "name": "지니뮤직",
+  "mark": "g",
+  "bg": "#eef3ff",
+  "fg": "#3b6cf6",
+  "plans": [
+   {
+    "name": "스마트 음악감상",
+    "monthly_krw": 8140
+   },
+   {
+    "name": "음악감상",
+    "monthly_krw": 9240
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "오른쪽 위 사람 아이콘",
+     "이용권 정보",
+     "자동 결제 해지"
+    ],
+    "cancel_url": "https://pay.genie.co.kr/cancel/myProductCancel",
+    "source": "공식: pay.genie.co.kr/product/productMain · 2026-10 확인",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null,
+   "carrier": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "자동 결제를 해지해도 만료일까지 써요",
+  "logo": "/logos/genie.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "emoticon",
+  "short": "이모티콘 플러스",
+  "name": "카카오 이모티콘 플러스",
+  "mark": "☺",
+  "bg": "#fee500",
+  "fg": "#3c1e1e",
+  "plans": [
+   {
+    "name": "월간",
+    "monthly_krw": 4900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "My 구독 › 이모티콘 플러스",
+     "해지하기",
+     "사유 고르고 제출하기",
+     "해지 예약 또는 바로 해지"
+    ],
+    "cancel_url": "https://my.kakao.com/subscription/EMOTICON",
+    "source": "공식: cs.kakao.com/helps_html/1073198521 · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "해지 예약은 다음 결제일까지 쓰고, 바로 해지하면 남은 기간만큼 환불돼요",
+  "logo": "/logos/emoticon.png",
+  "logo_bg": "#f9e000"
+ },
+ {
+  "service_id": "snow",
+  "name": "스노우",
+  "mark": "⚡",
+  "bg": "#e6fbff",
+  "fg": "#00bfe8",
+  "plans": [
+   {
+    "name": "VIP",
+    "monthly_krw": 11900
+   }
+  ],
+  "channels": {
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/snow.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "discord",
+  "name": "디스코드 니트로",
+  "mark": "D",
+  "bg": "#5865f2",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Nitro Basic",
+    "monthly_krw": 3500
+   },
+   {
+    "name": "Nitro",
+    "monthly_krw": 9500
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "링크 열기",
+     "로그인",
+     "구독 해지 버튼 누르기"
+    ],
+    "cancel_url": "https://discord.com/login?redirect_to=%2Fsettings%2Fsubscriptions",
+    "source": "로그인 후 돌아올 주소(redirect_to)가 유지되는 것 확인(아이폰 Safari·로그아웃, 2026-12-22) · 로그인 뒤 화면은 확인 전"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/discord.png",
+  "logo_bg": "#5662f6"
+ },
+ {
+  "service_id": "applearcade",
+  "name": "애플 아케이드",
+  "mark": "A",
+  "bg": "#f2483c",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 6500
+   }
+  ],
+  "channels": {
+   "apple": null
+  },
+  "verified_at": null,
+  "logo": "/logos/applearcade.svg",
+  "logo_bg": "#000000",
+  "logo_white": true
+ },
+ {
+  "service_id": "claude",
+  "name": "Claude",
+  "mark": "✳",
+  "bg": "#f5ede6",
+  "fg": "#d97757",
+  "plans": [
+   {
+    "name": "Pro",
+    "monthly_krw": 33000
+   },
+   {
+    "name": "Max",
+    "monthly_krw": 199000
+   },
+   {
+    "name": "Ultra",
+    "monthly_krw": 449000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "설정 › 결제(Billing)",
+     "취소(Cancel)"
+    ],
+    "cancel_url": "https://claude.ai/settings/billing",
+    "source": "공식: support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "다음 결제 24시간 전까지 해지해야 요금이 안 나가요. 기간 끝까지는 써요",
+  "logo": "/logos/claude.png",
+  "logo_bg": "#da7352"
+ },
+ {
+  "service_id": "gemini",
+  "name": "Gemini",
+  "mark": "✦",
+  "bg": "#eef2ff",
+  "fg": "#4f7cf7",
+  "plans": [
+   {
+    "name": "AI Plus",
+    "monthly_krw": 7500,
+    "share": 6
+   },
+   {
+    "name": "AI Pro",
+    "monthly_krw": 29000,
+    "share": 6
+   },
+   {
+    "name": "AI Ultra",
+    "monthly_krw": 300000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Google One 설정",
+     "멤버십 취소",
+     "취소"
+    ],
+    "cancel_url": "https://one.google.com/settings",
+    "source": "공식: support.google.com/gemini/answer/14517446 · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "logo": "/logos/gemini.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "notebooklm",
+  "name": "제미나이 노트북",
+  "mark": "N",
+  "bg": "#ffffff",
+  "fg": "#111111",
+  "plans": [
+   {
+    "name": "Google AI Plus",
+    "monthly_krw": 7500,
+    "share": 6
+   },
+   {
+    "name": "Google AI Pro",
+    "monthly_krw": 29000,
+    "share": 6
+   },
+   {
+    "name": "Google AI Ultra",
+    "monthly_krw": 300000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Google One 설정",
+     "멤버십 취소",
+     "취소"
+    ],
+    "cancel_url": "https://one.google.com/settings",
+    "source": "공식: gemini.google/kr/subscriptions (NotebookLM은 Google AI 요금제에 포함, AI Plus 월 7,500원) · 해지는 support.google.com/gemini/answer/14517446 · 2026-12-18 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-12",
+  "timing": "제미나이와 같은 Google AI 요금제예요. 둘 다 고르면 두 번 계산돼요",
+  "logo": "/logos/notebooklm.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "copilot",
+  "name": "Microsoft Copilot",
+  "mark": "C",
+  "bg": "#f1f5ff",
+  "fg": "#7c5cff",
+  "plans": [
+   {
+    "name": "Microsoft 365 Premium",
+    "monthly_krw": 29000,
+    "share": 6
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "서비스 & 구독",
+     "Copilot Pro › 관리",
+     "취소",
+     "안내 따라 취소 완료"
+    ],
+    "cancel_url": "https://account.microsoft.com/services/",
+    "source": "공식: support.microsoft.com Copilot Pro 구독 취소 · 2026-12-18 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/copilot.svg",
+  "logo_bg": "#FFFFFF"
+ },
+ {
+  "service_id": "perplexity",
+  "name": "Perplexity",
+  "mark": "P",
+  "bg": "#eaf6f6",
+  "fg": "#1f8a8a",
+  "plans": [
+   {
+    "name": "Pro",
+    "monthly_krw": 29000
+   },
+   {
+    "name": "Max",
+    "monthly_krw": 349000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "설정 › 구독",
+     "구독 관리",
+     "구독 취소"
+    ],
+    "cancel_url": "https://www.perplexity.ai/settings/account",
+    "source": "공식: www.perplexity.ai/help-center/en/articles/10354283-canceling-a-subscription · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "결제 주기 끝까지 Pro를 써요",
+  "logo": "/logos/perplexity.png",
+  "logo_bg": "#1e1e1e"
+ },
+ {
+  "service_id": "genspark",
+  "name": "젠스파크",
+  "mark": "G",
+  "bg": "#000000",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Plus",
+    "monthly_krw": 33000
+   },
+   {
+    "name": "Pro ($249.99)",
+    "monthly_krw": 335700
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "설정",
+     "결제",
+     "취소 카드",
+     "구독 취소"
+    ],
+    "cancel_url": "https://www.genspark.ai/helpcenter/membership-plans",
+    "source": "공식: genspark.ai/helpcenter/membership-plans (달러 가격, 2026-12-18 환율 1,343원으로 환산) · 2026-12-18 확인",
+    "where": "web",
+    "guide": true
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-12",
+  "timing": "달러로 결제돼요. 환율·카드 해외 수수료에 따라 청구액이 조금 달라져요",
+  "logo": "/logos/genspark.png",
+  "logo_bg": "#000000"
+ },
+ {
+  "service_id": "grok",
+  "name": "그록",
+  "mark": "G",
+  "bg": "#000000",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "SuperGrok Lite",
+    "monthly_krw": 14000
+   },
+   {
+    "name": "SuperGrok",
+    "monthly_krw": 44000
+   },
+   {
+    "name": "SuperGrok Plus",
+    "monthly_krw": 149000
+   },
+   {
+    "name": "SuperGrok Heavy",
+    "monthly_krw": 449000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "설정",
+     "결제(Billing)",
+     "구독 관리",
+     "구독 취소"
+    ],
+    "cancel_url": "https://grok.com/?_s=billing",
+    "source": "공식: docs.grok.com/grok/faq 'How do I cancel or manage my SuperGrok subscription?' · 가격은 grok.com/plans(세금 별도) · 2026-12-18 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-12",
+  "timing": "갱신 24시간 전까지 해지해야 다음 요금이 안 나가요",
+  "logo": "/logos/grok.png",
+  "logo_bg": "#000000"
+ },
+ {
+  "service_id": "millie",
+  "name": "밀리의서재",
+  "mark": "m",
+  "bg": "#ffe94a",
+  "fg": "#111111",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 9900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "밀리의서재 관리",
+     "나의 정기구독",
+     "나의 정기구독 관리 › 해지"
+    ],
+    "cancel_url": "https://www.millie.co.kr/v3/autopay/cancel",
+    "source": "공식: millie.co.kr FAQ 정기구독 자동결제 해지 · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "기간 끝까지 써요. 첫 달 무료 중에 해지하면 바로 끝나요",
+  "logo": "/logos/millie.png",
+  "logo_bg": "#fff500"
+ },
+ {
+  "service_id": "duolingo",
+  "name": "듀오링고",
+  "mark": "🦉",
+  "bg": "#58cc02",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "슈퍼",
+    "monthly_krw": 13900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "duolingo.com 로그인",
+     "프로필 › 설정",
+     "구독",
+     "구독 취소"
+    ],
+    "cancel_url": "https://www.duolingo.com/settings/super",
+    "source": "웹 해지 주소: 블로그 종합(duolingo.com/settings/super) · 로그인 화면으로 넘어가는 것까지 확인(2026-12-22)",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "logo": "/logos/duolingo.png"
+ },
+ {
+  "service_id": "class101",
+  "name": "클래스101",
+  "mark": "101",
+  "bg": "#111111",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "CLASS101+",
+    "monthly_krw": 19900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "마이페이지",
+     "클래스101+ 구독관리",
+     "구독 해지하기",
+     "해지 이유 선택 › 해지하기"
+    ],
+    "cancel_url": "https://class101.net/ko/mypage/subscription",
+    "source": "공식: help.class101.tv 구독해지 가이드 · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/class101.png",
+  "logo_bg": "#ffffff",
+  "logo_size": 66
+ },
+ {
+  "service_id": "vocab",
+  "name": "말해보카",
+  "mark": "보",
+  "bg": "#6d3be0",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "1인 멤버십",
+    "monthly_krw": 19500
+   }
+  ],
+  "channels": {
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/vocab.png",
+  "logo_bg": "#0a0050"
+ },
+ {
+  "service_id": "speak",
+  "name": "스픽",
+  "mark": "S",
+  "bg": "#eef2ff",
+  "fg": "#2f5bea",
+  "plans": [
+   {
+    "name": "프리미엄",
+    "monthly_krw": 29000
+   }
+  ],
+  "channels": {
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/speak.png",
+  "logo_bg": "#ffffff",
+  "logo_size": 72
+ },
+ {
+  "service_id": "tuniverse",
+  "name": "SKT T우주",
+  "mark": "T",
+  "bg": "#3617ce",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 9900
+   }
+  ],
+  "channels": {
+   "carrier": null
+  },
+  "verified_at": null,
+  "logo": "/logos/tuniverse.png",
+  "logo_bg": "#3617ce",
+  "logo_size": 72
+ },
+ {
+  "service_id": "kurly",
+  "name": "컬리멤버스",
+  "mark": "K",
+  "bg": "#5f0080",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 1900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "마이컬리",
+     "나의 컬리 멤버십 정보",
+     "해지"
+    ],
+    "cancel_url": "https://www.kurly.com/mypage/membership",
+    "source": "공식: www.kurly.com/board/faq · 2026-10 확인",
+    "where": "both"
+   }
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "7일 안이고 혜택을 안 썼으면 결제 취소돼요. 아니면 다음 결제일까지 유지돼요",
+  "logo": "/logos/kurly.png",
+  "logo_bg": "#5f0080",
+  "logo_size": 66
+ },
+ {
+  "service_id": "goodnotes",
+  "name": "Goodnotes",
+  "mark": "G",
+  "bg": "#eef8ff",
+  "fg": "#1fa3e0",
+  "plans": [
+   {
+    "name": "베이직",
+    "monthly_krw": 2200
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Paddle 결제 영수증 메일",
+     "'To learn more or cancel' 링크",
+     "Cancel subscription"
+    ],
+    "cancel_url": "https://support.goodnotes.com/hc/ko/articles/7942745861775",
+    "source": "공식: support.goodnotes.com/hc/ko/articles/7942745861775 (웹·윈도우 결제) · 2026-12-22 확인",
+    "where": "web",
+    "guide": true
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/goodnotes.png"
+ },
+ {
+  "service_id": "timeblocks",
+  "name": "타임블럭스",
+  "mark": "▤",
+  "bg": "#fff1f1",
+  "fg": "#f04444",
+  "plans": [
+   {
+    "name": "프리미엄",
+    "monthly_krw": 3500
+   }
+  ],
+  "channels": {
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/timeblocks.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "icloud",
+  "name": "아이클라우드+",
+  "mark": "☁",
+  "bg": "#eaf4ff",
+  "fg": "#2d8cf0",
+  "plans": [
+   {
+    "name": "50GB",
+    "monthly_krw": 1100,
+    "share": 6
+   },
+   {
+    "name": "200GB",
+    "monthly_krw": 4400,
+    "share": 6
+   },
+   {
+    "name": "2TB",
+    "monthly_krw": 14000,
+    "share": 6
+   }
+  ],
+  "channels": {
+   "apple": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "청구 기간이 끝나면 용량이 줄어요. 데이터부터 정리해 두세요",
+  "logo": "/logos/icloud.svg",
+  "logo_bg": "#3693F3",
+  "logo_white": true
+ },
+ {
+  "service_id": "naverplus",
+  "name": "네이버플러스",
+  "mark": "N+",
+  "bg": "#03c75a",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 4900,
+    "share": 4
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "마이 멤버십 › 설정",
+     "네이버 멤버십 해지하기",
+     "정기결제 해지 › 해지하기"
+    ],
+    "cancel_url": "https://nid.naver.com/membership/my",
+    "source": "공식: help.naver.com/service/23168/contents/20281 · 2026-12 확인",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-12",
+  "timing": "이번 회차 기간까지 혜택이 유지돼요",
+  "logo": "/logos/naverplus.png"
+ },
+ {
+  "service_id": "talkdrawer",
+  "name": "톡서랍 플러스",
+  "mark": "▢",
+  "bg": "#fee500",
+  "fg": "#3c1e1e",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 1900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "My 구독",
+     "구독중인 상품",
+     "톡클라우드",
+     "해지하기"
+    ],
+    "cancel_url": "https://my.kakao.com/subscription",
+    "source": "공식: cs.kakao.com 톡클라우드 해지 FAQ(톡서랍 → 톡클라우드) · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "logo": "/logos/talkdrawer.png",
+  "logo_bg": "#f9e000"
+ },
+ {
+  "service_id": "adobe",
+  "name": "Adobe",
+  "mark": "Ai",
+  "bg": "#ff3a6e",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Adobe Express",
+    "monthly_krw": 12000
+   },
+   {
+    "name": "Photoshop",
+    "monthly_krw": 34900
+   },
+   {
+    "name": "Creative Cloud Pro (모든 앱)",
+    "monthly_krw": 78100
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Adobe 계정 › 플랜",
+     "플랜 관리",
+     "내 플랜 취소",
+     "계속 → 사유 고르고 계속",
+     "취소 확인"
+    ],
+    "cancel_url": "https://account.adobe.com/plans",
+    "source": "공식: helpx.adobe.com/kr/account/individual/subscriptions-and-plans/renewals-and-cancellations/cancel-adobe-subscription.html · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "처음 구매하고 14일 안이면 전액 환불돼요. 그 뒤엔 기간 끝까지 써요",
+  "logo": "/logos/adobe.svg",
+  "logo_bg": "#FA0F00",
+  "logo_white": true
+ },
+ {
+  "service_id": "canva",
+  "name": "Canva",
+  "mark": "C",
+  "bg": "#7d2ae8",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Pro",
+    "monthly_krw": 14000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "설정 › 결제",
+     "요금제 취소",
+     "취소 계속하기 → 사유 선택",
+     "구독 취소"
+    ],
+    "cancel_url": "https://www.canva.com/settings/billing-and-teams",
+    "source": "공식: www.canva.com/ko_kr/help/cancel-canva-plan/ · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "기간 끝까지 유료 기능을 쓰고, 디자인은 그대로 남아요",
+  "logo": "/logos/canva.png"
+ },
+ {
+  "service_id": "figma",
+  "name": "Figma",
+  "mark": "F",
+  "bg": "#1e1e1e",
+  "fg": "#a259ff",
+  "plans": [
+   {
+    "name": "Professional 콜라보 시트 ($3)",
+    "monthly_krw": 4000
+   },
+   {
+    "name": "Professional 데브 시트 ($12)",
+    "monthly_krw": 16100
+   },
+   {
+    "name": "Professional 풀 시트 ($16)",
+    "monthly_krw": 21500
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "팀 사이드바 › 관리자",
+     "설정 탭",
+     "요금제 취소",
+     "취소 사유 선택 › 요금제 취소"
+    ],
+    "cancel_url": "https://help.figma.com/hc/ko/articles/360046216313",
+    "source": "공식: help.figma.com 요금제 다운그레이드 · 2026-12-18 확인",
+    "where": "web",
+    "guide": true
+   }
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/figma.png",
+  "logo_bg": "#1e1e1e"
+ },
+ {
+  "service_id": "capcut",
+  "name": "Capcut",
+  "mark": "✂",
+  "bg": "#111111",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Standard",
+    "monthly_krw": 9900
+   },
+   {
+    "name": "Pro",
+    "monthly_krw": 19800
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "capcut.com 로그인(구독한 계정)",
+     "구독 관리",
+     "자동 갱신 취소"
+    ],
+    "cancel_url": "https://www.capcut.com/ko-kr/help/cancel-auto-renewal",
+    "source": "공식: capcut.com/help/cancel-auto-renewal · 2026-12-22 확인",
+    "where": "web",
+    "guide": true
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "logo": "/logos/capcut.png"
+ },
+ {
+  "service_id": "miricanvas",
+  "name": "미리캔버스",
+  "mark": "m",
+  "bg": "#20c4d8",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Pro",
+    "monthly_krw": 14900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "워크스페이스 › 설정",
+     "결제 정보 설정",
+     "유료 요금제를 해지하시려면 여기를 클릭하세요",
+     "해지 사유 선택 › 해지"
+    ],
+    "cancel_url": "https://www.miricanvas.com/workspace/setting/billing",
+    "source": "공식: help.miricanvas.com Pro 요금제 이용 및 해지 · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "logo": "/logos/miricanvas.png",
+  "logo_bg": "#26c7d9"
+ },
+ {
+  "service_id": "appletv",
+  "name": "Apple TV",
+  "mark": "tv",
+  "bg": "#111111",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "개인",
+    "monthly_krw": 6500,
+    "share": 6
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Apple 계정 구독 목록",
+     "Apple TV",
+     "구독 취소"
+    ],
+    "cancel_url": "https://apps.apple.com/account/subscriptions",
+    "source": "공식: support.apple.com/ko-kr/118398 · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "logo": "/logos/appletv.png",
+  "logo_bg": "#2e2e2e"
+ },
+ {
+  "service_id": "flo",
+  "name": "플로",
+  "mark": "F",
+  "bg": "#3f3fff",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "모바일 무제한 듣기",
+    "monthly_krw": 9900
+   },
+   {
+    "name": "무제한 듣기+오프라인",
+    "monthly_krw": 15000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "이용권 › 나의 이용권",
+     "사용 중인 이용권",
+     "해지 예약"
+    ],
+    "cancel_url": "https://www.music-flo.com/purchase/voucher",
+    "source": "공식: www.music-flo.com/help/faq/0/1 · 2026-10 확인",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null,
+   "carrier": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "결제일 하루 전까지 해지 예약해야 해요. 이용권은 종료일까지 써요",
+  "logo": "/logos/flo.png",
+  "logo_bg": "#4b58fe"
+ },
+ {
+  "service_id": "googleone",
+  "name": "Google One",
+  "mark": "1",
+  "bg": "#eef3fe",
+  "fg": "#1a73e8",
+  "plans": [
+   {
+    "name": "Basic 100GB",
+    "monthly_krw": 2400,
+    "share": 6
+   },
+   {
+    "name": "AI Plus 2TB",
+    "monthly_krw": 11900,
+    "share": 6
+   },
+   {
+    "name": "AI Pro 5TB",
+    "monthly_krw": 29000,
+    "share": 6
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Google One 설정",
+     "멤버십 취소",
+     "멤버십 취소 한 번 더"
+    ],
+    "cancel_url": "https://one.google.com/settings",
+    "source": "공식: support.google.com/googleone/answer/9056360 · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "결제 주기 끝까지 저장공간을 그대로 써요",
+  "logo": "/logos/googleone.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "laftel",
+  "name": "라프텔",
+  "mark": "L",
+  "bg": "#816bff",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "베이직",
+    "monthly_krw": 9900
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 14900,
+    "share": 4
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "라프텔 멤버십 › 내 멤버십 관리",
+     "멤버십 해지"
+    ],
+    "cancel_url": "https://laftel.net/auth/login?next=%2Fmembership%2Fmanage",
+    "source": "공식: help.laftel.net/hc/ko/articles/6011133529231 · 2026-10 확인 · 로그인 후 멤버십 관리로 돌아오는 주소(사이트의 next 파라미터, 2026-12-22)",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "남은 기간은 그대로 쓰고 다음 결제만 멈춰요",
+  "logo": "/logos/laftel.png"
+ },
+ {
+  "service_id": "ms365",
+  "name": "Microsoft 365",
+  "mark": "M",
+  "bg": "#d83b01",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Basic",
+    "monthly_krw": 3300
+   },
+   {
+    "name": "Personal",
+    "monthly_krw": 12500
+   },
+   {
+    "name": "Family",
+    "monthly_krw": 15500,
+    "share": 6
+   },
+   {
+    "name": "Premium",
+    "monthly_krw": 29000,
+    "share": 6
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Microsoft 계정 › 서비스",
+     "구독 취소(업그레이드 또는 취소)",
+     "맨 아래 '구독을 원하지 않습니다'"
+    ],
+    "cancel_url": "https://account.microsoft.com/services/microsoft365",
+    "source": "공식: support.microsoft.com/ko-kr/accounts-billing/subscriptions/cancel-a-microsoft-365-subscription · 2026-10 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "표시된 만료일까지 계속 써요",
+  "logo": "/logos/ms365.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "midjourney",
+  "name": "미드저니",
+  "mark": "MJ",
+  "bg": "#0b0b0b",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "Basic ($10)",
+    "monthly_krw": 13400
+   },
+   {
+    "name": "Standard ($30)",
+    "monthly_krw": 40300
+   },
+   {
+    "name": "Pro ($60)",
+    "monthly_krw": 80600
+   },
+   {
+    "name": "Mega ($120)",
+    "monthly_krw": 161200
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "구독 관리 페이지",
+     "(예약된 변경이 있으면) 변경 취소",
+     "플랜 취소(Cancel Plan)"
+    ],
+    "cancel_url": "https://www.midjourney.com/account",
+    "source": "공식: docs.midjourney.com/hc/en-us/articles/25384024738573-Canceling-Your-Subscription · 2026-10 확인",
+    "where": "web"
+   }
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "결제 주기 끝까지 모든 기능을 써요",
+  "logo": "/logos/midjourney.svg",
+  "logo_bg": "#000000",
+  "logo_white": true
+ },
+ {
+  "service_id": "nintendo",
+  "short": "Switch Online",
+  "name": "Nintendo Switch Online",
+  "mark": "N",
+  "bg": "#e60012",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 9900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "닌텐도 어카운트 로그인",
+     "Nintendo Switch Online",
+     "자동 연장 결제의 갱신 정지"
+    ],
+    "cancel_url": "https://accounts.nintendo.com/portal",
+    "source": "공식: ec.nintendo.com/KR/ko/support/subscription · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "where": "web"
+   }
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "다음 결제일 전에 갱신을 멈춰야 해요. 안 썼다면 7일 안에 청약 철회돼요",
+  "logo": "/logos/nintendo.png",
+  "logo_bg": "#e60012"
+ },
+ {
+  "service_id": "notion",
+  "name": "Notion",
+  "mark": "N",
+  "bg": "#ffffff",
+  "fg": "#111111",
+  "plans": [
+   {
+    "name": "Plus",
+    "monthly_krw": 17000
+   },
+   {
+    "name": "Business",
+    "monthly_krw": 39000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "설정 › 청구",
+     "요금제 변경",
+     "무료 선택 › 계속",
+     "다운그레이드"
+    ],
+    "cancel_url": "https://www.notion.com/help/plan-downgrade",
+    "source": "공식: www.notion.com/ko/help/plan-downgrade · 2026-12-18 확인",
+    "where": "both",
+    "guide": true
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "결제 주기 끝까지 유료 기능을 써요",
+  "logo": "/logos/notion.png",
+  "logo_bg": "#ffffff"
+ },
+ {
+  "service_id": "psplus",
+  "name": "PlayStation Plus",
+  "mark": "PS",
+  "bg": "#0070d1",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 9900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "계정 관리 › 정기 구독 서비스",
+     "PlayStation Plus",
+     "정기 구독 서비스 취소"
+    ],
+    "cancel_url": "https://www.playstation.com/acct/management",
+    "source": "공식: www.playstation.com/ko-kr/support/subscriptions/cancel-playstation-plus · 2026-10 확인",
+    "where": "both"
+   }
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "14일 안이면 전액 환불, 그 뒤엔 남은 기간만큼 환불돼요",
+  "logo": "/logos/psplus.png"
+ },
+ {
+  "service_id": "ridi",
+  "name": "리디셀렉트",
+  "mark": "R",
+  "bg": "#1e9eff",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 9900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "리디셀렉트 설정",
+     "구독관리",
+     "구독 해지 예약"
+    ],
+    "cancel_url": "https://select.ridibooks.com/settings",
+    "source": "공식: ridihelp.ridibooks.com/support/solutions/articles/154000207870 · 2026-10 확인",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "표시된 이용 기간까지 써요",
+  "logo": "/logos/ridi.png",
+  "logo_bg": "#1e9eff"
+ },
+ {
+  "service_id": "vibe",
+  "name": "바이브",
+  "mark": "V",
+  "bg": "#111111",
+  "fg": "#ff2d55",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 9900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "My 멤버십",
+     "결제(해지) 관리 › 멤버십 결제 관리",
+     "멤버십 해지",
+     "기간까지 사용하고 해지하기"
+    ],
+    "cancel_url": "https://vibe.naver.com/membership/my",
+    "source": "공식: help.naver.com/service/20370/contents/8862 · 2026-10 확인",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "이번 회차 남은 기간까지 써요",
+  "logo": "/logos/vibe.png"
+ },
+ {
+  "service_id": "watcha",
+  "name": "왓챠",
+  "mark": "W",
+  "bg": "#ff0558",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "베이직",
+    "monthly_krw": 7900
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 12900,
+    "share": 4
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "프로필 › 나의 왓챠",
+     "구독 정보 › 구독권 변경 및 해지",
+     "구독을 해지하고 싶어요",
+     "해지할게요"
+    ],
+    "cancel_url": "https://watcha.com/ko/settings/ticket/change",
+    "source": "공식: help.watcha.com 해지 안내 · 해지 화면 주소는 watcha.com 화면 목록(settings/ticket/change)에서 확인 · 2026-12-22 확인",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "만료 전에 해지해도 남은 날짜만큼 환불되지 않아요",
+  "logo": "/logos/watcha.png",
+  "logo_bg": "#000000"
+ },
+ {
+  "service_id": "wavve",
+  "name": "웨이브",
+  "mark": "w",
+  "bg": "#1351f9",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "광고형 스탠다드",
+    "monthly_krw": 5500,
+    "share": 2
+   },
+   {
+    "name": "베이직",
+    "monthly_krw": 7900
+   },
+   {
+    "name": "스탠다드",
+    "monthly_krw": 10900,
+    "share": 2
+   },
+   {
+    "name": "프리미엄",
+    "monthly_krw": 13900,
+    "share": 4
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "MY",
+     "이용 중 이용권 › 이용권내역",
+     "자동결제해지"
+    ],
+    "cancel_url": "https://www.wavve.com/my",
+    "source": "공식: www.wavve.com/customer/faq · 2026-12-18 확인 · /my/purchase는 구매콘텐츠 화면이라 MY로 되돌림(2026-12-22)",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null,
+   "carrier": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "결제일 전날까지 해지해야 반영돼요",
+  "logo": "/logos/wavve.png",
+  "logo_bg": "#0050ff",
+  "app": {
+   "label": "웨이브",
+   "ios": "https://apps.apple.com/kr/app/id987782077",
+   "android": "kr.co.captv.pooqV2"
+  }
+ },
+ {
+  "service_id": "welaaa",
+  "name": "윌라",
+  "mark": "W",
+  "bg": "#ffcf00",
+  "fg": "#111111",
+  "plans": [
+   {
+    "name": "통합 멤버십",
+    "monthly_krw": 14000
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "계정/구매관리(앱: 프로필 › 멤버십 현황)",
+     "해지 신청"
+    ],
+    "cancel_url": "https://www.welaaa.com/mypage",
+    "source": "공식: www.welaaa.com/support/faq · /membership은 가입 안내라 마이페이지로(로그인 후 돌아옴 확인, 2026-12-22)",
+    "where": "both"
+   },
+   "apple": null,
+   "google_play": null
+  },
+  "verified_at": "2026-12-19",
+  "checked_at": "2026-10",
+  "timing": "만료 24시간 전까지 해지해야 해요. 무료 기간 중이면 바로 끝날 수 있어요",
+  "logo": "/logos/welaaa.png",
+  "logo_bg": "#01c639",
+  "logo_size": 66,
+  "app": {
+   "label": "윌라",
+   "ios": "https://apps.apple.com/kr/app/id1250319483",
+   "android": "kr.co.influential.youngkangapp"
+  }
+ },
+ {
+  "service_id": "xbox",
+  "name": "Xbox Game Pass",
+  "mark": "X",
+  "bg": "#107c10",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 9900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "Microsoft 계정 › 서비스",
+     "Game Pass › 관리",
+     "구독 취소"
+    ],
+    "cancel_url": "https://account.microsoft.com/services",
+    "source": "공식: support.xbox.com/ko-KR/help/subscriptions-billing/manage-subscriptions/cancel-recurring-billing-or-subscription · 2026-10 확인",
+    "where": "web"
+   }
+  },
+  "verified_at": null,
+  "checked_at": "2026-10",
+  "timing": "만료일까지 쓸 수 있고, 남은 기간만큼 환불받고 바로 끝낼 수도 있어요",
+  "logo": "/logos/xbox.png",
+  "logo_bg": "#080808"
+ },
+ {
+  "service_id": "yogipass",
+  "name": "요기패스",
+  "mark": "Y",
+  "bg": "#fa0050",
+  "fg": "#ffffff",
+  "plans": [
+   {
+    "name": "기본",
+    "monthly_krw": 9900
+   }
+  ],
+  "channels": {
+   "direct": {
+    "steps": [
+     "마이요기요",
+     "구독관리",
+     "해지 신청"
+    ],
+    "cancel_url": "https://policy.yogiyo.co.kr/?tab=8",
+    "source": "공식: 요기패스 이용약관 제14조(앱 내 해지) · 2026-12-18 확인",
+    "where": "app"
+   }
+  },
+  "verified_at": null,
+  "checked_at": "2026-12",
+  "timing": "결제일 당일엔 해지가 안 돼요. 7일 안에 혜택을 안 썼으면 전액 환불돼요",
+  "app": {
+   "label": "요기요",
+   "ios": "https://apps.apple.com/kr/app/id543831532",
+   "android": "com.fineapp.yogiyo"
+  },
+  "logo": "/logos/yogipass.png",
+  "logo_bg": "#fa0050",
+  "logo_size": 72
+ }
 ]

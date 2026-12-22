@@ -1,0 +1,3 @@
+#!/bin/sh
+# 디자인 값을 바꾼 커밋은 "design:" + "이유:" 줄 (web/scripts/design-check.mjs)
+node web/scripts/design-check.mjs --commit-msg "$1"

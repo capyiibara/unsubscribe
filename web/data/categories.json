@@ -1,0 +1,82 @@
+{
+ "전체": [
+  "youtube",
+  "coupang",
+  "netflix",
+  "icloud",
+  "chatgpt"
+ ],
+ "영상": [
+  "youtube",
+  "netflix",
+  "tving",
+  "coupangplay",
+  "disney",
+  "appletv",
+  "laftel",
+  "watcha",
+  "wavve"
+ ],
+ "음악": [
+  "applemusic",
+  "melon",
+  "spotify",
+  "ytmusic",
+  "genie",
+  "flo",
+  "vibe"
+ ],
+ "취미/게임": [
+  "emoticon",
+  "snow",
+  "discord",
+  "applearcade",
+  "nintendo",
+  "psplus",
+  "xbox"
+ ],
+ "AI": [
+  "chatgpt",
+  "gemini",
+  "claude",
+  "copilot",
+  "grok",
+  "perplexity",
+  "notebooklm",
+  "genspark",
+  "midjourney"
+ ],
+ "도서/교육": [
+  "millie",
+  "duolingo",
+  "class101",
+  "vocab",
+  "speak",
+  "ridi",
+  "welaaa"
+ ],
+ "생활/편의": [
+  "tuniverse",
+  "kurly",
+  "goodnotes",
+  "timeblocks",
+  "ms365",
+  "notion"
+ ],
+ "멤버십": [
+  "coupang",
+  "icloud",
+  "naverplus",
+  "talkdrawer",
+  "baemin",
+  "googleone",
+  "yogipass"
+ ],
+ "크리에이티브": [
+  "adobe",
+  "canva",
+  "figma",
+  "capcut",
+  "miricanvas"
+ ]
+}

@@ -1,5 +1,75 @@
 {
-  "apple":{"label":"Apple (iPhone 앱에서 가입)","steps":["iPhone 설정","내 이름","구독","서비스 선택","구독 취소"],"cancel_url":null,"source":"공통 경로 · 확인 전","verified_at":null},
-  "google_play":{"label":"구글플레이","steps":["Play 스토어","프로필","결제 및 정기 결제","정기 결제","정기 결제 취소"],"cancel_url":"https://play.google.com/store/account/subscriptions","source":"공통 경로 · 확인 전","verified_at":null},
-  "carrier":{"label":"통신사 상품","steps":["가입한 통신사 앱","부가서비스·구독","서비스 선택","해지"],"cancel_url":null,"source":"공통 경로 · 확인 전","verified_at":null}
+ "apple": {
+  "label": "iPhone 앱스토어",
+  "steps": [
+   "iPhone 설정",
+   "내 이름",
+   "구독",
+   "서비스 선택",
+   "구독 취소"
+  ],
+  "cancel_url": "https://apps.apple.com/account/subscriptions",
+  "source": "공통 경로 · 구독 화면 딥링크(2026-12-15 주소 응답 확인)",
+  "verified_at": null,
+  "where": "both"
+ },
+ "google_play": {
+  "label": "구글플레이",
+  "steps": [
+   "Play 스토어",
+   "프로필",
+   "결제 및 정기 결제",
+   "정기 결제",
+   "정기 결제 취소"
+  ],
+  "cancel_url": "https://play.google.com/store/account/subscriptions",
+  "source": "공통 경로 · 확인 전",
+  "verified_at": null,
+  "where": "both"
+ },
+ "carrier": {
+  "label": "통신사 요금에 포함",
+  "steps": [
+   "가입한 통신사 앱",
+   "부가서비스·구독",
+   "서비스 선택",
+   "해지"
+  ],
+  "cancel_url": null,
+  "source": "공통 경로 · 해지 화면 주소는 2026-12-18 각 통신사 공식 사이트·앱 스토어에서 확인",
+  "verified_at": null,
+  "where": "both",
+  "carriers": [
+   {
+    "label": "SKT",
+    "url": "https://m.tworld.co.kr/myt-join/additions",
+    "source": "T world '나의 부가서비스' 페이지(2026-12-18 응답 확인)",
+    "app": {
+     "label": "T world",
+     "ios": "https://apps.apple.com/kr/app/id428872117",
+     "android": "com.sktelecom.minit"
+    }
+   },
+   {
+    "label": "KT",
+    "url": "https://my.kt.com/",
+    "source": "KT 마이페이지 첫 화면(부가서비스 메뉴 직접 주소는 확인 못 함, 2026-12-18)",
+    "app": {
+     "label": "마이케이티",
+     "ios": "https://apps.apple.com/kr/app/id355838434",
+     "android": "com.ktshow.cs"
+    }
+   },
+   {
+    "label": "LG U+",
+    "url": "https://www.lguplus.com/mypage/sub-service/mobile",
+    "source": "LG U+ 메뉴 'MY › 가입 정보 관리 › 부가서비스 조회/해지'(2026-12-18 확인)",
+    "app": {
+     "label": "U+one",
+     "ios": "https://apps.apple.com/kr/app/id945578864",
+     "android": "com.lguplus.mobile.cs"
+    }
+   }
+  ]
+ }
 }
