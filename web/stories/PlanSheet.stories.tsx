@@ -18,7 +18,7 @@ function Demo({ service }: { service: Service }) {
       <p className="mt-2 text-caption text-soft">{last}</p>
       <PlanSheet
         service={open ? service : null}
-        onPick={(i, pay, how) => { setOpen(false); setLast(how === "benefit" ? "혜택으로 구독 → 0원으로 꽂힘" : how === "input" ? `${pay}원으로 꽂힘` : `${service.plans[i].name}으로 꽂힘`); }}
+        onPick={(i, pay, how) => { setOpen(false); setLast(how === "benefit" ? "혜택·무료 체험 → 0원으로 꽂힘" : how === "input" ? `${pay}원으로 꽂힘` : `${service.plans[i].name}으로 꽂힘`); }}
         onCancel={() => { setOpen(false); setLast("꽂고 해지 시트로 이동"); }}
         onClose={() => { setOpen(false); setLast("닫음 → 안 꽂힘"); }}
       />
@@ -29,7 +29,7 @@ export default {
   title: "화면/꽂을 때 요금제 고르기",
   component: PlanSheet,
   args: { service: null, onPick: noop, onCancel: noop, onClose: noop },
-  parameters: { en: "Plan Sheet", src: "components/PlanSheet.tsx", note: "모든 서비스(요금제 하나여도). 요금제·혜택(0원) 칩은 누르면 바로 꽂힘, 직접 입력은 칸에 적고 꽂기. 아래 작은 링크는 해지 시트로" },
+  parameters: { en: "Plan Sheet", src: "components/PlanSheet.tsx", note: "모든 서비스(요금제 하나여도). 요금제·혜택·무료 체험(0원) 칩은 누르면 바로 꽂힘, 직접 입력은 칸에 적고 꽂기. 아래 작은 링크는 해지 시트로" },
 } satisfies Meta<P>;
 export const 넷플릭스_요금제_넷 = { render: () => <Demo service={넷플릭스} /> } satisfies Story<P>;
 export const 요금제_많음 = { render: () => <Demo service={클로드} /> } satisfies Story<P>;

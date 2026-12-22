@@ -88,3 +88,6 @@
 - 2026-12-22 해지 시트: '어디서 했는지 모르겠어요'·검색 버튼에도 해지 끝냈어요 체크 → cancel_done_checked에 channel=unknown(모르겠어요)·channel 없음(검색) 값이 새로 생김. C1·C7 마지막 단계가 이전보다 늘 수 있음(배포 시점부터). 혜택 0원 안내 문구 변경은 이벤트 영향 없음
 
 - 2026-12-22 결제처 데이터 정정(services.json channels, 16곳): 추가 — 쿠팡플레이 apple·google_play, 디즈니+·지니·플로·웨이브·티빙 carrier, 듀오링고·Capcut direct, Goodnotes direct·google_play / 제거 — 스포티파이 apple, Nintendo·PS Plus·Xbox·미드저니 apple·google_play, 컬리멤버스·요기패스 apple·google_play. 이벤트 이름·값 종류는 그대로지만 해당 서비스의 payment_channel_selected·C4 결제처 비율이 배포 시점부터 달라짐(없앤 결제처는 더 안 찍힘)
+- 2026-12-22 0원 칩 이름 '혜택으로 구독' → '혜택·무료 체험'(요금제 시트·해지 시트). 이벤트 값은 그대로(plan_picked·my_payment_set how=benefit). 이제 benefit에는 무료 체험도 섞임. 해지 시트 0원 안내 3줄로, 해지 버튼은 0원이어도 그대로
+- 2026-12-22 다른 탭(t56) 해지 주소 4곳(티빙 /my/membership, 젠스파크 도움말, 멜론·웨이브 폰은 앱 열기) 함께 커밋: 멜론·웨이브 폰에서 cancel_link_clicked 대신 app_open=true로 찍힘
+- 2026-12-22 해지 시트 '모르겠어요': 결제처가 하나뿐인 서비스는 버튼 없음(그 서비스는 cancel_done_checked channel=unknown이 더 안 생김). 기기 스토어를 안 받는 서비스는 바로 결제 경로로 보냄(안드로이드 넷플릭스 등) → 이때 cancel_link_clicked에 서비스 해지 주소가 찍힘

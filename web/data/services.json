@@ -240,8 +240,8 @@
      "이용권 관리",
      "정기 결제 해지"
     ],
-    "cancel_url": "https://www.tving.com/my/main",
-    "source": "공식: www.tving.com/help/faq · 2026-10 확인",
+    "cancel_url": "https://www.tving.com/my/membership",
+    "source": "공식: www.tving.com/help/faq · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "both"
    },
    "apple": null,
@@ -341,7 +341,12 @@
   "checked_at": "2026-10",
   "timing": "정기결제 해지는 다음 결제일까지 쓰고, 중도해지는 바로 끝나요",
   "logo": "/logos/melon.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "app": {
+   "label": "멜론",
+   "ios": "https://apps.apple.com/kr/app/id415597317",
+   "android": "com.iloen.melon"
+  }
  },
  {
   "service_id": "coupangplay",
@@ -850,9 +855,10 @@
      "취소 카드",
      "구독 취소"
     ],
-    "cancel_url": "https://www.genspark.ai/settings",
-    "source": "공식: genspark.ai/helpcenter/membership-plans (달러 가격, 2026-12-18 환율 1,343원으로 환산) · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
-    "where": "web"
+    "cancel_url": "https://www.genspark.ai/helpcenter/membership-plans",
+    "source": "공식: genspark.ai/helpcenter/membership-plans (달러 가격, 2026-12-18 환율 1,343원으로 환산) · 2026-12-18 확인",
+    "where": "web",
+    "guide": true
    },
    "apple": null,
    "google_play": null
@@ -1886,8 +1892,8 @@
      "이용 중 이용권 › 이용권내역",
      "자동결제해지"
     ],
-    "cancel_url": "https://www.wavve.com/my/purchase",
-    "source": "공식: www.wavve.com/customer/faq · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
+    "cancel_url": "https://www.wavve.com/my",
+    "source": "공식: www.wavve.com/customer/faq · 2026-12-18 확인 · /my/purchase는 구매콘텐츠 화면이라 MY로 되돌림(2026-12-22)",
     "where": "both"
    },
    "apple": null,
@@ -1898,7 +1904,12 @@
   "checked_at": "2026-10",
   "timing": "결제일 전날까지 해지해야 반영돼요",
   "logo": "/logos/wavve.png",
-  "logo_bg": "#0050ff"
+  "logo_bg": "#0050ff",
+  "app": {
+   "label": "웨이브",
+   "ios": "https://apps.apple.com/kr/app/id987782077",
+   "android": "kr.co.captv.pooqV2"
+  }
  },
  {
   "service_id": "welaaa",

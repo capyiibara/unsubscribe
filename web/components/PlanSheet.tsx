@@ -7,7 +7,7 @@ import { won, type Service } from "@/lib/data";
 import { Mark } from "./Rug";
 
 // 꽂을 때 요금제를 한 번 고르는 작은 시트. 칩을 누르는 순간 그 요금으로 꽂힘(다음 버튼 없음)
-// 혜택으로 구독 = 0원(다른 구독·통신사 요금제에 포함). 닫으면(바깥·✕·끌어내림) 안 꽂힘
+// 혜택·무료 체험 = 0원(무료 기간, 통신사 요금제, 다른 구독에 포함). 닫으면(바깥·✕·끌어내림) 안 꽂힘
 export default function PlanSheet({ service: s, onPick, onCancel, onClose }: {
   service: Service | null;
   // pay: null이면 요금제 가격 그대로, 숫자면 그 금액(0 = 혜택)
@@ -47,7 +47,7 @@ export default function PlanSheet({ service: s, onPick, onCancel, onClose }: {
                   </button>
                 ))}
                 <button type="button" onClick={() => onPick(0, 0, "benefit")} className={chip}>
-                  혜택으로 구독 <span className="font-num tabular-nums opacity-70">0원</span>
+                  혜택·무료 체험 <span className="font-num tabular-nums opacity-70">0원</span>
                 </button>
                 <button type="button" aria-pressed={typing} onClick={() => setTyping(true)} className={chip}>
                   직접 입력

@@ -48,6 +48,11 @@ type Props = {
   onRemove?: () => void;
 };
 
+// '모르겠어요': 이 기기의 스토어 중 이 서비스가 받는 곳만(PC는 둘 다)
+function unknownStores(ua: string, channels: Channel[]) {
+  return (["apple", "google_play"] as const).filter((c) => channels.includes(c) && (/iPhone|iPad/i.test(ua) ? c === "apple" : /Android/i.test(ua) ? c === "google_play" : true));
+}
+
 export default function CancelSheet({ service, price, plan, onPlan, onPay, cancelled, onDone, onClose, onRemove }: Props) {
   const open = !!service;
   const [chan, setChan] = useState<Channel | "unknown" | null>(null);
@@ -79,7 +84,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
   const full = cur?.monthly_krw ?? 0;
   // 직접 입력하기를 눌렀거나 고친 금액이 있으면 입력 칸을 보여 줌
   // 닫히는 동안엔 price가 0으로 들어오므로 열려 있을 때만 판단
-  // 0원 = 혜택으로 구독(다른 구독·통신사 요금제에 포함). 입력 칸 대신 칩으로 보여 줌
+  // 0원 = 혜택·무료 체험(무료 기간, 통신사 요금제, 다른 구독에 포함). 입력 칸 대신 칩으로 보여 줌
   const benefit = open && !editing && price === 0;
   const custom = open && (editing || (price !== full && !benefit));
   const shares = cur?.share ? Array.from({ length: cur.share }, (_, i) => i + 1) : [];
@@ -88,7 +93,10 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
     if (s) track("my_payment_set", { service_id: s.service_id, how, amount: n, full });
   };
   const channels = s ? (Object.keys(s.channels) as Channel[]) : [];
-  const route = s && chan && chan !== "unknown" ? (chan === "direct" ? s.channels.direct : s.channels[chan] ?? commonRoutes[chan]) : null;
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  // 기기 스토어로 결제할 수 없는 서비스(안드로이드의 넷플릭스)에서 '모르겠어요'면 서비스에서 바로 결제한 것으로 봄
+  const via = chan === "unknown" && !unknownStores(ua, channels).length && channels.includes("direct") ? "direct" : chan;
+  const route = s && via && via !== "unknown" ? (via === "direct" ? s.channels.direct : s.channels[via] ?? commonRoutes[via]) : null;
 
   // 기기 종류는 화면 문구에만 쓰고 저장하지 않음
   const mobile = typeof navigator !== "undefined" && /Android|iPhone|iPad/i.test(navigator.userAgent);
@@ -100,21 +108,20 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
     : route.where === "app" ? (mobile ? "웹에는 해지 메뉴가 없어요. 앱에서만 돼요" : "PC에서는 해지할 수 없어요. 순서를 기억해 두세요")
     : null;
 
-  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
   const web = (url: string) => ({ href: inApp ? escapeUrl(url, ua) : url, blank: !inApp });
   // 서비스 경로에 주소가 없으면 결제처 공통 주소를 씀
-  const url = route?.cancel_url ?? (chan && chan !== "unknown" && chan !== "direct" ? commonRoutes[chan].cancel_url : null);
+  const url = route?.cancel_url ?? (via && via !== "unknown" && via !== "direct" ? commonRoutes[via].cancel_url : null);
   // 앱에서만 해지되는 서비스: 해지 화면 직행 링크가 없어 앱만 열어 주고 순서는 사람이 따라감
-  const viaApp = !!(s?.app && route && chan === "direct" && (mobile || route.where === "app"));
-  const guide = chan === "direct" && !!route?.guide && !viaApp;
+  const viaApp = !!(s?.app && route && via === "direct" && (mobile || route.where === "app"));
+  const guide = via === "direct" && !!route?.guide && !viaApp;
   // 어느 결제처를 골라도 누를 버튼이 하나는 있게 함
   const acts: { href: string; blank: boolean; label: string; extra?: Record<string, unknown> }[] =
     !s ? []
     // shortcut: 공식 해지 안내 주소가 없는 서비스는 검색으로 보냄, services.json에 cancel_url이 채워지면 아래 분기로 바뀜
-    : !channels.length || (chan === "direct" && !url && !(s.app && mobile))
+    : !channels.length || (via === "direct" && !url && !(s.app && mobile))
       ? [{ ...web(`https://www.google.com/search?q=${encodeURIComponent(`${s.name} 구독 해지 방법`)}`), label: `${s.name} 해지 방법 찾아보기`, extra: { search: true } }]
-    : chan === "unknown"
-      ? (/iPhone|iPad/i.test(ua) ? (["apple"] as const) : /Android/i.test(ua) ? (["google_play"] as const) : (["apple", "google_play"] as const)).map((c) => ({
+    : via === "unknown"
+      ? unknownStores(ua, channels).map((c) => ({
           ...web(commonRoutes[c].cancel_url!),
           label: c === "apple" ? "iPhone 구독 목록에서 해지하기" : "구글플레이 정기 결제에서 해지하기",
           extra: { target: c },
@@ -123,14 +130,14 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
     // 앱에서만 해지되는 서비스는 약관·안내 글 대신 앱으로 보냄(PC는 앱 스토어 화면)
     : viaApp && s.app
       ? [{ href: appUrl(s.app, ua), blank: false, label: `${s.app.label} 앱 열기`, extra: { app_open: true } }]
-    : url ? [{ ...web(url), label: inApp ? "바깥 브라우저에서 해지 화면 열기" : guide ? `${s.name} 해지 방법 보기` : chan === "direct" ? `${s.name} 해지 화면으로 가기` : `${commonRoutes[chan as Exclude<Channel, "direct">].label} 해지 화면으로 가기` }]
-    : chan === "carrier"
+    : url ? [{ ...web(url), label: inApp ? "바깥 브라우저에서 해지 화면 열기" : guide ? `${s.name} 해지 방법 보기` : via === "direct" ? `${s.name} 해지 화면으로 가기` : `${commonRoutes[via as Exclude<Channel, "direct">].label} 해지 화면으로 가기` }]
+    : via === "carrier"
       ? carriers.map((k) => (mobile
           ? { href: appUrl(k.app, ua), blank: false, label: k.label, extra: { carrier: k.label, app_open: true } }
           : { ...web(k.url), label: k.label, extra: { carrier: k.label } }))
     : [];
-  const caption = chan === "unknown" ? "앱 스토어 구독 목록에 있는지 먼저 확인해 보세요"
-    : chan === "carrier" && !url ? (mobile ? "가입한 통신사 앱을 열어요" : "가입한 통신사의 부가서비스 화면을 열어요")
+  const caption = via === "unknown" ? "앱 스토어 구독 목록에 있는지 먼저 확인해 보세요"
+    : via === "carrier" && !url ? (mobile ? "가입한 통신사 앱을 열어요" : "가입한 통신사의 부가서비스 화면을 열어요")
     : null;
 
   const checked = chan === "direct" ? s?.verified_at : chan && chan !== "unknown" ? commonRoutes[chan].verified_at : null;
@@ -188,7 +195,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                 onClick={() => { setEditing(false); setAmount(0, "benefit"); }}
                 className="min-h-10 rounded-chip border border-line px-4 text-label font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
               >
-                혜택으로 구독 <span className="font-num tabular-nums opacity-70">0원</span>
+                혜택·무료 체험 <span className="font-num tabular-nums opacity-70">0원</span>
               </button>
               <button
                 type="button"
@@ -252,7 +259,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                   <p className="mb-3 mt-1 text-caption text-soft">결제한 곳을 고르면 그곳의 해지 화면으로 바로 보내 드려요</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {[...channels, "unknown" as const].map((c) => (
+                  {/* 결제처가 하나뿐이면 고를 게 없어 '모르겠어요'를 두지 않음 */}
+                  {[...channels, ...(channels.length > 1 ? (["unknown"] as const) : [])].map((c) => (
                     <button
                       key={c}
                       type="button"
@@ -315,11 +323,11 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
           {acts.length > 0 && (
             <div className="flex-none border-t border-line px-5 pb-8 pt-3">
               {caption && <p className="mb-2 text-caption font-bold text-soft">{caption}</p>}
-              {/* 0원 = 혜택(다른 구독에 묶임), 0원보다 크고 정가보다 적으면 = 나눠 내기 */}
+              {/* 0원 = 이유별로 해지할 곳이 다름(해지 버튼은 숨기지 않음), 0원보다 크고 정가보다 적으면 = 나눠 내기 */}
               {price < full && (
                 <p className="mb-3 rounded-xl bg-brand-soft px-3 py-3 text-caption leading-snug">
                   {price === 0
-                    ? <><b>혜택으로 쓰고 있다면</b> 이 구독만 따로 해지할 수 없을 수 있어요. 혜택을 주는 구독(쿠팡 와우·통신사 요금제 등)을 해지하면 같이 끊겨요.</>
+                    ? <><b>0원으로 쓰고 있다면</b> 이유에 따라 해지할 곳이 달라요<br />· <b>무료 체험</b>: 끝나기 전에 해지해야 돈이 안 나가요<br />· <b>통신사 요금제</b>: 통신사에서 부가서비스를 해지해요<br />· <b>다른 구독에 포함</b>(쿠팡 와우 등): 그 구독을 해지해야 끊겨요</>
                     : <><b>나눠 내고 있다면</b> 결제한 사람이 해지해야 끊겨요. 내가 결제한 게 아니면 결제한 사람이나 공유 앱(피클플러스 등)에서 빠지면 돼요.</>}
                 </p>
               )}
@@ -355,7 +363,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                   {cancelled && <Unplug size={15} strokeWidth={2.5} className="animate-[unplug_.45s_cubic-bezier(.3,1.6,.5,1)] text-on-sub" />}
                 </span>
                 {cancelled ? "뽑았어요!" : "해지 끝냈어요"}{" "}
-                <span className="text-sm font-medium text-soft">{cancelled ? (price ? `월 ${won(price)} 아꼈어요` : "영수증에서 뺐어요") : "영수증에서 빠져요"}</span>
+                <span className="text-sm font-medium text-soft">{cancelled ? (price ? `월 ${won(price)} 아꼈어요` : "영수증에서 뺐어요") : price === 0 ? "영수증에 혜택, 0원이라고 표시돼요" : "영수증에서 빠져요"}</span>
               </label>
             </div>
           )}
