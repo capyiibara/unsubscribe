@@ -130,7 +130,6 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
     : via === "carrier" && !url ? (mobile ? "가입한 통신사 앱을 열어요" : "가입한 통신사의 부가서비스 화면을 열어요")
     : null;
 
-  const checked = chan === "direct" ? s?.verified_at : chan && chan !== "unknown" ? commonRoutes[chan].verified_at : null;
   const [stale, setStale] = useState(false);
 
   const pick = (c: Channel | "unknown") => {
@@ -182,7 +181,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
             />
 
             {!channels.length ? (
-              <p className="mt-4 rounded-2xl bg-chip p-4">아직 해지 경로를 확인하고 있어요. 확인되면 결제처별 단계와 확인일을 함께 보여 드릴게요.</p>
+              <p className="mt-4 rounded-2xl bg-chip p-4">아직 해지 경로를 확인하고 있어요. 확인되면 결제처별 단계를 보여 드릴게요.</p>
             ) : (
               <>
                 <div className="mt-8 border-t border-line pt-6">
@@ -212,8 +211,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
 
                 {route && (
                   <>
-                    {(viaApp || guide) && <p className="mt-4 text-label font-bold">해지 화면으로 바로 가는 링크는 없어요. {viaApp ? "앱을 열고" : "로그인하고"} 아래 순서대로 눌러요</p>}
-                    <ol className={viaApp || guide ? "mt-2" : "mt-4"}>
+                    <ol className="mt-4">
                       {route.steps.map((t, i) => (
                         <li key={i} className="flex items-center gap-3 border-b border-line py-3 font-semibold">
                           <span className={`grid size-8 flex-none place-items-center rounded-full border-[1.5px] font-receipt text-caption font-normal ${i === route.steps.length - 1 ? "border-warn text-warn" : "border-ink text-ink"}`}>#{i + 1}</span>
@@ -221,13 +219,9 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                         </li>
                       ))}
                     </ol>
-                    <p className="mt-3 text-caption text-soft">
-                      {route.source}
-                      {checked ? ` · ${checked} 확인` : ""}
-                    </p>
-                    {stale && <p className="mt-1 text-caption font-bold text-warn">확인한 지 60일이 넘어 경로가 바뀌었을 수 있어요</p>}
-                    {chan === "direct" && s.timing && <p className="mt-3 text-label font-semibold">{s.timing}</p>}
-                    {hint && <p className="mt-2 text-caption font-bold text-warn">{hint}</p>}
+                    {/* 순서 아래엔 주황 안내만(출처·확인일·해지 시점 문장은 사용자에게 안 보임, 데이터에는 남김) */}
+                    {stale && <p className="mt-3 text-caption font-bold text-warn">확인한 지 60일이 넘어 경로가 바뀌었을 수 있어요</p>}
+                    {hint && <p className={`${stale ? "mt-1" : "mt-3"} text-caption font-bold text-warn`}>{hint}</p>}
                   </>
                 )}
               </>
