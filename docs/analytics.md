@@ -86,3 +86,5 @@
 - 2026-12-22 대시보드 rob5cl44 이벤트 사전의 plan_sheet_opened 설명 수정: '지금 배포본은 요금제 2개 이상만 · 다음 배포부터 모든 서비스'. 선반 짧은 이름(short)·aria-label 추가는 이벤트 값(service_id)을 바꾸지 않음
 - 2026-12-22 배포: 요금제 시트 모든 서비스로 확대가 guudok-off.vercel.app에 반영됨(커밋 47787cd). 이 시점 이후 C1 꽂기 단계는 시트를 거침
 - 2026-12-22 해지 시트: '어디서 했는지 모르겠어요'·검색 버튼에도 해지 끝냈어요 체크 → cancel_done_checked에 channel=unknown(모르겠어요)·channel 없음(검색) 값이 새로 생김. C1·C7 마지막 단계가 이전보다 늘 수 있음(배포 시점부터). 혜택 0원 안내 문구 변경은 이벤트 영향 없음
+
+- 2026-12-22 결제처 데이터 정정(services.json channels, 16곳): 추가 — 쿠팡플레이 apple·google_play, 디즈니+·지니·플로·웨이브·티빙 carrier, 듀오링고·Capcut direct, Goodnotes direct·google_play / 제거 — 스포티파이 apple, Nintendo·PS Plus·Xbox·미드저니 apple·google_play, 컬리멤버스·요기패스 apple·google_play. 이벤트 이름·값 종류는 그대로지만 해당 서비스의 payment_channel_selected·C4 결제처 비율이 배포 시점부터 달라짐(없앤 결제처는 더 안 찍힘)

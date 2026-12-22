@@ -245,7 +245,8 @@
     "where": "both"
    },
    "apple": null,
-   "google_play": null
+   "google_play": null,
+   "carrier": null
   },
   "verified_at": "2026-12-19",
   "checked_at": "2026-10",
@@ -289,7 +290,8 @@
     "where": "web"
    },
    "apple": null,
-   "google_play": null
+   "google_play": null,
+   "carrier": null
   },
   "verified_at": null,
   "checked_at": "2026-12",
@@ -364,7 +366,9 @@
     "cancel_url": "https://www.coupangplay.com/faq",
     "source": "공식: coupangplay.com FAQ 와우 멤버십 해지 · 2026-12-18 확인",
     "where": "app"
-   }
+   },
+   "apple": null,
+   "google_play": null
   },
   "verified_at": null,
   "logo": "/logos/coupangplay.png",
@@ -447,7 +451,6 @@
     "source": "공식: support.spotify.com/kr-ko/article/cancel-premium/ · 2026-10 확인",
     "where": "web"
    },
-   "apple": null,
    "google_play": null
   },
   "verified_at": null,
@@ -517,7 +520,8 @@
     "where": "both"
    },
    "apple": null,
-   "google_play": null
+   "google_play": null,
+   "carrier": null
   },
   "verified_at": null,
   "checked_at": "2026-10",
@@ -949,6 +953,17 @@
    }
   ],
   "channels": {
+   "direct": {
+    "steps": [
+     "duolingo.com 로그인",
+     "프로필 › 설정",
+     "구독",
+     "구독 취소"
+    ],
+    "cancel_url": null,
+    "source": "웹 결제 해지 경로: 블로그 종합(resubs.app) · 공식 도움말은 확인 전 · 2026-12-22",
+    "where": "web"
+   },
    "apple": null,
    "google_play": null
   },
@@ -1070,9 +1085,7 @@
     "cancel_url": "https://www.kurly.com/mypage/membership",
     "source": "공식: www.kurly.com/board/faq · 2026-10 확인",
     "where": "both"
-   },
-   "apple": null,
-   "google_play": null
+   }
   },
   "verified_at": null,
   "checked_at": "2026-10",
@@ -1094,7 +1107,18 @@
    }
   ],
   "channels": {
-   "apple": null
+   "direct": {
+    "steps": [
+     "Paddle 결제 영수증 메일",
+     "'To learn more or cancel' 링크",
+     "Cancel subscription"
+    ],
+    "cancel_url": null,
+    "source": "공식: support.goodnotes.com/hc/ko/articles/7942745861775 (웹·윈도우 결제) · 2026-12-22 확인",
+    "where": "web"
+   },
+   "apple": null,
+   "google_play": null
   },
   "verified_at": "2026-12-19",
   "logo": "/logos/goodnotes.png"
@@ -1345,6 +1369,16 @@
    }
   ],
   "channels": {
+   "direct": {
+    "steps": [
+     "capcut.com 로그인(구독한 계정)",
+     "구독 관리",
+     "자동 갱신 취소"
+    ],
+    "cancel_url": null,
+    "source": "공식: capcut.com/help/cancel-auto-renewal · 2026-12-22 확인",
+    "where": "web"
+   },
    "apple": null,
    "google_play": null
   },
@@ -1442,7 +1476,8 @@
     "where": "both"
    },
    "apple": null,
-   "google_play": null
+   "google_play": null,
+   "carrier": null
   },
   "verified_at": "2026-12-19",
   "checked_at": "2026-10",
@@ -1608,9 +1643,7 @@
     "cancel_url": "https://www.midjourney.com/account",
     "source": "공식: docs.midjourney.com/hc/en-us/articles/25384024738573-Canceling-Your-Subscription · 2026-10 확인",
     "where": "web"
-   },
-   "apple": null,
-   "google_play": null
+   }
   },
   "verified_at": "2026-12-19",
   "checked_at": "2026-10",
@@ -1642,9 +1675,7 @@
     "cancel_url": "https://accounts.nintendo.com/portal",
     "source": "공식: ec.nintendo.com/KR/ko/support/subscription · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "web"
-   },
-   "apple": null,
-   "google_play": null
+   }
   },
   "verified_at": null,
   "checked_at": "2026-10",
@@ -1712,9 +1743,7 @@
     "cancel_url": "https://www.playstation.com/acct/management",
     "source": "공식: www.playstation.com/ko-kr/support/subscriptions/cancel-playstation-plus · 2026-10 확인",
     "where": "both"
-   },
-   "apple": null,
-   "google_play": null
+   }
   },
   "verified_at": null,
   "checked_at": "2026-10",
@@ -1862,7 +1891,8 @@
     "where": "both"
    },
    "apple": null,
-   "google_play": null
+   "google_play": null,
+   "carrier": null
   },
   "verified_at": "2026-12-19",
   "checked_at": "2026-10",
@@ -1924,9 +1954,7 @@
     "cancel_url": "https://account.microsoft.com/services",
     "source": "공식: support.xbox.com/ko-KR/help/subscriptions-billing/manage-subscriptions/cancel-recurring-billing-or-subscription · 2026-10 확인",
     "where": "web"
-   },
-   "apple": null,
-   "google_play": null
+   }
   },
   "verified_at": null,
   "checked_at": "2026-10",
@@ -1956,9 +1984,7 @@
     "cancel_url": "https://policy.yogiyo.co.kr/?tab=8",
     "source": "공식: 요기패스 이용약관 제14조(앱 내 해지) · 2026-12-18 확인",
     "where": "app"
-   },
-   "apple": null,
-   "google_play": null
+   }
   },
   "verified_at": null,
   "checked_at": "2026-12",
