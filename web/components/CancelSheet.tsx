@@ -106,6 +106,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
   const url = route?.cancel_url ?? (chan && chan !== "unknown" && chan !== "direct" ? commonRoutes[chan].cancel_url : null);
   // 앱에서만 해지되는 서비스: 해지 화면 직행 링크가 없어 앱만 열어 주고 순서는 사람이 따라감
   const viaApp = !!(s?.app && route && chan === "direct" && (mobile || route.where === "app"));
+  const guide = chan === "direct" && !!route?.guide && !viaApp;
   // 어느 결제처를 골라도 누를 버튼이 하나는 있게 함
   const acts: { href: string; blank: boolean; label: string; extra?: Record<string, unknown> }[] =
     !s ? []
@@ -122,7 +123,7 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
     // 앱에서만 해지되는 서비스는 약관·안내 글 대신 앱으로 보냄(PC는 앱 스토어 화면)
     : viaApp && s.app
       ? [{ href: appUrl(s.app, ua), blank: false, label: `${s.app.label} 앱 열기`, extra: { app_open: true } }]
-    : url ? [{ ...web(url), label: inApp ? "바깥 브라우저에서 해지 화면 열기" : chan === "direct" ? `${s.name} 해지 화면으로 가기` : `${commonRoutes[chan as Exclude<Channel, "direct">].label} 해지 화면으로 가기` }]
+    : url ? [{ ...web(url), label: inApp ? "바깥 브라우저에서 해지 화면 열기" : guide ? `${s.name} 해지 방법 보기` : chan === "direct" ? `${s.name} 해지 화면으로 가기` : `${commonRoutes[chan as Exclude<Channel, "direct">].label} 해지 화면으로 가기` }]
     : chan === "carrier"
       ? carriers.map((k) => (mobile
           ? { href: appUrl(k.app, ua), blank: false, label: k.label, extra: { carrier: k.label, app_open: true } }
@@ -272,8 +273,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
 
                 {route && (
                   <>
-                    {viaApp && <p className="mt-4 text-label font-bold">해지 화면으로 바로 가는 링크는 없어요. 앱을 열고 아래 순서대로 눌러요</p>}
-                    <ol className={viaApp ? "mt-2" : "mt-4"}>
+                    {(viaApp || guide) && <p className="mt-4 text-label font-bold">해지 화면으로 바로 가는 링크는 없어요. {viaApp ? "앱을 열고" : "로그인하고"} 아래 순서대로 눌러요</p>}
+                    <ol className={viaApp || guide ? "mt-2" : "mt-4"}>
                       {route.steps.map((t, i) => (
                         <li key={i} className="flex items-center gap-3 border-b border-line py-3 font-semibold">
                           <span className={`grid size-8 flex-none place-items-center rounded-full border-[1.5px] font-receipt text-caption font-normal ${i === route.steps.length - 1 ? "border-warn text-warn" : "border-ink text-ink"}`}>#{i + 1}</span>

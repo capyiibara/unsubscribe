@@ -328,8 +328,8 @@
      "멜론이용권",
      "이용권 해지신청"
     ],
-    "cancel_url": "https://help.melon.com/web/faq/content.htm?faqId=2212",
-    "source": "공식: help.melon.com 이용권 해지 경로 FAQ · 2026-12-18 확인",
+    "cancel_url": "https://www.melon.com/commerce/mypage/product/web/producthistory_listCurUserProdView.htm",
+    "source": "공식: help.melon.com 이용권 해지 경로 FAQ · 2026-12-18 확인 · 해지 화면 주소는 melon.com '내정보' 버튼이 여는 주소(2026-12-22 확인)",
     "where": "both"
    },
    "apple": null,
@@ -368,7 +368,12 @@
   },
   "verified_at": null,
   "logo": "/logos/coupangplay.png",
-  "logo_bg": "#ffffff"
+  "logo_bg": "#ffffff",
+  "app": {
+   "label": "쿠팡플레이",
+   "ios": "https://apps.apple.com/kr/app/id1536885649",
+   "android": "com.coupang.mobile.play"
+  }
  },
  {
   "service_id": "applemusic",
@@ -390,13 +395,12 @@
   "channels": {
    "direct": {
     "steps": [
-     "music.apple.com 로그인",
-     "계정 아이콘 › 설정",
-     "구독 › 관리",
+     "Apple 계정 구독 목록",
+     "Apple Music",
      "구독 취소"
     ],
-    "cancel_url": "https://music.apple.com/kr",
-    "source": "공식: support.apple.com/ko-kr/118399 · 2026-10 확인",
+    "cancel_url": "https://apps.apple.com/account/subscriptions",
+    "source": "공식: support.apple.com/ko-kr/118399 · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "web"
    },
    "apple": null,
@@ -842,8 +846,8 @@
      "취소 카드",
      "구독 취소"
     ],
-    "cancel_url": "https://www.genspark.ai/helpcenter/membership-plans",
-    "source": "공식: genspark.ai/helpcenter/membership-plans (달러 가격, 2026-12-18 환율 1,343원으로 환산) · 2026-12-18 확인",
+    "cancel_url": "https://www.genspark.ai/settings",
+    "source": "공식: genspark.ai/helpcenter/membership-plans (달러 가격, 2026-12-18 환율 1,343원으로 환산) · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "web"
    },
    "apple": null,
@@ -919,8 +923,8 @@
      "나의 정기구독",
      "나의 정기구독 관리 › 해지"
     ],
-    "cancel_url": "https://www.millie.co.kr/v3/customer/faq/871?type=category",
-    "source": "공식: millie.co.kr FAQ 정기구독 자동결제 해지 · 2026-12-18 확인",
+    "cancel_url": "https://www.millie.co.kr/v3/autopay/cancel",
+    "source": "공식: millie.co.kr FAQ 정기구독 자동결제 해지 · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "web"
    },
    "apple": null,
@@ -971,8 +975,8 @@
      "구독 해지하기",
      "해지 이유 선택 › 해지하기"
     ],
-    "cancel_url": "https://help.class101.tv/classmate/how-to-cancel-class101-plus",
-    "source": "공식: help.class101.tv 구독해지 가이드 · 2026-12-18 확인",
+    "cancel_url": "https://class101.net/ko/mypage/subscription",
+    "source": "공식: help.class101.tv 구독해지 가이드 · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "both"
    },
    "apple": null,
@@ -1200,8 +1204,8 @@
      "톡클라우드",
      "해지하기"
     ],
-    "cancel_url": "https://my.kakao.com/",
-    "source": "공식: cs.kakao.com 톡클라우드 해지 FAQ(톡서랍 → 톡클라우드) · 2026-12-18 확인",
+    "cancel_url": "https://my.kakao.com/subscription",
+    "source": "공식: cs.kakao.com 톡클라우드 해지 FAQ(톡서랍 → 톡클라우드) · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "both"
    },
    "apple": null,
@@ -1316,7 +1320,8 @@
     ],
     "cancel_url": "https://help.figma.com/hc/ko/articles/360046216313",
     "source": "공식: help.figma.com 요금제 다운그레이드 · 2026-12-18 확인",
-    "where": "web"
+    "where": "web",
+    "guide": true
    }
   },
   "verified_at": "2026-12-19",
@@ -1366,8 +1371,8 @@
      "유료 요금제를 해지하시려면 여기를 클릭하세요",
      "해지 사유 선택 › 해지"
     ],
-    "cancel_url": "https://help.miricanvas.com/hc/ko/articles/6121039777817",
-    "source": "공식: help.miricanvas.com Pro 요금제 이용 및 해지 · 2026-12-18 확인",
+    "cancel_url": "https://www.miricanvas.com/workspace/setting/billing",
+    "source": "공식: help.miricanvas.com Pro 요금제 이용 및 해지 · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "both"
    },
    "apple": null,
@@ -1393,13 +1398,12 @@
   "channels": {
    "direct": {
     "steps": [
-     "tv.apple.com 로그인",
-     "계정 아이콘 › 설정",
-     "구독 › 관리",
+     "Apple 계정 구독 목록",
+     "Apple TV",
      "구독 취소"
     ],
-    "cancel_url": "https://tv.apple.com/kr",
-    "source": "공식: support.apple.com/ko-kr/118398 · 2026-10 확인",
+    "cancel_url": "https://apps.apple.com/account/subscriptions",
+    "source": "공식: support.apple.com/ko-kr/118398 · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "web"
    },
    "apple": null,
@@ -1635,8 +1639,8 @@
      "Nintendo Switch Online",
      "자동 연장 결제의 갱신 정지"
     ],
-    "cancel_url": "https://accounts.nintendo.com/",
-    "source": "공식: ec.nintendo.com/KR/ko/support/subscription · 2026-10 확인",
+    "cancel_url": "https://accounts.nintendo.com/portal",
+    "source": "공식: ec.nintendo.com/KR/ko/support/subscription · 2026-10 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "web"
    },
    "apple": null,
@@ -1674,7 +1678,8 @@
     ],
     "cancel_url": "https://www.notion.com/help/plan-downgrade",
     "source": "공식: www.notion.com/ko/help/plan-downgrade · 2026-12-18 확인",
-    "where": "both"
+    "where": "both",
+    "guide": true
    },
    "apple": null,
    "google_play": null
@@ -1800,12 +1805,13 @@
   "channels": {
    "direct": {
     "steps": [
-     "프로필 › 구독 정보",
-     "해지하기",
+     "프로필 › 나의 왓챠",
+     "구독 정보 › 구독권 변경 및 해지",
+     "구독을 해지하고 싶어요",
      "해지할게요"
     ],
-    "cancel_url": "https://help.watcha.com/hc/ko/articles/31326576396825",
-    "source": "공식: help.watcha.com/hc/ko/articles/31326576396825 · 2026-12-18 확인",
+    "cancel_url": "https://watcha.com/ko/settings/ticket/change",
+    "source": "공식: help.watcha.com 해지 안내 · 해지 화면 주소는 watcha.com 화면 목록(settings/ticket/change)에서 확인 · 2026-12-22 확인",
     "where": "both"
    },
    "apple": null,
@@ -1851,8 +1857,8 @@
      "이용 중 이용권 › 이용권내역",
      "자동결제해지"
     ],
-    "cancel_url": "https://www.wavve.com/customer/faq",
-    "source": "공식: www.wavve.com/customer/faq · 2026-12-18 확인",
+    "cancel_url": "https://www.wavve.com/my/purchase",
+    "source": "공식: www.wavve.com/customer/faq · 2026-12-18 확인 · 해지 화면 주소 2026-12-22 확인(로그인 화면으로 넘어가는 것까지)",
     "where": "both"
    },
    "apple": null,

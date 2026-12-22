@@ -5,7 +5,8 @@ import categoriesJson from "@/data/categories.json";
 export type Channel = "direct" | "apple" | "google_play" | "carrier";
 // where: 해지 메뉴가 있는 곳. web=웹에서만, app=앱·기기에서만, both=둘 다
 export type Where = "web" | "app" | "both";
-export type Route = { steps: string[]; cancel_url: string | null; source: string; where?: Where };
+// guide: cancel_url이 해지 화면이 아니라 해지 방법 안내 글(해지 화면 직행 주소가 없는 서비스)
+export type Route = { steps: string[]; cancel_url: string | null; source: string; where?: Where; guide?: boolean };
 export type Service = {
   service_id: string;
   name: string;
