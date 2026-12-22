@@ -94,3 +94,5 @@
 - 2026-12-22 배포: 결제처 16곳 정정(daf2fb9)·0원 칩 혜택·무료 체험·모르겠어요 정리·해지 주소 4곳(b6fd757)이 guudok-off.vercel.app에 반영됨. 위 변경 기록의 이벤트 변화는 이 시점부터
 - 2026-12-22 해지 주소 7곳 추가 정리(로그아웃 상태 폰 기준): 디스코드 로그인 후 구독 설정으로 돌아오는 주소, 라프텔 로그인 next 주소, 윌라 PC는 마이페이지, 티빙·윌라 폰은 앱 열기(app_open=true), 듀오링고 settings/super, Capcut·Goodnotes는 공식 해지 안내 글(검색 대신) → cancel_link_clicked의 search=true가 이 3곳에서 더 안 생김
 - 2026-12-22 요금제 시트에 "친구랑 나눠 내요 1/n" 추가(함께 쓰는 요금제 있는 17곳): plan_picked how에 새 값 split_N(N=명수), plan_index=고른 요금제, amount=요금÷N. 해지 시트 my_payment_set의 split_N과 같은 형식. 퍼널에서 how=split_* 비율로 나눠 내기 사용률 확인
+
+- 2026-12-22 해지 시트 요금 칩을 요금제 시트와 같은 부품(PayPicker)으로: 해지 시트에도 "친구랑 나눠 내요 1/n" 칩, "혼자" 칩 삭제, 직접 입력은 칸에 적고 "바꾸기"를 눌러야 저장(전에는 칸을 벗어날 때). my_payment_set은 그대로(how=benefit·input·split_N), 해지 시트에서 요금제 칩을 누르면 my_payment_set 안 남김(전과 같음). my_payment_opened는 직접 입력을 누를 때만(전과 같음)

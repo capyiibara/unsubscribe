@@ -8,6 +8,7 @@ import { track } from "@/lib/track";
 import FeedbackCard from "@/components/FeedbackCard";
 import { QUICK_RETURN_SEC, shouldAsk } from "@/lib/feedback";
 import { Mark } from "@/components/Rug";
+import PayPicker from "@/components/PayPicker";
 import channelsJson from "@/data/channels.json";
 
 // 통신사 결제: 가입한 통신사의 부가서비스 해지 화면(폰은 앱, PC는 웹)
@@ -56,12 +57,11 @@ function unknownStores(ua: string, channels: Channel[]) {
 export default function CancelSheet({ service, price, plan, onPlan, onPay, cancelled, onDone, onClose, onRemove }: Props) {
   const open = !!service;
   const [chan, setChan] = useState<Channel | "unknown" | null>(null);
-  const [editing, setEditing] = useState(false);
   const [shown, setShown] = useState(service);
   const [ask, setAsk] = useState(false);
   // 해지하러 가기를 누른 시각: 탭으로 돌아오면 의견을 물음
   const leftAt = useRef(0);
-  if (service && service !== shown) { setShown(service); setChan(null); setEditing(false); setAsk(false); } // keep content while sliding out
+  if (service && service !== shown) { setShown(service); setChan(null); setAsk(false); } // keep content while sliding out
   useEffect(() => {
     if (!open) return;
     // shortcut: 같은 탭에서 이동해 페이지가 새로 로드되면 못 잡음(새 탭·앱 전환·뒤로가기 캐시만), 놓치는 게 많으면 sessionStorage로 이어받기
@@ -82,16 +82,6 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
   const s = shown;
   const cur = s?.plans[plan];
   const full = cur?.monthly_krw ?? 0;
-  // 직접 입력하기를 눌렀거나 고친 금액이 있으면 입력 칸을 보여 줌
-  // 닫히는 동안엔 price가 0으로 들어오므로 열려 있을 때만 판단
-  // 0원 = 혜택·무료 체험(무료 기간, 통신사 요금제, 다른 구독에 포함). 입력 칸 대신 칩으로 보여 줌
-  const benefit = open && !editing && price === 0;
-  const custom = open && (editing || (price !== full && !benefit));
-  const shares = cur?.share ? Array.from({ length: cur.share }, (_, i) => i + 1) : [];
-  const setAmount = (n: number, how: string) => {
-    onPay(n === full ? null : n);
-    if (s) track("my_payment_set", { service_id: s.service_id, how, amount: n, full });
-  };
   const channels = s ? (Object.keys(s.channels) as Channel[]) : [];
   const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
   // 기기 스토어로 결제할 수 없는 서비스(안드로이드의 넷플릭스)에서 '모르겠어요'면 서비스에서 바로 결제한 것으로 봄
@@ -152,8 +142,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
   };
 
   return (
-    // Vaul: 끌어서 닫기·ESC·포커스 가두기·스크롤 잠금을 맡김
-    <Drawer.Root open={open} onOpenChange={(o) => !o && onClose()}>
+    // Vaul: 끌어서 닫기·ESC·포커스 가두기·스크롤 잠금을 맡김. repositionInputs 끔: 키보드 뜰 때 사파리와 겹쳐 두 번 올라감(요금제 시트와 같음)
+    <Drawer.Root open={open} onOpenChange={(o) => !o && onClose()} repositionInputs={false}>
       <Drawer.Portal>
       {/* iOS 26 사파리: 아래 붙은 고정 배경은 툴바 밑을 못 덮어 뒤 화면이 비침 → 위에 붙이고 큰 화면 높이(lvh)로 */}
       <Drawer.Overlay className="fixed inset-x-0 top-0 h-lvh z-40 bg-black/45" />
@@ -178,78 +168,18 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
             </div>
 
             <p className="mb-3 mt-6 text-body-strong font-bold">얼마 내고 있어요?</p>
-            <div role="group" aria-label="요금제" className="flex flex-wrap gap-2">
-              {s.plans.map((p, i) => (
-                <button
-                  key={p.name}
-                  type="button"
-                  aria-pressed={plan === i && !custom && !benefit}
-                  onClick={() => { setEditing(false); onPlan(i); }}
-                  className="min-h-10 rounded-full border border-line px-4 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
-                >
-                  {p.name} <span className="font-num tabular-nums opacity-70">{won(p.monthly_krw)}</span>
-                </button>
-              ))}
-              <button
-                type="button"
-                aria-pressed={benefit}
-                onClick={() => { setEditing(false); setAmount(0, "benefit"); }}
-                className="min-h-10 rounded-chip border border-line px-4 text-label font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
-              >
-                혜택·무료 체험 <span className="font-num tabular-nums opacity-70">0원</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={custom}
-                onClick={() => { setEditing(true); if (s) track("my_payment_opened", { service_id: s.service_id }); }}
-                className="min-h-10 rounded-full border border-line px-4 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
-              >
-                직접 입력
-              </button>
-            </div>
-
-            {custom && (
-              <div className="mt-4 rounded-2xl border-[1.5px] border-brand p-4">
-                <p className="mb-2 flex items-baseline justify-between font-extrabold">
-                  내가 내는 돈
-                  <span className="text-xs font-medium text-soft tabular-nums">{cur?.name} {won(full)}{shares.length ? ` · 최대 ${cur?.share}명` : ""}</span>
-                </p>
-                {shares.length > 0 && (
-                  <div role="group" aria-label="몇 명이 나눠 내요" className="mb-3 flex flex-wrap gap-2">
-                    {shares.map((n) => {
-                      const v = Math.round(full / n);
-                      return (
-                        <button
-                          key={n}
-                          type="button"
-                          aria-pressed={price === v}
-                          onClick={() => setAmount(v, `split_${n}`)}
-                          className="flex min-h-11 flex-col items-center justify-center rounded-field border border-line px-3 py-1 text-sm font-bold leading-tight aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
-                        >
-                          {n === 1 ? "혼자" : `${n}명`}
-                          <span className="font-num text-xs font-medium opacity-70 tabular-nums">{won(v)}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-                <label className="flex min-h-12 items-center gap-2 rounded-field border-[1.5px] border-line bg-background px-3 focus-within:border-ink">
-                  <span className="flex-none text-caption text-soft">직접 입력</span>
-                  <input
-                    inputMode="numeric"
-                    value={price.toLocaleString("ko-KR")}
-                    onChange={(e) => {
-                      const n = Number(e.target.value.replace(/[^0-9]/g, "").slice(0, 7));
-                      onPay(n === full ? null : n);
-                    }}
-                    onBlur={() => setAmount(price, "input")}
-                    aria-label="내가 내는 돈(원)"
-                    className="min-w-0 flex-1 bg-transparent text-right text-lg font-black tabular-nums outline-none"
-                  />
-                  <span className="font-bold text-soft">원</span>
-                </label>
-              </div>
-            )}
+            <PayPicker
+              key={s.service_id}
+              service={s}
+              current={{ plan, pay: price === full ? null : price }}
+              submitLabel="바꾸기"
+              onTyping={() => track("my_payment_opened", { service_id: s.service_id })}
+              onPick={(i, pay, how) => {
+                if (i !== plan) onPlan(i);
+                onPay(pay);
+                if (how !== "plan") track("my_payment_set", { service_id: s.service_id, how, amount: pay ?? s.plans[i].monthly_krw, full: s.plans[i].monthly_krw });
+              }}
+            />
 
             {!channels.length ? (
               <p className="mt-4 rounded-2xl bg-chip p-4">아직 해지 경로를 확인하고 있어요. 확인되면 결제처별 단계와 확인일을 함께 보여 드릴게요.</p>

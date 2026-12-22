@@ -112,6 +112,16 @@
   font-weight: 800;
   color: var(--on-sub);
   word-break: keep-all;
+  /* 자리가 모자라면 띄어쓰기에서 고르게 두 줄로(귀가 두 개라 / 음악 앱도 두 개), 형광펜은 줄마다 */
+  text-wrap: balance;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* 문어발 N단계: 단어 중간에서 안 끊기게(문어발 / 2단계) */
+.who span {
+  word-break: keep-all;
+  text-wrap: balance;
+  text-align: center;
 }
 /* 내 구독 수: 보조 색(LED 주황) 숫자. 흰 종이 대비가 낮아 크고 굵게 */
 .count {
