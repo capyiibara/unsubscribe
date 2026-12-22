@@ -66,6 +66,8 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
   const name = "구독오프-영수증.png";
 
   const [ask, setAsk] = useState(false);
+  // 아이폰은 '이미지 저장'도 결국 같은 공유 창이라 버튼 하나로(시트는 열린 뒤에만 그려져 서버·화면 값이 어긋나지 않음)
+  const ios = typeof navigator !== "undefined" && /iPhone|iPad/i.test(navigator.userAgent);
   async function share() {
     setBusy(true);
     try {
@@ -74,7 +76,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
       const file = new File([b], name, { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], text: `내 구독 연말정산: ${data.title}, 문어발 ${data.step}단계. 너도 뽑아봐 ${location.origin}/?utm_source=share_card` });
-        track("share_card_shared", { step: data.step, masked });
+        track("share_card_shared", { step: data.step, masked, combined: ios });
         if (shouldAsk("share_after")) setAsk(true);
       } else await save();
     } catch {
@@ -94,23 +96,14 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
   }
   // 이미지 저장 → 사진첩. 웹은 사진첩에 바로 못 넣어서 기기마다 사진첩으로 가는 길을 씀
   async function save() {
-    const ua = navigator.userAgent;
-    const ios = /iPhone|iPad/i.test(ua);
     // shortcut: 앱 안 브라우저 UA는 해지 시트와 같은 추정 목록, 실제 폰에서 확인 후 고정
-    const inApp = /Barcelona|Instagram|FBAN|FBAV|KAKAOTALK|Line\//i.test(ua);
+    const inApp = /Barcelona|Instagram|FBAN|FBAV|KAKAOTALK|Line\//i.test(navigator.userAgent);
     const b = await blob();
     if (!b) return;
     let how = "download";
-    if (inApp) { how = "long_press"; setPressHint(true); }
-    else if (ios) {
-      // 아이폰: 그림만 담아 공유 창을 열면 맨 위 '이미지 저장'이 사진 앱에 저장함(파일 앱 아님)
-      const file = new File([b], name, { type: "image/png" });
-      if (!navigator.canShare?.({ files: [file] })) { how = "long_press"; setPressHint(true); }
-      else {
-        try { await navigator.share({ files: [file] }); how = "photos_sheet"; }
-        catch { return; } // 공유 창을 닫음: 저장 안 한 것
-      }
-    } else download(b);
+    // 아이폰은 다운로드하면 파일 앱으로 감 → 공유 창이 없을 때(앱 안·http) 길게 눌러 저장 안내
+    if (inApp || ios) { how = "long_press"; setPressHint(true); }
+    else download(b);
     track("share_card_saved", { step: data.step, masked, how });
     if (how !== "long_press" && shouldAsk("share_after")) setAsk(true);
   }
@@ -145,15 +138,15 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
           </div>
           {/* 버튼 바로 위: 미리보기 아래에 두면 화면 밖이라 눌러도 아무 일 없는 것처럼 보임 */}
           {pressHint && <p role="status" className="flex-none border-t border-line px-5 pt-3 text-center text-caption font-bold text-warn">위 이미지를 길게 눌러 &apos;사진 앱에 저장&apos;(갤럭시는 &apos;이미지 저장&apos;)을 눌러 주세요</p>}
-          <div className={`grid grid-cols-2 gap-2 px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 ${pressHint ? "" : "border-t border-line"}`}>
-            <button
+          <div className={`grid ${ios ? "" : "grid-cols-2"} gap-2 px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 ${pressHint ? "" : "border-t border-line"}`}>
+            {!ios && <button
               type="button"
               onClick={save}
               className="flex min-h-13 items-center justify-center gap-2 rounded-btn border border-brand bg-brand-soft text-body font-extrabold text-brand-ink active:bg-brand/20"
             >
               <Download size={18} strokeWidth={2.5} aria-hidden />
               이미지 저장
-            </button>
+            </button>}
             <button
               type="button"
               disabled={busy}
@@ -161,8 +154,9 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
               className="flex min-h-13 items-center justify-center gap-2 rounded-btn bg-brand text-body font-extrabold text-on-brand active:bg-brand-strong disabled:opacity-60"
             >
               <Share2 size={18} strokeWidth={2.5} aria-hidden />
-              공유하기
+              {ios ? "이미지 저장·공유하기" : "공유하기"}
             </button>
+            {ios && !pressHint && <p className="text-center text-micro text-soft">공유 창에서 &apos;이미지 저장&apos;을 누르면 사진 앱에 들어가요</p>}
           </div>
           {ask && open && <FeedbackCard where="share_after" onClose={() => setAsk(false)} />}
         </Drawer.Content>

@@ -98,3 +98,4 @@
 - 2026-12-22 해지 시트 요금 칩을 요금제 시트와 같은 부품(PayPicker)으로: 해지 시트에도 "친구랑 나눠 내요 1/n" 칩, "혼자" 칩 삭제, 직접 입력은 칸에 적고 "바꾸기"를 눌러야 저장(전에는 칸을 벗어날 때). my_payment_set은 그대로(how=benefit·input·split_N), 해지 시트에서 요금제 칩을 누르면 my_payment_set 안 남김(전과 같음). my_payment_opened는 직접 입력을 누를 때만(전과 같음)
 
 - 2026-12-22 share_card_saved에 how 추가: photos_sheet(아이폰 공유 창 → 이미지 저장, 공유 창을 닫으면 안 남음) / download(안드로이드·PC 다운로드) / long_press(앱 안 브라우저 등: 길게 눌러 저장 안내만 띄움, 실제 저장 여부는 모름). 전에는 아이폰도 다운로드(파일 앱)로 저장돼 사진첩에 안 들어갔음. 배포 전 기록과 비교 시 아이폰 저장 수가 공유 창 취소만큼 줄 수 있음
+- 2026-12-22 아이폰은 저장·공유 버튼을 하나로 합침: 아이폰 저장도 share_card_shared(combined=true)로 남고 share_card_saved는 아이폰에서 long_press(공유 창 없을 때)만 남음. photos_sheet 값은 더 안 생김. 아이폰 저장/공유 구분 불가
