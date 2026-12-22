@@ -89,7 +89,8 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
     a.href = URL.createObjectURL(b);
     a.download = name;
     a.click();
-    URL.revokeObjectURL(a.href);
+    // 바로 지우면 안드로이드 크롬이 받기 전에 주소가 사라져 저장이 안 될 수 있음
+    setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
   }
   // 이미지 저장 → 사진첩. 웹은 사진첩에 바로 못 넣어서 기기마다 사진첩으로 가는 길을 씀
   async function save() {
@@ -137,13 +138,14 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
             ) : (
               <div className="mx-auto aspect-[9/16] w-full max-w-[300px] rounded-lg bg-chip" />
             )}
-            {pressHint && <p className="mt-3 text-center text-caption font-bold text-warn">이미지를 길게 눌러 &apos;사진 앱에 저장&apos;(갤럭시는 &apos;이미지 저장&apos;)을 눌러 주세요</p>}
             <label className="mt-4 flex min-h-11 items-center justify-center gap-2 text-label font-bold">
               <input type="checkbox" checked={masked} onChange={(e) => setMasked(e.target.checked)} className="size-5 accent-[var(--brand)]" />
               금액 가리기
             </label>
           </div>
-          <div className="grid grid-cols-2 gap-2 border-t border-line px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3">
+          {/* 버튼 바로 위: 미리보기 아래에 두면 화면 밖이라 눌러도 아무 일 없는 것처럼 보임 */}
+          {pressHint && <p role="status" className="flex-none border-t border-line px-5 pt-3 text-center text-caption font-bold text-warn">위 이미지를 길게 눌러 &apos;사진 앱에 저장&apos;(갤럭시는 &apos;이미지 저장&apos;)을 눌러 주세요</p>}
+          <div className={`grid grid-cols-2 gap-2 px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 ${pressHint ? "" : "border-t border-line"}`}>
             <button
               type="button"
               onClick={save}
