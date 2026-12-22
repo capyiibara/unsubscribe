@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { won, type Service } from "@/lib/data";
 
 export type PayHow = "plan" | "benefit" | "input" | `split_${number}`;
@@ -35,13 +35,18 @@ export default function PayPicker({ service: v, current, submitLabel, onPick, on
   const [focus, setFocus] = useState(false); // 직접 입력을 눌렀을 때만 키보드(해지 시트가 입력 칸 펼친 채 열려도 안 뜨게)
   const [amount, setAmount] = useState(current?.pay ?? v.plans[current?.plan ?? 0].monthly_krw);
   // 눌린 칩은 여기서 기억: 부모가 넘기는 current는 금액에서 되짚은 값이라(요금제 가격과 같은 금액 등) 서비스마다 눌림이 달라 보였음
+  const wait = useRef(false);
   const [sel, setSel] = useState<Sel>(!current ? null : curSplit ? { k: "split", plan: current.plan, n: curSplit } : current.pay === 0 ? { k: "benefit" } : curInput ? { k: "input" } : { k: "plan", i: current.plan });
 
   const chip = "min-h-10 rounded-chip border border-line px-4 text-label font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background";
   const pick = (plan: number, pay: number | null, how: PayHow) => {
     if (how === "plan" || how === "benefit") setOpen(null);
+    if (wait.current) return; // 꽂히기 전 두 번 누름 막기
     setSel(how === "plan" ? { k: "plan", i: plan } : how === "benefit" ? { k: "benefit" } : how === "input" ? { k: "input" } : { k: "split", plan, n: Number(how.slice(6)) });
-    onPick(plan, pay, how);
+    // 요금제 시트(current 없음)는 고르면 바로 닫히며 꽂힘 → 눌린 칩을 잠깐 보여 준 뒤 꽂기
+    if (current) return onPick(plan, pay, how);
+    wait.current = true;
+    setTimeout(() => { wait.current = false; onPick(plan, pay, how); }, 250);
   };
   return (
     <>
