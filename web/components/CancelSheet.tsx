@@ -104,6 +104,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
   const web = (url: string) => ({ href: inApp ? escapeUrl(url, ua) : url, blank: !inApp });
   // 서비스 경로에 주소가 없으면 결제처 공통 주소를 씀
   const url = route?.cancel_url ?? (chan && chan !== "unknown" && chan !== "direct" ? commonRoutes[chan].cancel_url : null);
+  // 앱에서만 해지되는 서비스: 해지 화면 직행 링크가 없어 앱만 열어 주고 순서는 사람이 따라감
+  const viaApp = !!(s?.app && route && chan === "direct" && (mobile || route.where === "app"));
   // 어느 결제처를 골라도 누를 버튼이 하나는 있게 함
   const acts: { href: string; blank: boolean; label: string; extra?: Record<string, unknown> }[] =
     !s ? []
@@ -118,8 +120,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
         }))
     : !route ? []
     // 앱에서만 해지되는 서비스는 약관·안내 글 대신 앱으로 보냄(PC는 앱 스토어 화면)
-    : chan === "direct" && s.app && (mobile || route.where === "app")
-      ? [{ href: appUrl(s.app, ua), blank: false, label: `${s.app.label}에서 해지하러 가기`, extra: { app_open: true } }]
+    : viaApp && s.app
+      ? [{ href: appUrl(s.app, ua), blank: false, label: `${s.app.label} 앱 열기`, extra: { app_open: true } }]
     : url ? [{ ...web(url), label: inApp ? "바깥 브라우저에서 해지 화면 열기" : chan === "direct" ? `${s.name} 해지 화면으로 가기` : `${commonRoutes[chan as Exclude<Channel, "direct">].label} 해지 화면으로 가기` }]
     : chan === "carrier"
       ? carriers.map((k) => (mobile
@@ -270,7 +272,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
 
                 {route && (
                   <>
-                    <ol className="mt-4">
+                    {viaApp && <p className="mt-4 text-label font-bold">해지 화면으로 바로 가는 링크는 없어요. 앱을 열고 아래 순서대로 눌러요</p>}
+                    <ol className={viaApp ? "mt-2" : "mt-4"}>
                       {route.steps.map((t, i) => (
                         <li key={i} className="flex items-center gap-3 border-b border-line py-3 font-semibold">
                           <span className={`grid size-8 flex-none place-items-center rounded-full border-[1.5px] font-receipt text-caption font-normal ${i === route.steps.length - 1 ? "border-warn text-warn" : "border-ink text-ink"}`}>#{i + 1}</span>
@@ -311,9 +314,12 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
           {acts.length > 0 && (
             <div className="flex-none border-t border-line px-5 pb-8 pt-3">
               {caption && <p className="mb-2 text-caption font-bold text-soft">{caption}</p>}
+              {/* 0원 = 혜택(다른 구독에 묶임), 0원보다 크고 정가보다 적으면 = 나눠 내기 */}
               {price < full && (
                 <p className="mb-3 rounded-xl bg-brand-soft px-3 py-3 text-caption leading-snug">
-                  <b>나눠 내고 있다면</b> 결제한 사람이 해지해야 끊겨요. 내가 결제한 게 아니면 결제한 사람이나 공유 앱(피클플러스 등)에서 빠지면 돼요.
+                  {price === 0
+                    ? <><b>혜택으로 쓰고 있다면</b> 이 구독만 따로 해지할 수 없을 수 있어요. 혜택을 주는 구독(쿠팡 와우·통신사 요금제 등)을 해지하면 같이 끊겨요.</>
+                    : <><b>나눠 내고 있다면</b> 결제한 사람이 해지해야 끊겨요. 내가 결제한 게 아니면 결제한 사람이나 공유 앱(피클플러스 등)에서 빠지면 돼요.</>}
                 </p>
               )}
               {/* 버튼이 하나면 주 버튼. 여럿이면 "내 것 하나 고르기"라 모두 같은 무게(통신사처럼 짧으면 한 줄, 길면 세로로) */}
@@ -332,25 +338,24 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
                   </a>
                 ))}
               </div>
-              {route && (
-                <label className="mt-3 flex min-h-11 items-center gap-3 font-bold">
-                  <input
-                    type="checkbox"
-                    checked={cancelled}
-                    onChange={(e) => {
-                      onDone(e.target.checked);
-                      if (e.target.checked) track("cancel_done_checked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price });
-                    }}
-                    className="peer sr-only"
-                  />
-                  {/* 체크 = 플러그 뽑기: 빈 네모 → 주황 칠 위로 플러그가 튀어 오름 */}
-                  <span aria-hidden className="grid size-5.5 flex-none place-items-center rounded-[5px] border-[1.5px] border-soft bg-background peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-checked:border-sub peer-checked:bg-sub">
-                    {cancelled && <Unplug size={15} strokeWidth={2.5} className="animate-[unplug_.45s_cubic-bezier(.3,1.6,.5,1)] text-on-sub" />}
-                  </span>
-                  {cancelled ? "뽑았어요!" : "해지 끝냈어요"}{" "}
-                  <span className="text-sm font-medium text-soft">{cancelled ? `월 ${won(price)} 아꼈어요` : "영수증에서 빠져요"}</span>
-                </label>
-              )}
+              {/* 해지하러 가는 버튼이 있으면 결제처를 몰라도(모르겠어요·검색) 늘 체크 */}
+              <label className="mt-3 flex min-h-11 items-center gap-3 font-bold">
+                <input
+                  type="checkbox"
+                  checked={cancelled}
+                  onChange={(e) => {
+                    onDone(e.target.checked);
+                    if (e.target.checked) track("cancel_done_checked", { service_id: s.service_id, channel: chan, saved_monthly_krw: price });
+                  }}
+                  className="peer sr-only"
+                />
+                {/* 체크 = 플러그 뽑기: 빈 네모 → 주황 칠 위로 플러그가 튀어 오름 */}
+                <span aria-hidden className="grid size-5.5 flex-none place-items-center rounded-[5px] border-[1.5px] border-soft bg-background peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-checked:border-sub peer-checked:bg-sub">
+                  {cancelled && <Unplug size={15} strokeWidth={2.5} className="animate-[unplug_.45s_cubic-bezier(.3,1.6,.5,1)] text-on-sub" />}
+                </span>
+                {cancelled ? "뽑았어요!" : "해지 끝냈어요"}{" "}
+                <span className="text-sm font-medium text-soft">{cancelled ? (price ? `월 ${won(price)} 아꼈어요` : "영수증에서 뺐어요") : "영수증에서 빠져요"}</span>
+              </label>
             </div>
           )}
           </>
