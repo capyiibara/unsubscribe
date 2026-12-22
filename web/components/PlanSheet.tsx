@@ -22,7 +22,8 @@ export default function PlanSheet({ service: s, onPick, onCancel, onClose }: {
   const chip = "min-h-10 rounded-chip border border-line px-4 text-label font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background";
   const v = shown;
   return (
-    <Drawer.Root open={!!s} onOpenChange={(o) => !o && onClose()}>
+    // repositionInputs 끔: 키보드가 뜨면 사파리가 이미 화면을 올리는데 vaul도 키보드 높이만큼 시트를 또 올려 제목이 잘리고 빈 공간이 생김
+    <Drawer.Root open={!!s} onOpenChange={(o) => !o && onClose()} repositionInputs={false}>
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-x-0 top-0 h-lvh z-40 bg-black/45" />
         <Drawer.Content aria-describedby={undefined} className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[430px] rounded-t-sheet bg-background px-5 pb-8 pt-2.5 outline-none">
@@ -58,7 +59,7 @@ export default function PlanSheet({ service: s, onPick, onCancel, onClose }: {
                   className="mt-4 flex gap-2"
                   onSubmit={(e) => { e.preventDefault(); onPick(0, amount, "input"); }}
                 >
-                  <label className="flex min-h-12 flex-1 items-center gap-2 rounded-field border-[1.5px] border-line px-3 focus-within:border-ink">
+                  <label className="flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-field border-[1.5px] border-line px-3 focus-within:border-ink">
                     <input
                       autoFocus
                       inputMode="numeric"
@@ -69,7 +70,7 @@ export default function PlanSheet({ service: s, onPick, onCancel, onClose }: {
                     />
                     <span className="font-bold text-soft">원</span>
                   </label>
-                  <button type="submit" className="min-h-12 rounded-btn bg-brand px-5 text-label font-bold text-white">꽂기</button>
+                  <button type="submit" className="min-h-12 flex-none rounded-btn bg-brand px-5 text-label font-bold text-white">꽂기</button>
                 </form>
               )}
               {/* 해지 길은 막지 않음: 이유만 미리 알리고 링크는 항상 통과 */}
