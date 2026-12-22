@@ -24,7 +24,7 @@ export default function PlanSheet({ service: s, onPick, onCancel, onClose }: {
   return (
     <Drawer.Root open={!!s} onOpenChange={(o) => !o && onClose()}>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-40 bg-black/45" />
+        <Drawer.Overlay className="fixed inset-x-0 top-0 h-lvh z-40 bg-black/45" />
         <Drawer.Content aria-describedby={undefined} className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[430px] rounded-t-sheet bg-background px-5 pb-8 pt-2.5 outline-none">
           <Drawer.Handle className="mb-4 !h-[5px] !w-10 !bg-line" />
           {v && (

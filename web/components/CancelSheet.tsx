@@ -155,7 +155,8 @@ export default function CancelSheet({ service, price, plan, onPlan, onPay, cance
     // Vaul: 끌어서 닫기·ESC·포커스 가두기·스크롤 잠금을 맡김
     <Drawer.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <Drawer.Portal>
-      <Drawer.Overlay className="fixed inset-0 z-40 bg-black/45" />
+      {/* iOS 26 사파리: 아래 붙은 고정 배경은 툴바 밑을 못 덮어 뒤 화면이 비침 → 위에 붙이고 큰 화면 높이(lvh)로 */}
+      <Drawer.Overlay className="fixed inset-x-0 top-0 h-lvh z-40 bg-black/45" />
       <Drawer.Content
         aria-describedby={undefined}
         className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[88svh] w-full max-w-[430px] flex-col rounded-t-sheet bg-background pt-2.5 outline-none"

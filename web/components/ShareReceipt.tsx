@@ -89,7 +89,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
   return (
     <Drawer.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-40 bg-black/45" />
+        <Drawer.Overlay className="fixed inset-x-0 top-0 h-lvh z-40 bg-black/45" />
         <Drawer.Content
           aria-describedby={undefined}
           className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[94svh] w-full max-w-[430px] flex-col rounded-t-sheet bg-background pt-2.5 outline-none"
