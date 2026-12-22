@@ -76,7 +76,7 @@ export default function ShareReceipt({ open, onClose, items, cut, price }: Props
         await navigator.share({ files: [file], text: `내 구독 연말정산: ${data.title}, 문어발 ${data.step}단계. 너도 뽑아봐 ${location.origin}/?utm_source=share_card` });
         track("share_card_shared", { step: data.step, masked });
         if (shouldAsk("share_after")) setAsk(true);
-      } else download(b);
+      } else await save();
     } catch {
       // 사용자가 공유 창을 닫은 경우: 아무것도 안 함
     } finally {
