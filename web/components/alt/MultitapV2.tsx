@@ -70,12 +70,7 @@ export default function MultitapV2({ items, cut, price, onOpen, active, quiet }:
                 내 구독 <span className={s_.count}>{items.length}</span>
               </span>
             </p>
-            {who && (
-              <p className={s_.who}>
-                <b>{who}</b>
-                {live.length > 0 && <span>문어발 {lv.step}단계</span>}
-              </p>
-            )}
+            {who && <Who title={who} step={live.length > 0 ? lv.step : null} />}
             {/* 해지한 구독을 맨 위에 파랑 "-금액"으로, 전부 보여 줌(공유 카드와 같은 기준) */}
             {[...items.filter((s) => cut.includes(s.service_id)), ...live].map((s) => {
               const off = cut.includes(s.service_id);
@@ -197,5 +192,15 @@ export default function MultitapV2({ items, cut, price, onOpen, active, quiet }:
       )}
       <ShareReceipt open={sharing} onClose={() => setSharing(false)} items={items} cut={cut} price={price} />
     </section>
+  );
+}
+
+// 영수증 칭호 줄: 칭호(형광펜) + 문어발 N단계. 켜 둔 구독이 없으면(구독 다이어트 성공) 단계 없음
+export function Who({ title, step }: { title: string; step: number | null }) {
+  return (
+    <p className={s_.who}>
+      <b>{title}</b>
+      {step !== null && <span>문어발 {step}단계</span>}
+    </p>
   );
 }

@@ -8,8 +8,9 @@ import * as Toasts from "./Toasts.stories";
 import * as CancelSheet from "./CancelSheet.stories";
 import * as PlanSheet from "./PlanSheet.stories";
 import * as PayPicker from "./PayPicker.stories";
+import * as ReceiptTitle from "./ReceiptTitle.stories";
 import * as FeedbackCard from "./FeedbackCard.stories";
 import * as ShareReceipt from "./ShareReceipt.stories";
 import * as Ui from "./Ui.stories";
 
-export const stories = [Logo, Mark, Multitap, Shelf, Toasts, PayPicker, PlanSheet, CancelSheet, FeedbackCard, ShareReceipt, Ui];
+export const stories = [Logo, Mark, Multitap, Shelf, ReceiptTitle, Toasts, PayPicker, PlanSheet, CancelSheet, FeedbackCard, ShareReceipt, Ui];
