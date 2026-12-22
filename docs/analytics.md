@@ -91,3 +91,5 @@
 - 2026-12-22 0원 칩 이름 '혜택으로 구독' → '혜택·무료 체험'(요금제 시트·해지 시트). 이벤트 값은 그대로(plan_picked·my_payment_set how=benefit). 이제 benefit에는 무료 체험도 섞임. 해지 시트 0원 안내 3줄로, 해지 버튼은 0원이어도 그대로
 - 2026-12-22 다른 탭(t56) 해지 주소 4곳(티빙 /my/membership, 젠스파크 도움말, 멜론·웨이브 폰은 앱 열기) 함께 커밋: 멜론·웨이브 폰에서 cancel_link_clicked 대신 app_open=true로 찍힘
 - 2026-12-22 해지 시트 '모르겠어요': 결제처가 하나뿐인 서비스는 버튼 없음(그 서비스는 cancel_done_checked channel=unknown이 더 안 생김). 기기 스토어를 안 받는 서비스는 바로 결제 경로로 보냄(안드로이드 넷플릭스 등) → 이때 cancel_link_clicked에 서비스 해지 주소가 찍힘
+- 2026-12-22 배포: 결제처 16곳 정정(daf2fb9)·0원 칩 혜택·무료 체험·모르겠어요 정리·해지 주소 4곳(b6fd757)이 guudok-off.vercel.app에 반영됨. 위 변경 기록의 이벤트 변화는 이 시점부터
+- 2026-12-22 해지 주소 7곳 추가 정리(로그아웃 상태 폰 기준): 디스코드 로그인 후 구독 설정으로 돌아오는 주소, 라프텔 로그인 next 주소, 윌라 PC는 마이페이지, 티빙·윌라 폰은 앱 열기(app_open=true), 듀오링고 settings/super, Capcut·Goodnotes는 공식 해지 안내 글(검색 대신) → cancel_link_clicked의 search=true가 이 3곳에서 더 안 생김

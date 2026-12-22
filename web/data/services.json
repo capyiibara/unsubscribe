@@ -252,7 +252,12 @@
   "checked_at": "2026-10",
   "timing": "결제 예정일 전날까지 해지해야 해요. 만료일까지는 써요",
   "logo": "/logos/tving.png",
-  "logo_bg": "#ff153c"
+  "logo_bg": "#ff153c",
+  "app": {
+   "label": "티빙",
+   "ios": "https://apps.apple.com/kr/app/id400101401",
+   "android": "net.cj.cjhv.gs.tving"
+  }
  },
  {
   "service_id": "disney",
@@ -611,8 +616,8 @@
      "로그인",
      "구독 해지 버튼 누르기"
     ],
-    "cancel_url": "https://discord.com/settings/subscriptions",
-    "source": "딥링크 주소만 확인(2026-12-15) · 화면 단계는 확인 전"
+    "cancel_url": "https://discord.com/login?redirect_to=%2Fsettings%2Fsubscriptions",
+    "source": "로그인 후 돌아올 주소(redirect_to)가 유지되는 것 확인(아이폰 Safari·로그아웃, 2026-12-22) · 로그인 뒤 화면은 확인 전"
    },
    "apple": null,
    "google_play": null
@@ -966,8 +971,8 @@
      "구독",
      "구독 취소"
     ],
-    "cancel_url": null,
-    "source": "웹 결제 해지 경로: 블로그 종합(resubs.app) · 공식 도움말은 확인 전 · 2026-12-22",
+    "cancel_url": "https://www.duolingo.com/settings/super",
+    "source": "웹 해지 주소: 블로그 종합(duolingo.com/settings/super) · 로그인 화면으로 넘어가는 것까지 확인(2026-12-22)",
     "where": "web"
    },
    "apple": null,
@@ -1119,9 +1124,10 @@
      "'To learn more or cancel' 링크",
      "Cancel subscription"
     ],
-    "cancel_url": null,
+    "cancel_url": "https://support.goodnotes.com/hc/ko/articles/7942745861775",
     "source": "공식: support.goodnotes.com/hc/ko/articles/7942745861775 (웹·윈도우 결제) · 2026-12-22 확인",
-    "where": "web"
+    "where": "web",
+    "guide": true
    },
    "apple": null,
    "google_play": null
@@ -1381,9 +1387,10 @@
      "구독 관리",
      "자동 갱신 취소"
     ],
-    "cancel_url": null,
+    "cancel_url": "https://www.capcut.com/ko-kr/help/cancel-auto-renewal",
     "source": "공식: capcut.com/help/cancel-auto-renewal · 2026-12-22 확인",
-    "where": "web"
+    "where": "web",
+    "guide": true
    },
    "apple": null,
    "google_play": null
@@ -1557,8 +1564,8 @@
      "라프텔 멤버십 › 내 멤버십 관리",
      "멤버십 해지"
     ],
-    "cancel_url": "https://laftel.net/membership/manage",
-    "source": "공식: help.laftel.net/hc/ko/articles/6011133529231 · 2026-10 확인",
+    "cancel_url": "https://laftel.net/auth/login?next=%2Fmembership%2Fmanage",
+    "source": "공식: help.laftel.net/hc/ko/articles/6011133529231 · 2026-10 확인 · 로그인 후 멤버십 관리로 돌아오는 주소(사이트의 next 파라미터, 2026-12-22)",
     "where": "both"
    },
    "apple": null,
@@ -1929,8 +1936,8 @@
      "계정/구매관리(앱: 프로필 › 멤버십 현황)",
      "해지 신청"
     ],
-    "cancel_url": "https://www.welaaa.com/membership",
-    "source": "공식: www.welaaa.com/support/faq · 2026-10 확인",
+    "cancel_url": "https://www.welaaa.com/mypage",
+    "source": "공식: www.welaaa.com/support/faq · /membership은 가입 안내라 마이페이지로(로그인 후 돌아옴 확인, 2026-12-22)",
     "where": "both"
    },
    "apple": null,
@@ -1941,7 +1948,12 @@
   "timing": "만료 24시간 전까지 해지해야 해요. 무료 기간 중이면 바로 끝날 수 있어요",
   "logo": "/logos/welaaa.png",
   "logo_bg": "#01c639",
-  "logo_size": 66
+  "logo_size": 66,
+  "app": {
+   "label": "윌라",
+   "ios": "https://apps.apple.com/kr/app/id1250319483",
+   "android": "kr.co.influential.youngkangapp"
+  }
  },
  {
   "service_id": "xbox",
